@@ -21,7 +21,7 @@ h1{font-size:28px;line-height:1.12;margin:10px 0}.hero p,.muted{color:var(--mute
 .panel{background:#091a2a;border:1px solid #29445c;border-radius:20px;padding:17px;margin-top:15px}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.btn{border:1px solid #61778a;background:#0b2034;color:var(--text);border-radius:13px;padding:12px 14px;font-weight:750;font-size:14px;cursor:pointer}.btn:active{transform:scale(.98)}.btn.goldbtn{background:linear-gradient(135deg,#f3d36f,#c7972c);color:#111722;border:0}.btn.primary{border-color:#2689bf;background:#0b3551}.btn:disabled{opacity:.45;cursor:default}.btn.correct{border-color:var(--green);background:#123d2c}.btn.wrong{border-color:var(--red);background:#3d171b}
 nav{position:fixed;bottom:0;left:0;right:0;background:#061321f5;border-top:1px solid #263b4e;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(12px)}nav button{background:none;border:0;color:#9fb2c4;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center;min-width:54px;cursor:pointer}nav button span{font-size:20px}nav button.active{color:var(--gold2)}
 .screen{display:none}.screen.active{display:block}.pill{display:inline-block;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;background:#173d31;color:#68f0b2}.noteCircle{width:210px;height:210px;margin:18px auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#103c47,#071521 68%);border:8px solid rgba(255,255,255,.18);box-shadow:0 0 30px #31df9124;transition:border-color .15s}.noteCircle .note{font-size:44px;font-weight:850}.noteCircle .hz{font-size:17px;color:var(--gold2)}.noteCircle .status{font-size:12px;color:var(--green);font-weight:800;margin-top:5px;text-align:center;padding:0 12px}
-button,select{font:inherit}select{background:#102940;color:white;border:1px solid #36536b;border-radius:10px;padding:10px;width:100%;margin:8px 0}.keys{display:flex;gap:4px;align-items:flex-end;height:115px;margin:18px 0}.key{flex:1;background:#f0f1ee;color:#102033;border-radius:0 0 7px 7px;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;font-size:12px;transition:.15s}.key.black{height:68%;background:#1b2c3d;color:#cfe2f2}.key.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111722;transform:translateY(3px)}.listitem{padding:13px 0;border-bottom:1px solid #20364a;display:flex;gap:10px;align-items:center}.listitem:last-child{border:0}.dot{width:10px;height:10px;border-radius:50%;flex:none}.small{font-size:12px;color:var(--muted)}.metric{font-size:28px;font-weight:850;color:var(--gold2)}footer{text-align:center;color:#60788e;font-size:11px;padding:20px}
+button,select{font:inherit}select{background:#102940;color:white;border:1px solid #36536b;border-radius:10px;padding:10px;width:100%;margin:8px 0}.keys{display:flex;gap:4px;align-items:flex-end;height:115px;margin:18px 0;width:100%;max-width:100%}.key{flex:1 1 0;min-width:0;overflow:hidden;background:#f0f1ee;color:#102033;border-radius:0 0 7px 7px;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;font-weight:800;font-size:12px;transition:background .15s,transform .15s}.key.black{height:68%;background:#1b2c3d;color:#cfe2f2}.key.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111722;transform:translateY(3px)}.listitem{padding:13px 0;border-bottom:1px solid #20364a;display:flex;gap:10px;align-items:center}.listitem:last-child{border:0}.dot{width:10px;height:10px;border-radius:50%;flex:none}.small{font-size:12px;color:var(--muted)}.metric{font-size:28px;font-weight:850;color:var(--gold2)}footer{text-align:center;color:#60788e;font-size:11px;padding:20px}
 .meter{position:relative;height:34px;background:#0b2034;border:1px solid #29445c;border-radius:10px;margin:10px 0 4px;overflow:hidden}
 .meter .zone{position:absolute;top:0;bottom:0;left:37.5%;width:25%;background:#31df9126;border-left:1px solid #31df9166;border-right:1px solid #31df9166}
 .meter .center{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold)}
@@ -44,7 +44,11 @@ audio{width:100%;margin-top:10px}
 .lessonrow-main{flex:1}.lessonrow-main strong{display:block;font-size:14px}.lessonrow-main small{display:block;color:var(--muted);margin-top:3px;line-height:1.35}
 .keypoints{background:#0b2034;border:1px solid #8b7138;border-radius:14px;padding:13px 16px;margin-top:12px}
 .keypoints ul{margin:8px 0 2px;padding-left:19px;color:var(--muted);font-size:14px;line-height:1.6}
-.earpiano .key{border:0;cursor:pointer;font:inherit}.earpiano .key:disabled{opacity:.7;cursor:default}
+.earpiano{position:relative;gap:2px}
+.earpiano .key{border:0;cursor:pointer;font:inherit;font-size:11px}
+.earpiano .key.black{position:absolute;top:0;height:60%;z-index:2;border:1px solid #36536b;border-radius:0 0 5px 5px;color:var(--gold2);font-size:10px;padding-bottom:5px;box-shadow:0 3px 5px #0008}
+.earpiano .key:disabled{opacity:.7;cursor:default}
+@media(max-width:420px){.earpiano .key{font-size:10px;letter-spacing:-.4px}}
 .quizoptions{display:grid;gap:9px;margin:12px 0}
 .quizopt{text-align:left}
 @media(min-width:600px){.quizoptions{grid-template-columns:1fr 1fr}}
@@ -136,7 +140,7 @@ audio{width:100%;margin-top:10px}
 .franvi-stage{position:absolute;inset:0;display:block;transform-origin:50% 96%;animation:fvBreathe 3.8s ease-in-out infinite;will-change:transform}
 @keyframes fvBreathe{0%,100%{transform:scaleY(1) rotate(0deg)}50%{transform:scaleY(1.012) rotate(.45deg)}}
 #franviBtn::after,#franviShow::after{content:"";position:absolute;left:16%;right:16%;bottom:1px;height:9px;border-radius:50%;background:radial-gradient(ellipse at center,#000a 0%,transparent 70%);pointer-events:none}
-#franviBtn .franvi-sprite,#franviShow .franvi-sprite{position:absolute;inset:0;background-repeat:no-repeat;background-size:400% 100%;background-position:0% 50%;opacity:0;transition:opacity .3s ease-in-out;pointer-events:none}
+#franviBtn .franvi-sprite,#franviShow .franvi-sprite{position:absolute;inset:0;background-repeat:no-repeat;background-size:400% 100%;background-position:0% 50%;opacity:0;pointer-events:none;will-change:opacity;transform:translateZ(0);backface-visibility:hidden}
 #franviBtn .franvi-sprite.on,#franviShow .franvi-sprite.on{opacity:1}
 #franviCoach.celebrate .franvi-stage{animation:fvJump .55s ease 2}
 #franviCoach.encourage .franvi-stage{animation:fvNod .5s ease 2}
@@ -146,7 +150,7 @@ audio{width:100%;margin-top:10px}
 #franviCoach.pointing #franviBtn{animation:fvPoint .5s ease-in-out 3}
 @keyframes fvPoint{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg) translateX(-3px)}}
 #franviCoach.singing .fv-sparkles{opacity:1;animation:fvSpark 1s ease infinite}
-@media (prefers-reduced-motion:reduce){.franvi-stage,#franviCoach.pointing #franviBtn,#franviCoach.singing .fv-sparkles{animation:none}#franviBtn .franvi-sprite{transition:none}}
+@media (prefers-reduced-motion:reduce){.franvi-stage,#franviCoach.pointing #franviBtn,#franviCoach.singing .fv-sparkles{animation:none}}
 
 /* ---------- Ronda 2: lectura móvil, pentagrama tocable, escalas y acordes ---------- */
 body{font-size:16px}
@@ -241,10 +245,10 @@ button.stepchip{cursor:pointer;font:inherit}button.stepchip.on,.pianorow .wk.on,
 .voicebar b{width:86px;text-align:right;color:var(--gold2)}
 .voicebar .track{flex:1;height:16px;background:#102940;border:1px solid #29445c;border-radius:8px;position:relative}
 .voicebar .fill{position:absolute;top:2px;bottom:2px;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.pianorow{display:flex;gap:3px;margin:10px 0;position:relative}
-.pianorow .wk{flex:1;background:#f0f1ee;color:#102033;border-radius:0 0 7px 7px;height:92px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-weight:800;font-size:13px;position:relative}
+.pianorow{display:flex;gap:3px;margin:10px 0;position:relative;width:100%;max-width:100%}
+.pianorow .wk{flex:1 1 0;min-width:0;overflow:hidden;padding-left:0;padding-right:0;background:#f0f1ee;color:#102033;border-radius:0 0 7px 7px;height:92px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-weight:800;font-size:13px;position:relative}
 .pianorow .wk.hot{background:linear-gradient(180deg,var(--gold2),var(--gold))}
-.pianorow .bk{position:absolute;top:0;width:9%;height:56px;background:#1b2c3d;border:1px solid #36536b;border-radius:0 0 5px 5px;z-index:2;color:var(--gold2);font-size:10.5px;font-weight:800;padding:34px 0 0;cursor:pointer}
+.pianorow .bk{position:absolute;top:0;width:9%;height:56px;background:#1b2c3d;border:1px solid #36536b;border-radius:0 0 5px 5px;z-index:2;color:var(--gold2);font-size:9.5px;font-weight:800;padding:34px 0 0;white-space:nowrap;overflow:hidden;cursor:pointer}
 .pianorow button.wk{border:0;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion:reduce){.breathstage .lung{animation:none}.breathstage .lung,.breathstage .ribs,.breathstage .diaphragm,.breathstage .abdomen{transition:none}}
 </style>
@@ -457,15 +461,38 @@ var layers=[document.getElementById('franviImg'),document.getElementById('franvi
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var animState='idle',frame=0,frameDir=1,frameTimer=null,stateTimer=null,singUntil=0,clickCount=0;
 function visible(){return !coach.hidden&&!document.hidden;}
-/* Crossfade entre dos capas: el frame nuevo entra fundiéndose sobre el
-   anterior; sin saltos ni sangrado del frame vecino. */
+/* Crossfade sin titileo: la capa inferior permanece SIEMPRE opaca y el
+   frame nuevo se funde ENCIMA. Antes ambas capas transicionaban a la vez
+   (una 0->1 y la otra 1->0): a mitad del fundido las dos quedaban
+   semitransparentes, se veía el fondo a través de la silueta y la imagen
+   titilaba en cada cambio de frame. Además la imagen de fondo solo se
+   reasigna cuando cambia la pose de esa capa, para no forzar repintado
+   ni redecodificación del sprite en cada frame. */
+var layerPose=[null,null],fadingLayer=null,fadeTimer=null;
+function finalizeFade(){
+ if(fadingLayer===null)return;
+ clearTimeout(fadeTimer);
+ var top=layers[fadingLayer],bottom=layers[activeLayer];
+ top.style.transition='none';top.style.opacity='1';top.style.zIndex='1';
+ bottom.style.transition='none';bottom.style.opacity='0';bottom.style.zIndex='0';
+ activeLayer=fadingLayer;fadingLayer=null;
+}
 function showFrame(name,i){
- var next=layers[1-activeLayer],cur=layers[activeLayer];
- next.style.backgroundImage='url('+EXPR[name]+')';
+ finalizeFade();
+ var nextIdx=1-activeLayer,next=layers[nextIdx],cur=layers[activeLayer];
+ if(layerPose[nextIdx]!==name){next.style.backgroundImage='url('+EXPR[name]+')';layerPose[nextIdx]=name;}
  next.style.backgroundPosition=(i*100/3)+'% 50%';
- if(reduced){cur.classList.remove('on');next.classList.add('on');}
- else{next.classList.add('on');cur.classList.remove('on');}
- activeLayer=1-activeLayer;frame=i;
+ frame=i;
+ if(reduced||layerPose[activeLayer]===null){
+  cur.style.transition='none';cur.style.opacity='0';cur.style.zIndex='0';
+  next.style.transition='none';next.style.opacity='1';next.style.zIndex='1';
+  activeLayer=nextIdx;return;
+ }
+ next.style.zIndex='2';next.style.transition='none';next.style.opacity='0';
+ void next.offsetWidth;
+ next.style.transition='opacity .38s ease-in-out';next.style.opacity='1';
+ fadingLayer=nextIdx;
+ fadeTimer=setTimeout(finalizeFade,420);
 }
 function frameStep(){
  if(!visible()||reduced)return;
@@ -492,7 +519,7 @@ function express(name){
    overlays sobre el rostro. */
 function mouthPulse(){}
 function talkMouth(){}
-if('requestIdleCallback' in window)requestIdleCallback(function(){Object.keys(EXPR).forEach(function(k){var i=new Image();i.src=EXPR[k];});});
+Object.keys(EXPR).forEach(function(k){var i=new Image();i.src=EXPR[k];if(i.decode)i.decode().catch(function(){});});
 function pick(kind){var arr=PHRASES[kind]||PHRASES.tip;var i;do{i=Math.floor(Math.random()*arr.length);}while(arr.length>1&&i===lastIdx[kind]);lastIdx[kind]=i;return arr[i];}
 function say(kind,mood,ms){
  if(coach.hidden)return;
@@ -2927,10 +2954,23 @@ function playEarEvents(q){
 }
 function earPianoHTML(q){
  const [lo,hi]=q.piano;
- let keys='';
- for(let m=lo;m<=hi;m++){
-  const black=NAMES_ES[m%12].includes('♯');
-  keys+='<button class="key'+(black?' black':'')+'" data-ear-key="'+m+'" aria-label="'+midiName(m)+'">'+NAMES_ES[m%12]+'</button>';
+ /* Piano de verdad: blancas en fila ocupando todo el ancho y negras
+    encima, entre blancas. Antes las ~18 teclas cromáticas iban en una
+    sola fila flex con el ancho mínimo de su etiqueta («Do♯»), así que
+    en el móvil el teclado se salía de pantalla y perdía el aspecto.
+    Se amplía a la blanca vecina en los extremos para que ninguna
+    tecla negra quede colgando del borde. */
+ const isBlack=m=>NAMES_ES[m%12].includes('♯');
+ let from=lo;while(isBlack(from))from--;
+ let to=hi;while(isBlack(to))to++;
+ const whites=[];for(let m=from;m<=to;m++)if(!isBlack(m))whites.push(m);
+ const W=whites.length,blackW=62/W; /* % del ancho total */
+ let keys=whites.map(m=>'<button class="key" data-ear-key="'+m+'" aria-label="'+midiName(m)+'">'+NAMES_ES[m%12]+'</button>').join('');
+ for(let m=from;m<=to;m++){
+  if(!isBlack(m))continue;
+  const before=whites.filter(w=>w<m).length;
+  const left=(before/W*100-blackW/2).toFixed(3);
+  keys+='<button class="key black" data-ear-key="'+m+'" aria-label="'+midiName(m)+'" style="left:'+left+'%;width:'+blackW.toFixed(3)+'%">♯</button>';
  }
  return '<div class="keys earpiano" style="height:130px">'+keys+'</div>'
   +'<p class="small">Tu secuencia: <strong data-ear-input style="color:var(--gold2)">—</strong></p>'
