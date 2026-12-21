@@ -1,0 +1,25 @@
+{
+ "background_color": "#061321",
+ "description": "Entrenamiento auditivo y vocal de FV | Canto coral, formación y adoración. Voces que se unen, adoración que transforma.",
+ "display": "standalone",
+ "icons": [
+  {
+   "purpose": "any",
+   "sizes": "any",
+   "src": "logo-fv.svg",
+   "type": "image/svg+xml"
+  },
+  {
+   "purpose": "maskable",
+   "sizes": "any",
+   "src": "logo-fv.svg",
+   "type": "image/svg+xml"
+  }
+ ],
+ "lang": "es",
+ "name": "VocalEar Studio · FV",
+ "scope": "./",
+ "short_name": "VocalEar FV",
+ "start_url": "./index.html",
+ "theme_color": "#061321"
+}

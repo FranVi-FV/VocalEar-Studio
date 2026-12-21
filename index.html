@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061321">
+<meta name="description" content="VocalEar Studio, de FV | Canto coral, formación y adoración. Entrenamiento auditivo y vocal: afinador en vivo, escalas, acordes y progreso. Voces que se unen, adoración que transforma.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo-fv.svg" type="image/jpeg">
+<link rel="apple-touch-icon" href="logo-fv.svg">
+<title>VocalEar Studio · FV</title>
+<style>
+:root{--navy:#061321;--panel:#0b2034;--panel2:#102a42;--gold:#dfb84f;--gold2:#ffe08a;--blue:#36b7ff;--green:#31df91;--red:#ff666d;--text:#f4f7fb;--muted:#a7bbce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#102b45 0%,var(--navy) 55%,#03080f 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #24384a;position:sticky;top:0;background:#061321ed;backdrop-filter:blur(14px);z-index:5}
+.logo{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);object-fit:cover;box-shadow:0 0 20px #dcb74c33;background:#071421}
+.brand{font-weight:850;letter-spacing:.3px;font-size:18px}.brand span{color:var(--gold2)}.sub{font-size:10px;letter-spacing:3px;color:var(--muted)}
+main{max-width:760px;margin:auto;padding:18px 15px 96px}.eyebrow{font-size:11px;color:var(--gold);letter-spacing:2px;font-weight:800}.hero{padding:22px 18px;border:1px solid #38506a;border-radius:22px;background:linear-gradient(135deg,#102b44,#081827 65%);box-shadow:0 14px 45px #0005;position:relative;overflow:hidden}.hero:after{content:"♫";position:absolute;right:8px;top:-25px;font-size:150px;color:#dfb84f0c;pointer-events:none}
+h1{font-size:28px;line-height:1.12;margin:10px 0}.hero p,.muted{color:var(--muted);line-height:1.5;font-size:14px}.progressline{height:8px;background:#243a4e;border-radius:9px;overflow:hidden;margin:12px 0}.progressline span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:9px;transition:width .3s}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:linear-gradient(145deg,#102940,#091a2a);border:1px solid #29445c;border-radius:17px;padding:16px;min-height:126px;color:var(--text);text-align:left;cursor:pointer;transition:.15s}.card:active{transform:scale(.98)}.card .ico{font-size:25px;margin-bottom:10px}.card strong{display:block;font-size:14px}.card small{display:block;color:var(--muted);margin-top:5px;line-height:1.35}.card.gold{border-color:#8b7138}.card.green{border-color:#1c8060}.card.blue{border-color:#216a94}
+.panel{background:#091a2a;border:1px solid #29445c;border-radius:20px;padding:17px;margin-top:15px}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.btn{border:1px solid #61778a;background:#0b2034;color:var(--text);border-radius:13px;padding:12px 14px;font-weight:750;font-size:14px;cursor:pointer}.btn:active{transform:scale(.98)}.btn.goldbtn{background:linear-gradient(135deg,#f3d36f,#c7972c);color:#111722;border:0}.btn.primary{border-color:#2689bf;background:#0b3551}.btn:disabled{opacity:.45;cursor:default}.btn.correct{border-color:var(--green);background:#123d2c}.btn.wrong{border-color:var(--red);background:#3d171b}
+nav{position:fixed;bottom:0;left:0;right:0;background:#061321f5;border-top:1px solid #263b4e;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(12px)}nav button{background:none;border:0;color:#9fb2c4;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center;min-width:54px;cursor:pointer}nav button span{font-size:20px}nav button.active{color:var(--gold2)}
+.screen{display:none}.screen.active{display:block}.pill{display:inline-block;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;background:#173d31;color:#68f0b2}.noteCircle{width:210px;height:210px;margin:18px auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#103c47,#071521 68%);border:8px solid rgba(255,255,255,.18);box-shadow:0 0 30px #31df9124;transition:border-color .15s}.noteCircle .note{font-size:44px;font-weight:850}.noteCircle .hz{font-size:17px;color:var(--gold2)}.noteCircle .status{font-size:12px;color:var(--green);font-weight:800;margin-top:5px;text-align:center;padding:0 12px}
+button,select{font:inherit}select{background:#102940;color:white;border:1px solid #36536b;border-radius:10px;padding:10px;width:100%;margin:8px 0}.keys{display:flex;gap:4px;align-items:flex-end;height:115px;margin:18px 0}.key{flex:1;background:#f0f1ee;color:#102033;border-radius:0 0 7px 7px;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;font-size:12px;transition:.15s}.key.black{height:68%;background:#1b2c3d;color:#cfe2f2}.key.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111722;transform:translateY(3px)}.listitem{padding:13px 0;border-bottom:1px solid #20364a;display:flex;gap:10px;align-items:center}.listitem:last-child{border:0}.dot{width:10px;height:10px;border-radius:50%;flex:none}.small{font-size:12px;color:var(--muted)}.metric{font-size:28px;font-weight:850;color:var(--gold2)}footer{text-align:center;color:#60788e;font-size:11px;padding:20px}
+.meter{position:relative;height:34px;background:#0b2034;border:1px solid #29445c;border-radius:10px;margin:10px 0 4px;overflow:hidden}
+.meter .zone{position:absolute;top:0;bottom:0;left:37.5%;width:25%;background:#31df9126;border-left:1px solid #31df9166;border-right:1px solid #31df9166}
+.meter .center{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold)}
+.meter .needle{position:absolute;top:3px;bottom:3px;width:6px;border-radius:3px;background:var(--blue);left:50%;transform:translateX(-50%);transition:left .08s linear,background .15s}
+.meterlabels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.holdbar{height:10px;background:#243a4e;border-radius:6px;overflow:hidden;margin:8px 0}.holdbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#8ff5c4);transition:width .1s linear}
+details.lesson{border-bottom:1px solid #20364a;padding:12px 0}details.lesson:last-child{border:0}details.lesson summary{cursor:pointer;font-weight:750;list-style:none;display:flex;gap:10px;align-items:center}details.lesson summary::-webkit-details-marker{display:none}details.lesson .body{color:var(--muted);font-size:14px;line-height:1.55;padding:8px 0 2px 20px}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{border:1px solid #36536b;background:#102940;color:var(--text);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer}.chip.sel{border-color:var(--gold);color:var(--gold2);background:#2a2110}
+audio{width:100%;margin-top:10px}
+.staffwrap{background:#07182a;border:1px solid #29445c;border-radius:14px;padding:8px 4px;margin:12px 0;overflow-x:auto}
+.staff{display:block;margin:auto;max-width:100%;height:auto}
+.staffline{stroke:#8fb0c9;stroke-width:1.4}
+.staff .clef{stroke:var(--gold);stroke-width:3}
+.staff .stem{stroke:#f4f7fb;stroke-width:2}
+.staff .notehead{fill:#f4f7fb}
+.staff .accidental{fill:var(--gold2);font-size:20px;font-weight:700}
+.staff .notelabel{fill:var(--gold2);font-size:13px;font-weight:800;text-anchor:middle}
+.lessonrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#0b2034;border:1px solid #29445c;border-radius:14px;padding:13px 14px;margin:9px 0;color:var(--text);cursor:pointer}
+.lessonrow:active{transform:scale(.99)}
+.lessonrow-main{flex:1}.lessonrow-main strong{display:block;font-size:14px}.lessonrow-main small{display:block;color:var(--muted);margin-top:3px;line-height:1.35}
+.keypoints{background:#0b2034;border:1px solid #8b7138;border-radius:14px;padding:13px 16px;margin-top:12px}
+.keypoints ul{margin:8px 0 2px;padding-left:19px;color:var(--muted);font-size:14px;line-height:1.6}
+.earpiano .key{border:0;cursor:pointer;font:inherit}.earpiano .key:disabled{opacity:.7;cursor:default}
+.quizoptions{display:grid;gap:9px;margin:12px 0}
+.quizopt{text-align:left}
+@media(min-width:600px){.quizoptions{grid-template-columns:1fr 1fr}}
+@media(min-width:600px){main{padding-top:26px}.hero{padding:30px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- FranVi mini (coach) ---------- */
+#franviCoach{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:flex-end;gap:8px;max-width:min(92vw,340px);animation:fvIn .5s ease both}
+@keyframes fvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#franviBubble{background:#0d2742;border:1.5px solid var(--gold);color:var(--text);border-radius:16px 16px 4px 16px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 10px 30px #0008;max-width:230px}
+#franviBubble strong{color:var(--gold2);display:block;font-size:11px;letter-spacing:1.5px;margin-bottom:2px}
+#franviBubble.pop{animation:fvPop .35s ease}
+@keyframes fvPop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+#franviBtn{flex:none;width:76px;height:76px;border-radius:50%;border:2.5px solid var(--gold);background:radial-gradient(circle at 50% 32%,#173a5c,#081827 75%);cursor:pointer;padding:2px;box-shadow:0 10px 26px #0009;position:relative}
+#franviBtn svg{width:100%;height:100%;display:block;animation:fvFloat 3.2s ease-in-out infinite}
+@keyframes fvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#franviCoach.celebrate #franviBtn svg{animation:fvJump .55s ease 2}
+@keyframes fvJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px) rotate(-2deg)}70%{transform:translateY(0) rotate(2deg)}}
+#franviCoach.encourage #franviBtn svg{animation:fvNod .5s ease 2}
+@keyframes fvNod{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+#franviHide{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);background:#0b2034;color:var(--gold2);font-size:12px;line-height:1;cursor:pointer;padding:0}
+#franviShow{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 50% 32%,#173a5c,#081827 75%);cursor:pointer;padding:2px;box-shadow:0 8px 22px #0009}
+#franviShow svg{width:100%;height:100%;display:block}
+.fv-spark{opacity:0;transition:opacity .2s}
+#franviCoach.celebrate .fv-spark{opacity:1}
+.fv-mouth-big,.fv-eyes-happy,.fv-brow-think,.fv-think-dot{display:none}
+#franviCoach.celebrate .fv-mouth-big{display:block}
+#franviCoach.celebrate .fv-mouth{display:none}
+#franviCoach.celebrate .fv-eyes-happy{display:block}
+#franviCoach.celebrate .fv-eyes{display:none}
+#franviCoach.thinking .fv-brow-think{display:block}
+#franviCoach.thinking .fv-think-dot{display:block}
+@media (prefers-reduced-motion:reduce){#franviCoach,#franviBubble.pop,#franviBtn svg,#franviCoach.celebrate #franviBtn svg,#franviCoach.encourage #franviBtn svg{animation:none}}
+</style>
+</head>
+<body>
+<header><img class="logo" src="logo-fv.svg" alt="Logo FV"><div><div class="brand">VocalEar <span>Studio</span></div><div class="sub">FV · CANTO CORAL, FORMACIÓN Y ADORACIÓN</div></div></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><div class="eyebrow">FV · TU ESTUDIO VOCAL PERSONAL</div><h1>Tu oído. Tu voz.<br><span style="color:var(--gold2)">Tu evolución.</span></h1><p>Entrena afinación, reconoce intervalos y construye una base musical sólida, paso a paso. <em style="color:var(--gold2)">Voces que se unen, adoración que transforma.</em></p><div class="row between"><span class="small">Ruta de aprendizaje</span><strong style="color:var(--gold2)" id="homePct">0%</strong></div><div class="progressline"><span id="homeBar" style="width:0%"></span></div><span class="pill" id="homeLevel">● Nivel principiante</span> <span class="pill" id="homeStreak" style="background:#2a2110;color:var(--gold2)">🔥 Racha: 0 días</span></div>
+ <div class="sectionhead"><h2>Tu entrenamiento</h2><span class="small">MÓDULOS</span></div>
+ <div class="cards">
+  <button class="card green" data-go="tuner"><div class="ico">🎙️</div><strong>Afinación en vivo</strong><small>Practica notas y estabilidad vocal con tu micrófono.</small></button>
+  <button class="card blue" data-go="theory"><div class="ico">📖</div><strong>Teoría musical</strong><small>Cuatro niveles con ejercicios y evaluaciones.</small></button>
+  <button class="card gold" data-go="ear"><div class="ico">👂</div><strong>Entrenamiento auditivo</strong><small>Notas, intervalos, melodías y progresiones de oído.</small></button>
+  <button class="card" data-go="scales"><div class="ico">🎼</div><strong>Escalas</strong><small>Escucha la escala y cántala nota a nota.</small></button>
+  <button class="card" data-go="chords"><div class="ico">🎹</div><strong>Acordes</strong><small>Escucha y reconoce tríadas y cuatriadas.</small></button>
+  <button class="card" data-go="progress"><div class="ico">📈</div><strong>Mi progreso</strong><small>Tu avance real, guardado en este dispositivo.</small></button>
+  <button class="card" data-go="teacher"><div class="ico">🛠️</div><strong>Zona docente</strong><small>Biblioteca de ejercicios y audio local.</small></button>
+ </div>
+ <div class="panel"><div class="eyebrow">RETO DEL DÍA</div><h3 style="margin:8px 0" id="dailyTitle">Canta una nota estable</h3><p class="muted" id="dailyText">Respira con comodidad, escucha la referencia e intenta mantener el tono durante unos segundos.</p><button class="btn goldbtn" id="dailyBtn">Comenzar reto →</button></div>
+</section>
+
+<section id="tuner" class="screen">
+ <div class="eyebrow">PRÁCTICA VOCAL</div><h1>Medidor de afinación</h1><p class="muted">Elige una nota objetivo, escúchala y cántala sostenida. Mantén el tono dentro de la zona verde para completar el ejercicio. Usa auriculares para que la referencia no entre por el micrófono.</p>
+ <div class="panel">
+  <div class="panel" style="margin:0 0 14px">
+   <label for="targetNote">Nota objetivo para practicar</label>
+   <div class="row"><button class="btn" id="prevNote" aria-label="Nota anterior">◀</button><select id="targetNote" style="flex:1"></select><button class="btn" id="nextNote" aria-label="Nota siguiente">▶</button></div>
+   <p class="small" id="targetInfo">Objetivo: La4 · 440 Hz. El indicador compara tu voz con esta nota.</p>
+   <div class="chiprow" id="rangeChips">
+    <button class="chip" data-range="grave">Voz grave</button>
+    <button class="chip sel" data-range="media">Voz media</button>
+    <button class="chip" data-range="aguda">Voz aguda</button>
+   </div>
+  </div>
+  <div class="row between" style="flex-wrap:wrap"><button class="btn primary" id="micBtn">🎙 Activar micrófono</button><button class="btn" id="refBtn">🔊 Escuchar La4</button><button class="btn" id="pauseBtn">Ⅱ Pausar</button></div>
+  <div class="noteCircle" id="noteCircle"><div class="small">NOTA DETECTADA</div><div class="note" id="note">—</div><div class="hz" id="hz">— Hz</div><div class="status" id="status">MICRÓFONO INACTIVO</div></div>
+  <div class="meter"><div class="zone"></div><div class="center"></div><div class="needle" id="needle"></div></div>
+  <div class="meterlabels"><span>−50 cents · baja</span><span>objetivo</span><span>alta · +50 cents</span></div>
+  <div class="sectionhead"><h2>Desviación de afinación</h2><strong id="accuracy" style="color:var(--gold2)">— cents</strong></div>
+  <p class="small" style="margin:0">Estabilidad: mantén la nota afinada <strong id="holdSecs">3</strong> segundos</p>
+  <div class="holdbar"><span id="holdBar"></span></div>
+  <p class="small" id="hint">Pulsa «Activar micrófono» y acepta el permiso.</p>
+ </div>
+ <div class="panel">
+  <div class="eyebrow">EJERCICIO GUIADO</div>
+  <h3 style="margin:8px 0">Adivina y afina la nota</h3>
+  <p class="muted">La app elige una nota de tu registro, la escuchas y debes cantarla afinada y estable. Suma aciertos seguidos.</p>
+  <div class="row between" style="flex-wrap:wrap"><button class="btn goldbtn" id="exerciseBtn">▶ Nuevo ejercicio</button><strong id="exerciseScore" style="color:var(--gold2)">Aciertos: 0 / 0</strong></div>
+  <p class="small" id="exerciseMsg">Pulsa «Nuevo ejercicio» para empezar. Necesitas el micrófono activo para cantar tu respuesta.</p>
+ </div>
+ <div class="panel"><h3>Consejo vocal</h3><p class="muted">Evita empujar la voz. Mantén una postura cómoda y deja que la respiración apoye la emisión. Canta con una vocal abierta («a» o «u») a volumen cómodo.</p></div>
+</section>
+
+<section id="theory" class="screen"><div class="eyebrow">COMPRENDER LA MÚSICA</div><h1>Teoría musical</h1><p class="muted">Cuatro niveles progresivos: fundamentos, lectura y ritmo, escalas e intervalos, acordes y armonía. Cada lección trae ejemplo en pentagrama, audio y un ejercicio corto; cada nivel cierra con su evaluación. Puedes leer todo en el orden que quieras: la evaluación se desbloquea al completar las lecciones del nivel.</p><div id="theoryApp"></div></section>
+
+<section id="ear" class="screen"><div class="eyebrow">EDUCAR EL OÍDO</div><h1>Entrenamiento auditivo</h1><p class="muted">Sesiones cortas de 10 preguntas por nivel: iguales o diferentes, comparación de alturas, notas, intervalos, escalas, memoria melódica, progresiones armónicas y escuchar-y-cantar. Todo con piano en afinación exacta y retroalimentación inmediata.</p><div id="earApp"></div></section>
+
+<section id="scales" class="screen"><div class="eyebrow">ENTRENAMIENTO TONAL</div><h1>Escalas vocales</h1>
+ <div class="panel">
+  <label for="scaleType">Tipo de escala</label><select id="scaleType"><option value="mayor">Mayor</option><option value="menor">Menor natural</option><option value="pentatonica">Pentatónica mayor</option><option value="pentamenor">Pentatónica menor</option></select>
+  <label for="scaleRoot">Nota inicial (tónica)</label><select id="scaleRoot"></select>
+  <label for="voiceType">Tu registro vocal</label><select id="voiceType"><option value="soprano">Soprano</option><option value="mezzo">Mezzo-soprano</option><option value="contralto">Contralto</option><option value="tenor" selected>Tenor</option><option value="baritono">Barítono</option><option value="bajo">Bajo</option></select>
+  <div class="keys" id="scaleKeys"></div>
+  <p class="muted" id="scaleDesc"></p>
+  <div class="row" style="flex-wrap:wrap"><button class="btn goldbtn" id="scalePlay">▶ Escuchar escala</button><button class="btn primary" id="scaleSing">🎙 Cantarla nota a nota</button></div>
+  <p class="small" id="scaleMsg">Escucha la escala completa y luego cántala: la app avanzará nota a nota cuando afines cada una.</p>
+ </div>
+</section>
+
+<section id="chords" class="screen"><div class="eyebrow">OÍDO ARMÓNICO</div><h1>Laboratorio de acordes</h1>
+ <div class="panel">
+  <label for="chordRoot">Nota raíz</label><select id="chordRoot"></select>
+  <label for="chordType">Tipo de acorde</label><select id="chordType"><option value="mayor">Tríada mayor</option><option value="menor">Tríada menor</option><option value="maj7">Cuatriada maj7</option><option value="dom7">Cuatriada dominante 7</option><option value="min7">Cuatriada menor 7</option><option value="dim">Tríada disminuida</option></select>
+  <div class="keys" id="chordKeys"></div>
+  <p class="muted" id="chordDesc"></p>
+  <div class="row" style="flex-wrap:wrap"><button class="btn goldbtn" id="chordPlay">▶ Escuchar acorde</button><button class="btn" id="chordArp">🎹 Arpegio</button></div>
+  <p class="small">Primero escucha las notas por separado (arpegio) y después el conjunto. Intenta cantar cada nota del acorde.</p>
+ </div>
+ <div class="panel">
+  <div class="eyebrow">RETO DE OÍDO</div><h3 style="margin:8px 0">¿Qué acorde suena?</h3>
+  <p class="muted">Escucha un acorde misterioso y elige su tipo.</p>
+  <button class="btn goldbtn" id="quizBtn">▶ Nuevo acorde misterioso</button>
+  <div class="chiprow" id="quizOptions"></div>
+  <p class="small" id="quizMsg">Tu puntaje se guarda en Mi progreso.</p>
+ </div>
+</section>
+
+<section id="progress" class="screen"><div class="eyebrow">TU EVOLUCIÓN</div><h1>Mi progreso</h1>
+ <div class="panel">
+  <div class="row between" style="flex-wrap:wrap;gap:16px">
+   <div><div class="small">Notas afinadas y estables</div><div class="metric" id="pNotes">0</div></div>
+   <div><div class="small">Mejor desviación</div><div class="metric" id="pBest">—</div></div>
+   <div><div class="small">Racha de práctica</div><div class="metric" id="pStreak">0 días</div></div>
+  </div>
+  <div class="sectionhead"><h2>Habilidades</h2><span class="small">SEGÚN TU PRÁCTICA</span></div>
+  <p class="small">Afinación y estabilidad</p><div class="progressline"><span id="skillTune" style="width:0%;background:var(--green)"></span></div>
+  <p class="small">Entrenamiento auditivo</p><div class="progressline"><span id="skillEar" style="width:0%;background:var(--gold2)"></span></div>
+  <p class="small">Reconocimiento de acordes</p><div class="progressline"><span id="skillChord" style="width:0%;background:var(--blue)"></span></div>
+  <p class="small">Teoría musical</p><div class="progressline"><span id="skillTheory" style="width:0%;background:var(--gold)"></span></div>
+  <p class="small" id="progressDetail">Todavía no hay práctica registrada. Activa el micrófono en Práctica y afina tu primera nota.</p>
+  <button class="btn" id="resetProgress">↻ Reiniciar mi progreso</button>
+ </div>
+</section>
+
+<section id="teacher" class="screen"><div class="eyebrow">ESPACIO DOCENTE</div><h1>Administración</h1>
+ <div class="panel"><h3>Biblioteca de ejercicios</h3>
+  <div class="listitem"><div class="dot" style="background:var(--green)"></div><div><strong>Respiración diafragmática</strong><div class="small">Técnica vocal · Principiante</div></div></div>
+  <div class="listitem"><div class="dot" style="background:var(--gold)"></div><div><strong>Intervalos de quinta</strong><div class="small">Intervalos · Intermedio</div></div></div>
+  <div class="listitem"><div class="dot" style="background:var(--red)"></div><div><strong>Polifonía SATB</strong><div class="small">Polifonía · Avanzado</div></div></div>
+  <p class="muted">Puedes abrir un audio de tu dispositivo para reproducirlo aquí mismo (pista de práctica, ejemplo cantado). El archivo no se sube a ningún servidor: se reproduce localmente. Las cuentas docentes y la biblioteca compartida quedan para una etapa con servidor.</p>
+  <button class="btn" id="uploadBtn">🎧 Abrir audio local</button>
+  <input type="file" id="fileInput" accept="audio/*,.mid,.midi" hidden>
+  <p id="fileName" class="small"></p>
+  <audio id="localAudio" controls hidden></audio>
+ </div>
+</section>
+<footer><img src="logo-fv.svg" alt="Logo FV" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);object-fit:cover"><br>VocalEar Studio · FV | Canto coral, formación y adoración<br>Voces que se unen, adoración que transforma.<br>Contacto FV: <a href="mailto:francisvieramaonline@gmail.com" style="color:var(--gold2);text-decoration:none">francisvieramaonline@gmail.com</a></footer>
+</main>
+<nav>
+ <button class="active" data-go="home"><span>⌂</span>Inicio</button>
+ <button data-go="theory"><span>▤</span>Teoría</button>
+ <button data-go="tuner"><span>🎙</span>Práctica</button>
+ <button data-go="ear"><span>👂</span>Oído</button>
+ <button data-go="progress"><span>◴</span>Progreso</button>
+</nav>
+<div id="franviCoach">
+ <div id="franviBubble" role="status" aria-live="polite"><strong>FRANVI</strong><span id="franviText">¡Hola! Soy FranVi.</span></div>
+ <button id="franviBtn" type="button" aria-label="FranVi: tocar para un consejo"><svg viewBox="0 0 100 100" role="img" aria-label="FranVi, tu profesora de música">
+<path d="M50 6 C28 6 20 24 21 44 C22 62 18 78 14 92 L86 92 C82 78 78 62 79 44 C80 24 72 6 50 6Z" fill="#2a1a12"/>
+<path d="M34 92 C36 76 42 68 50 68 C58 68 64 76 66 92Z" fill="#0e2c4c"/>
+<path d="M42 70 L50 80 L58 70 L54 68 L50 73 L46 68Z" fill="#dfb84f"/>
+<ellipse cx="50" cy="42" rx="19" ry="21" fill="#f2c49b"/>
+<path d="M31 40 C30 22 40 13 50 13 C60 13 70 22 69 40 C66 28 60 24 50 24 C40 24 34 28 31 40Z" fill="#2a1a12"/>
+<circle cx="30" cy="52" r="2.6" fill="#ffe08a"/><circle cx="70" cy="52" r="2.6" fill="#ffe08a"/>
+<g class="fv-eyes"><circle cx="43" cy="43" r="2.4" fill="#241610"/><circle cx="57" cy="43" r="2.4" fill="#241610"/><circle cx="43.8" cy="42.2" r=".8" fill="#fff"/><circle cx="57.8" cy="42.2" r=".8" fill="#fff"/></g>
+<g class="fv-eyes-happy" stroke="#241610" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M39 44 Q43 39 47 44"/><path d="M53 44 Q57 39 61 44"/></g>
+<path d="M39 37 Q43 35 47 37" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path class="fv-brow-think" d="M53 35 Q57 33 61 36" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="38" cy="51" rx="3.4" ry="2.2" fill="#f0a58a" opacity=".65"/><ellipse cx="62" cy="51" rx="3.4" ry="2.2" fill="#f0a58a" opacity=".65"/>
+<path class="fv-mouth" d="M44 54 Q50 59 56 54" stroke="#a34a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path class="fv-mouth-big" d="M43 53 Q50 63 57 53 Q50 57 43 53Z" fill="#8c3b2e"/>
+<g transform="rotate(-18 74 74)"><rect x="72" y="70" width="4" height="16" rx="2" fill="#3a4a5a"/><circle cx="74" cy="66" r="6" fill="#1b2c3d" stroke="#dfb84f" stroke-width="1.6"/></g>
+<text x="13" y="30" font-size="15" fill="#ffe08a">♪</text>
+<g class="fv-spark" fill="#ffe08a"><path d="M16 52 l1.8 4 4 1.8 -4 1.8 L16 64 l-1.8-4.4 -4-1.8 4-1.8Z"/><path d="M84 34 l1.5 3.4 3.4 1.5 -3.4 1.5 L84 44 l-1.5-3.6 -3.4-1.5 3.4-1.5Z"/><circle cx="24" cy="20" r="1.8"/><circle cx="78" cy="16" r="1.6"/></g>
+<g class="fv-think-dot" fill="#ffe08a"><circle cx="82" cy="26" r="2"/><circle cx="87" cy="19" r="2.8"/></g>
+</svg><span id="franviHide" role="button" aria-label="Ocultar a FranVi" title="Ocultar">×</span></button>
+</div>
+<button id="franviShow" type="button" aria-label="Mostrar a FranVi" title="Mostrar a FranVi" hidden><svg viewBox="0 0 100 100" role="img" aria-label="FranVi, tu profesora de música">
+<path d="M50 6 C28 6 20 24 21 44 C22 62 18 78 14 92 L86 92 C82 78 78 62 79 44 C80 24 72 6 50 6Z" fill="#2a1a12"/>
+<path d="M34 92 C36 76 42 68 50 68 C58 68 64 76 66 92Z" fill="#0e2c4c"/>
+<path d="M42 70 L50 80 L58 70 L54 68 L50 73 L46 68Z" fill="#dfb84f"/>
+<ellipse cx="50" cy="42" rx="19" ry="21" fill="#f2c49b"/>
+<path d="M31 40 C30 22 40 13 50 13 C60 13 70 22 69 40 C66 28 60 24 50 24 C40 24 34 28 31 40Z" fill="#2a1a12"/>
+<circle cx="30" cy="52" r="2.6" fill="#ffe08a"/><circle cx="70" cy="52" r="2.6" fill="#ffe08a"/>
+<g class="fv-eyes"><circle cx="43" cy="43" r="2.4" fill="#241610"/><circle cx="57" cy="43" r="2.4" fill="#241610"/><circle cx="43.8" cy="42.2" r=".8" fill="#fff"/><circle cx="57.8" cy="42.2" r=".8" fill="#fff"/></g>
+<g class="fv-eyes-happy" stroke="#241610" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M39 44 Q43 39 47 44"/><path d="M53 44 Q57 39 61 44"/></g>
+<path d="M39 37 Q43 35 47 37" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path class="fv-brow-think" d="M53 35 Q57 33 61 36" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="38" cy="51" rx="3.4" ry="2.2" fill="#f0a58a" opacity=".65"/><ellipse cx="62" cy="51" rx="3.4" ry="2.2" fill="#f0a58a" opacity=".65"/>
+<path class="fv-mouth" d="M44 54 Q50 59 56 54" stroke="#a34a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path class="fv-mouth-big" d="M43 53 Q50 63 57 53 Q50 57 43 53Z" fill="#8c3b2e"/>
+<g transform="rotate(-18 74 74)"><rect x="72" y="70" width="4" height="16" rx="2" fill="#3a4a5a"/><circle cx="74" cy="66" r="6" fill="#1b2c3d" stroke="#dfb84f" stroke-width="1.6"/></g>
+<text x="13" y="30" font-size="15" fill="#ffe08a">♪</text>
+<g class="fv-spark" fill="#ffe08a"><path d="M16 52 l1.8 4 4 1.8 -4 1.8 L16 64 l-1.8-4.4 -4-1.8 4-1.8Z"/><path d="M84 34 l1.5 3.4 3.4 1.5 -3.4 1.5 L84 44 l-1.5-3.6 -3.4-1.5 3.4-1.5Z"/><circle cx="24" cy="20" r="1.8"/><circle cx="78" cy="16" r="1.6"/></g>
+<g class="fv-think-dot" fill="#ffe08a"><circle cx="82" cy="26" r="2"/><circle cx="87" cy="19" r="2.8"/></g>
+</svg></button>
+
+
+<script>
+/* ---------- FranVi mini: coach de la app ---------- */
+(function(){
+'use strict';
+var KEY='vocalear-franvi-coach';
+var coach=document.getElementById('franviCoach'),bubble=document.getElementById('franviBubble'),
+    text=document.getElementById('franviText'),showBtn=document.getElementById('franviShow');
+if(!coach)return;
+var PHRASES={
+ welcome:['¡Hola! Soy FranVi, tu profesora. ¿Entrenamos un rato?','¡Qué bueno verte! Unos minutos de práctica hoy valen oro.','Bienvenido a tu estudio. Comprender, escuchar y ejecutar: ese es el camino.','¡Hola, cantante! Elige un módulo y vamos paso a paso.'],
+ start:['¡Vamos! Escucha primero, responde después.','Tú puedes. Respira y concéntrate en el sonido.','Empieza suave: la precisión nace de la calma.','¡A entrenar el oído! Sin prisa, con atención.'],
+ correct:['¡Eso es! Muy bien escuchado.','¡Correcto! Tu oído está afinándose.','¡Excelente! Así se construye un cantante.','¡Bravo! Esa respuesta sonó a músico.','¡Muy bien! Sigue así.'],
+ streak:['¡Racha encendida! No la sueltes.','¡Vas imparable! Qué oído tan fino.','¡Tres seguidas! Esto ya es nivel coro pro.'],
+ wrong:['Casi. Escucha la explicación y sigue: así se aprende.','No pasa nada: cada error entrena el oído.','Tranquilo, el oído se educa repitiendo. ¡La próxima sale!','Buen intento. Quédate con la explicación y continúa.'],
+ lesson:['¡Lección completada! Un paso más en tu formación.','¡Muy bien! Ya tienes una herramienta nueva para cantar.','Lección lista. Ahora a aplicarla con la voz.'],
+ examPass:['¡Nivel aprobado! Estoy orgullosa de ti.','¡Felicidades! Ese nivel ya es tuyo.','¡Aprobado! Tu formación musical sigue creciendo.'],
+ examRetry:['Casi lo logras. Repasa las lecciones y vuelve: tú puedes.','No te rindas: la evaluación se repite y las preguntas cambian.'],
+ note:['¡Nota lograda y estable! Qué bonita afinación.','¡Eso! Voz firme y afinada.','¡Muy bien! Mantuviste el tono como un profesional.'],
+ scale:['¡Escala completa cantada! Tu voz ya conoce el camino.','¡Bravo! Escala entera, nota a nota.'],
+ sessionGood:['¡Qué buena sesión! Tu oído está en forma.','¡Excelente trabajo hoy!'],
+ sessionOk:['Buen trabajo. La constancia es la clave del coro.','Sesión completa: cada práctica suma.'],
+ tip:['Tip: inhala expandiendo abdomen y costillas bajas, sin subir los hombros.','Tip: antes de cantar una nota, escúchala en tu mente. Eso es oído interno.','Tip: en la segunda voz, escucha el acorde, no al cantante de al lado.','Tip: las líneas del pentagrama son MI-SOL-SI-RE-FA. Repítelas en ritmo.','Tip: canta más suave que la melodía cuando armonices: acompaña, no compitas.','Tip: una nota afinada se sostiene con aire constante, no con fuerza.','Tip: lee la nota, imagina su sonido y recién entonces cántala.','Tip: practica 5 minutos diarios; la racha vale más que una sesión larga.','Tip: si te pierdes en el coro, vuelve a la melodía y reengancha en la frase siguiente.','Tip: unifica las vocales con tu cuerda: el empaste nace de la pronunciación.']
+};
+var lastIdx={},timer=null,tipIdx=Math.floor(Math.random()*PHRASES.tip.length);
+function pick(kind){var arr=PHRASES[kind]||PHRASES.tip;var i;do{i=Math.floor(Math.random()*arr.length);}while(arr.length>1&&i===lastIdx[kind]);lastIdx[kind]=i;return arr[i];}
+function say(kind,mood,ms){
+ if(coach.hidden)return;
+ text.textContent=pick(kind);
+ coach.className=mood||'';
+ bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');
+ clearTimeout(timer);
+ timer=setTimeout(function(){coach.className='';},ms||4200);
+}
+function hiddenPref(){try{return localStorage.getItem(KEY)==='hidden';}catch(e){return false;}}
+function setHidden(h){coach.hidden=h;showBtn.hidden=!h;try{localStorage.setItem(KEY,h?'hidden':'shown');}catch(e){}}
+document.getElementById('franviHide').addEventListener('click',function(e){e.stopPropagation();setHidden(true);});
+showBtn.addEventListener('click',function(){setHidden(false);say('welcome','encourage');});
+document.getElementById('franviBtn').addEventListener('click',function(){text.textContent=PHRASES.tip[tipIdx++%PHRASES.tip.length];coach.className='thinking';bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');clearTimeout(timer);timer=setTimeout(function(){coach.className='';},6000);});
+if(hiddenPref())setHidden(true);else say('welcome','encourage',7000);
+setInterval(function(){var home=document.getElementById('home');if(home&&home.classList.contains('active')&&!coach.hidden)say('tip','thinking',7000);},60000);
+window.franvi={
+ say:say,
+ nav:function(id){if(id==='home')say('tip','thinking',7000);},
+ start:function(){say('start','encourage');},
+ answer:function(ok,streak){if(ok&&streak>=3)say('streak','celebrate');else if(ok)say('correct','celebrate');else say('wrong','encourage');},
+ lesson:function(){say('lesson','celebrate',6000);},
+ exam:function(passed){say(passed?'examPass':'examRetry',passed?'celebrate':'encourage',7000);},
+ note:function(){say('note','celebrate');},
+ scale:function(){say('scale','celebrate',6000);},
+ session:function(pct){say(pct>=70?'sessionGood':'sessionOk',pct>=70?'celebrate':'encourage',7000);}
+};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const screens=[...document.querySelectorAll('.screen')];
+function go(id){if(id!=='ear'&&typeof earSing!=='undefined')earSing=null;if(id==='ear'&&typeof renderEar==='function'&&earView==='home')renderEar();screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav [data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});if(window.franvi)franvi.nav(id);}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+
+/* ---------- Notas ---------- */
+const NAMES_ES=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const NAMES_EN=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const midiName=m=>NAMES_ES[(m%12+12)%12]+(Math.floor(m/12)-1);
+const midiNameEn=m=>NAMES_EN[(m%12+12)%12]+(Math.floor(m/12)-1);
+const midiFreq=m=>440*Math.pow(2,(m-69)/12);
+const RANGES={grave:[48,62],media:[55,69],aguda:[60,76]};
+let currentRange='media';
+
+/* ---------- Progreso guardado ---------- */
+const STORE_KEY='vocalear-studio-v2';
+let state={notesHit:0,bestCents:null,exerciseOk:0,exerciseTotal:0,chordOk:0,chordTotal:0,scalesDone:0,theoryRead:[],theory:{done:{},exams:{},correct:0,answered:0},ear:{sessions:0,correct:0,total:0,bestStreak:0,byType:{},levels:{}},lastDay:null,streak:0};
+try{const saved=JSON.parse(localStorage.getItem(STORE_KEY));if(saved&&typeof saved==='object')state=Object.assign(state,saved);}catch(e){}
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+function touchStreak(){
+ const today=new Date();const key=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+ if(state.lastDay===key)return;
+ const y=new Date(today);y.setDate(y.getDate()-1);
+ const yKey=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+ state.streak=(state.lastDay===yKey)?state.streak+1:1;
+ state.lastDay=key;saveState();
+}
+function renderProgress(){
+ $('pNotes').textContent=state.notesHit;
+ $('pBest').textContent=state.bestCents==null?'—':'±'+state.bestCents+'¢';
+ $('pStreak').textContent=state.streak+(state.streak===1?' día':' días');
+ const tune=Math.min(100,state.notesHit*4);
+ const chord=state.chordTotal?Math.round(100*state.chordOk/state.chordTotal):0;
+ const thStats=(typeof theoryStats==='function')?theoryStats():{pct:0,done:0,total:0,examsPassed:0,levels:0};
+ const theory=thStats.pct;
+ const earSt=(typeof earStats==='function')?earStats():{pct:0,sessions:0,correct:0,total:0,bestStreak:0,acc:0};
+ $('skillTune').style.width=tune+'%';$('skillEar').style.width=earSt.pct+'%';$('skillChord').style.width=chord+'%';$('skillTheory').style.width=theory+'%';
+ const overall=Math.round((tune+earSt.pct+chord+theory)/4);
+ $('homePct').textContent=overall+'%';$('homeBar').style.width=overall+'%';
+ $('homeLevel').textContent='● '+(overall>=70?'Nivel avanzado':overall>=35?'Nivel intermedio':'Nivel principiante');
+ $('homeStreak').textContent='🔥 Racha: '+state.streak+(state.streak===1?' día':' días');
+ $('exerciseScore').textContent='Aciertos: '+state.exerciseOk+' / '+state.exerciseTotal;
+ if(state.notesHit||state.chordTotal||thStats.done||earSt.total){
+  $('progressDetail').textContent='Notas estables: '+state.notesHit+' · Ejercicio guiado: '+state.exerciseOk+'/'+state.exerciseTotal+' · Acordes: '+state.chordOk+'/'+state.chordTotal+' · Escalas cantadas: '+state.scalesDone+' · Oído: '+earSt.correct+'/'+earSt.total+' aciertos en '+earSt.sessions+' sesiones (mejor racha '+earSt.bestStreak+') · Teoría: '+thStats.done+'/'+thStats.total+' lecciones, '+thStats.examsPassed+'/'+thStats.levels+' niveles aprobados. Todo se guarda solo en este dispositivo.';
+ }
+}
+$('resetProgress').addEventListener('click',()=>{
+ if(!confirm('¿Seguro que quieres borrar tu progreso guardado en este dispositivo?'))return;
+ state={notesHit:0,bestCents:null,exerciseOk:0,exerciseTotal:0,chordOk:0,chordTotal:0,scalesDone:0,theoryRead:[],theory:{done:{},exams:{},correct:0,answered:0},ear:{sessions:0,correct:0,total:0,bestStreak:0,byType:{},levels:{}},lastDay:null,streak:0};
+ saveState();renderProgress();theoryView={kind:'list'};quizRun=null;renderTheory();
+ if(typeof renderEar==='function'){earSession=null;earView='home';renderEar();}
+ $('progressDetail').textContent='Progreso reiniciado. Activa el micrófono en Práctica y afina tu primera nota.';
+});
+
+/* ---------- Audio: reproducción ---------- */
+let audioCtx=null;
+function ensureAudio(){
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ return audioCtx;
+}
+/* Tono tipo piano suave: fundamental + armónicos con envolvente. */
+function playNote(midi,when=0,dur=1.4,vol=0.22){
+ const ctx=ensureAudio();const t=ctx.currentTime+when;const f=midiFreq(midi);
+ const gain=ctx.createGain();gain.connect(ctx.destination);
+ gain.gain.setValueAtTime(0,t);
+ gain.gain.linearRampToValueAtTime(vol,t+0.02);
+ gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ [[1,1,'triangle'],[2,0.35,'sine'],[3,0.12,'sine']].forEach(([mult,amp,type])=>{
+  const o=ctx.createOscillator();o.type=type;o.frequency.value=f*mult;
+  const g=ctx.createGain();g.gain.value=amp;o.connect(g);g.connect(gain);
+  o.start(t);o.stop(t+dur+0.05);
+ });
+}
+function playSequence(midis,step=0.55,dur=1.1,onStep=null){
+ ensureAudio();
+ midis.forEach((m,i)=>{
+  playNote(m,i*step,dur);
+  if(onStep)setTimeout(()=>onStep(m,i),i*step*1000);
+ });
+ if(onStep)setTimeout(()=>onStep(null,midis.length),midis.length*step*1000);
+}
+
+/* ---------- Afinador ---------- */
+const targetSel=$('targetNote');
+for(let m=48;m<=77;m++){const o=document.createElement('option');o.value=m;o.textContent=midiName(m)+' ('+midiNameEn(m)+') · '+Math.round(midiFreq(m))+' Hz';if(m===69)o.selected=true;targetSel.appendChild(o);}
+function targetMidi(){return Number(targetSel.value);}
+function refreshTarget(){
+ const m=targetMidi();
+ $('targetInfo').textContent='Objetivo: '+midiName(m)+' · '+midiFreq(m).toFixed(1)+' Hz. El indicador compara tu voz con esta nota.';
+ $('refBtn').textContent='🔊 Escuchar '+midiName(m);
+ resetHold();
+}
+targetSel.addEventListener('change',refreshTarget);
+$('prevNote').addEventListener('click',()=>{targetSel.value=Math.max(48,targetMidi()-1);refreshTarget();});
+$('nextNote').addEventListener('click',()=>{targetSel.value=Math.min(77,targetMidi()+1);refreshTarget();});
+$('rangeChips').addEventListener('click',e=>{
+ const chip=e.target.closest('[data-range]');if(!chip)return;
+ currentRange=chip.dataset.range;
+ document.querySelectorAll('#rangeChips .chip').forEach(c=>c.classList.toggle('sel',c===chip));
+ const [lo,hi]=RANGES[currentRange];
+ if(targetMidi()<lo||targetMidi()>hi){targetSel.value=Math.round((lo+hi)/2);refreshTarget();}
+ $('hint').textContent='Registro '+(currentRange==='grave'?'grave':currentRange==='aguda'?'agudo':'medio')+' seleccionado: el ejercicio guiado usará notas entre '+midiName(lo)+' y '+midiName(hi)+'.';
+});
+$('refBtn').addEventListener('click',()=>{
+ playNote(targetMidi(),0,1.8,0.25);
+ $('hint').textContent='Escuchas '+midiName(targetMidi())+' ('+midiFreq(targetMidi()).toFixed(1)+' Hz). Ahora cántala tú, sostenida y sin empujar.';
+});
+
+/* Detección de tono por autocorrelación normalizada, limitada al rango vocal. */
+function detectPitch(buf,sampleRate){
+ let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/buf.length);
+ if(rms<0.02)return -1;
+ const minLag=Math.floor(sampleRate/1200),maxLag=Math.min(buf.length-2,Math.ceil(sampleRate/60));
+ const corr=new Float32Array(maxLag+2);
+ let bestCorr=0;
+ for(let lag=minLag;lag<=maxLag;lag++){
+  let c=0,n=0;
+  for(let i=0;i<buf.length-lag;i++){c+=buf[i]*buf[i+lag];n+=buf[i]*buf[i];}
+  corr[lag]=n>0?c/n:0;
+  if(corr[lag]>bestCorr)bestCorr=corr[lag];
+ }
+ if(bestCorr<0.55)return -1;
+ /* El periodo fundamental es el PRIMER pico fuerte; los múltiplos
+    (subarmónicos) correlacionan igual pero llegan después. */
+ let lag=-1;
+ for(let l=minLag;l<=maxLag;l++){
+  if(corr[l]>=bestCorr*0.9&&corr[l]>=corr[l-1]&&corr[l]>=corr[l+1]){lag=l;break;}
+ }
+ if(lag<=0)return -1;
+ let shift=0;
+ if(lag>minLag&&lag<maxLag){const a=corr[lag-1],b=corr[lag],c=corr[lag+1],den=2*(2*b-a-c);if(den)shift=(c-a)/den;}
+ const f=sampleRate/(lag+shift);
+ return (f>=55&&f<=1250)?f:-1;
+}
+
+let analyser=null,micStream=null,rafId=null,paused=false;
+let pitchHistory=[],smoothedFreq=null,lastUiUpdate=0,lastTickTime=0;
+let holdTime=0,holdDone=false;const HOLD_TARGET=3;
+let scalePractice=null; /* {notes:[...],index:n} cuando se canta una escala */
+let earSing=null; /* {midi,hold,done,readyAt} en «Escuchar y cantar» del módulo B */
+let exerciseActive=false;
+
+function resetHold(){holdTime=0;holdDone=false;$('holdBar').style.width='0%';}
+function setPitch(freq,dt){
+ pitchHistory.push(freq);if(pitchHistory.length>5)pitchHistory.shift();
+ const sorted=[...pitchHistory].sort((a,b)=>a-b);
+ const median=sorted[Math.floor(sorted.length/2)];
+ smoothedFreq=smoothedFreq==null?median:(0.65*smoothedFreq+0.35*median);
+ freq=smoothedFreq;
+ const midi=Math.round(69+12*Math.log2(freq/440));
+ const centsTarget=Math.round(1200*Math.log2(freq/midiFreq(targetMidi())));
+ const absC=Math.abs(centsTarget);
+ $('note').textContent=midiName(midi);
+ $('hz').textContent=freq.toFixed(1)+' Hz';
+ $('accuracy').textContent=(centsTarget>0?'+':'')+centsTarget+' cents';
+ const clamped=Math.max(-50,Math.min(50,centsTarget));
+ $('needle').style.left=(50+clamped)+'%';
+ const inTune=absC<=25;
+ const color=inTune?'#31df91':(centsTarget<0?'#36b7ff':'#ff666d');
+ $('needle').style.background=color;
+ $('noteCircle').style.borderColor=color;
+ $('status').style.color=color;
+ $('status').textContent=absC<=10?'¡AFINADA! ✓':inTune?'MUY CERCA · MANTÉN':(centsTarget<0?'BAJA · SUBE UN POCO':'ALTA · BAJA UN POCO');
+ if(state.bestCents==null||absC<state.bestCents){state.bestCents=absC;}
+ if(earSing&&!earSing.done){
+  /* Escuchar y cantar: ±35 cents sostenidos ~1,5 s. Se ignora el audio
+     mientras suena la nota de referencia (readyAt). */
+  if(Date.now()>=earSing.readyAt){
+   if(absC<=35)earSing.hold+=dt;else earSing.hold=Math.max(0,earSing.hold-dt*1.5);
+   if(typeof earSingProgress==='function')earSingProgress(centsTarget,earSing.hold);
+   if(earSing.hold>=1.5){earSing.done=true;if(typeof earSingComplete==='function')earSingComplete();}
+  }
+  return;
+ }
+ if(inTune&&!holdDone){
+  holdTime+=dt;
+  $('holdBar').style.width=Math.min(100,100*holdTime/HOLD_TARGET)+'%';
+  if(holdTime>=HOLD_TARGET)onNoteHeld();
+ }else if(!inTune){
+  holdTime=Math.max(0,holdTime-dt*1.5);
+  $('holdBar').style.width=Math.min(100,100*holdTime/HOLD_TARGET)+'%';
+ }
+}
+function onNoteHeld(){
+ holdDone=true;touchStreak();
+ state.notesHit++;saveState();renderProgress();
+ $('status').textContent='🎉 ¡NOTA LOGRADA!';
+ if(scalePractice){
+  scalePractice.index++;
+  if(scalePractice.index>=scalePractice.notes.length){
+   state.scalesDone++;saveState();renderProgress();
+   $('scaleMsg').textContent='🎉 ¡Escala completa cantada nota a nota! Muy bien.';if(window.franvi)franvi.scale();
+   $('hint').textContent='🎉 Completaste la escala cantando. Vuelve a Escalas para repetirla o cambiar de tonalidad.';
+   scalePractice=null;
+  }else{
+   const next=scalePractice.notes[scalePractice.index];
+   targetSel.value=next;refreshTarget();
+   $('hint').textContent='✓ Bien. Siguiente nota de la escala: '+midiName(next)+' ('+(scalePractice.index+1)+' de '+scalePractice.notes.length+'). Escúchala si la necesitas y cántala.';
+   playNote(next,0.15,1.2,0.2);
+  }
+  return;
+ }
+ if(exerciseActive){
+  exerciseActive=false;state.exerciseOk++;saveState();renderProgress();
+  if(window.franvi)franvi.note();$('exerciseMsg').textContent='🎉 ¡Correcto! Afinaste '+midiName(targetMidi())+' y la mantuviste estable. Pulsa «Nuevo ejercicio» para otra nota.';
+  $('hint').textContent='🎉 Ejercicio logrado. Tu progreso quedó guardado.';
+  return;
+ }
+ if(window.franvi)franvi.note();$('hint').textContent='🎉 Mantuviste '+midiName(targetMidi())+' afinada y estable. Elige otra nota objetivo o prueba el ejercicio guiado.';
+}
+function clearPitch(){
+ pitchHistory=[];smoothedFreq=null;
+ $('note').textContent='—';$('hz').textContent='— Hz';$('accuracy').textContent='— cents';
+ $('needle').style.left='50%';$('needle').style.background='var(--blue)';
+ $('noteCircle').style.borderColor='rgba(255,255,255,.18)';
+ $('status').style.color='';$('status').textContent=micStream?'ESPERANDO VOZ':'MICRÓFONO INACTIVO';
+}
+function tick(now){
+ if(!analyser||paused)return;
+ const dt=lastTickTime?Math.min(0.1,(now-lastTickTime)/1000):0.016;
+ lastTickTime=now;
+ const buf=new Float32Array(analyser.fftSize);
+ analyser.getFloatTimeDomainData(buf);
+ const f=detectPitch(buf,audioCtx.sampleRate);
+ if(f>0){
+  if(now-lastUiUpdate>70){setPitch(f,Math.max(dt,0.07));lastUiUpdate=now;}
+ }else{
+  clearPitch();
+  if(earSing&&!earSing.done)earSing.hold=Math.max(0,earSing.hold-dt);
+  holdTime=Math.max(0,holdTime-dt);$('holdBar').style.width=Math.min(100,100*holdTime/HOLD_TARGET)+'%';
+  $('hint').textContent='No detecto una voz clara. Acércate al teléfono y canta una vocal sostenida a volumen cómodo.';
+ }
+ rafId=requestAnimationFrame(tick);
+}
+async function stopMic(){
+ if(rafId)cancelAnimationFrame(rafId);rafId=null;
+ if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}
+ analyser=null;paused=false;$('pauseBtn').textContent='Ⅱ Pausar';
+ $('micBtn').textContent='🎙 Activar micrófono';
+ clearPitch();resetHold();
+}
+$('micBtn').addEventListener('click',async()=>{
+ if(micStream){await stopMic();$('hint').textContent='Micrófono detenido.';return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  $('hint').textContent='Este navegador no permite usar el micrófono aquí. Abre la app desde un enlace HTTPS (por ejemplo GitHub Pages) en Chrome.';return;
+ }
+ try{
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+  const ctx=ensureAudio();await ctx.resume();
+  const src=ctx.createMediaStreamSource(micStream);
+  analyser=ctx.createAnalyser();analyser.fftSize=4096;analyser.smoothingTimeConstant=0;
+  src.connect(analyser);
+  paused=false;lastTickTime=0;
+  $('micBtn').textContent='⏹ Detener micrófono';$('pauseBtn').textContent='Ⅱ Pausar';
+  $('hint').textContent='Micrófono activo. Escucha la nota objetivo y cántala sostenida.';
+  rafId=requestAnimationFrame(tick);
+ }catch(err){
+  micStream=null;
+  $('hint').textContent=err&&err.name==='NotAllowedError'
+   ?'Permiso denegado. Permite el micrófono para este sitio desde los ajustes del navegador y vuelve a intentarlo.'
+   :'No pude iniciar el micrófono. Comprueba el permiso y vuelve a intentarlo.';
+ }
+});
+$('pauseBtn').addEventListener('click',()=>{
+ if(!micStream){$('hint').textContent='Primero activa el micrófono.';return;}
+ paused=!paused;
+ $('pauseBtn').textContent=paused?'▶ Continuar':'Ⅱ Pausar';
+ if(paused){if(rafId)cancelAnimationFrame(rafId);$('status').textContent='EN PAUSA';}
+ else{lastTickTime=0;rafId=requestAnimationFrame(tick);}
+});
+$('exerciseBtn').addEventListener('click',()=>{
+ if(window.franvi)franvi.start();
+ const [lo,hi]=RANGES[currentRange];
+ let m;do{m=lo+Math.floor(Math.random()*(hi-lo+1));}while(m===targetMidi()&&hi>lo);
+ targetSel.value=m;refreshTarget();
+ exerciseActive=true;scalePractice=null;
+ state.exerciseTotal++;saveState();renderProgress();
+ playNote(m,0.1,1.8,0.25);
+ $('exerciseMsg').textContent='Escucha la nota y cántala afinada y estable durante '+HOLD_TARGET+' segundos. '+(micStream?'':'Primero activa el micrófono. ')+'Si necesitas oírla otra vez, pulsa «Escuchar '+midiName(m)+'».';
+ go('tuner');
+});
+</script>
+<script>
+'use strict';
+/* ---------- Teoría musical: módulo por niveles ---------- */
+/* Datos del módulo. Cada lección: explicación breve, puntos clave, ejemplo
+   visual en pentagrama (notas MIDI reales), ejemplo auditivo y ejercicio de
+   4 preguntas. Cada nivel cierra con una evaluación de 10 preguntas. */
+function TQ(q,options,answer,explain,extra){return Object.assign({q,options,answer,explain},extra||{});}
+const THEORY_LEVELS=[
+{id:'n1',title:'Nivel 1 · Fundamentos',sub:'El sonido, el pentagrama, las figuras y tu voz',lessons:[
+{id:'n1l1',t:'El sonido y las notas',s:'Altura, frecuencia y los siete nombres',
+ body:['La música ordena sonidos. La cualidad que más nos importa al cantar es la <strong>altura</strong>: qué tan grave o aguda es una nota. Se mide en hercios (Hz), las vibraciones por segundo: a más vibraciones, más aguda la nota. La referencia universal es <strong>La4 = 440 Hz</strong>, la que usa el afinador de esta app.',
+ 'Usamos siete nombres que se repiten en cada octava: <strong>Do, Re, Mi, Fa, Sol, La, Si</strong> y otra vez Do. Una <strong>octava</strong> es la distancia entre una nota y la siguiente con su mismo nombre: suena «igual pero más aguda» y su frecuencia es exactamente el doble. El La5 vibra a 880 Hz, el doble que el La4.'],
+ points:['Altura = grave o aguda; se mide en Hz.','La4 = 440 Hz es la referencia de afinación.','Siete nombres por octava: Do Re Mi Fa Sol La Si.','La octava duplica la frecuencia.'],
+ staff:[60,62,64,65,67,69,71,72],play:[60,62,64,65,67,69,71,72],
+ quiz:[
+  TQ('¿Cuál es la nota de referencia universal de afinación?', ['Do4 = 261 Hz','La4 = 440 Hz','Sol4 = 392 Hz','Mi4 = 330 Hz'],1,'La referencia es La4 = 440 Hz, la misma del afinador de VocalEar.'),
+  TQ('Escucha la secuencia. ¿Qué estás oyendo?',['Una escala descendente','Las siete notas de Do a Do, subiendo','Un acorde','La misma nota repetida'],1,'Suena Do, Re, Mi, Fa, Sol, La, Si, Do: la escala de Do mayor subiendo.',{play:[60,62,64,65,67,69,71,72]}),
+  TQ('Si el La4 vibra a 440 Hz, ¿a cuánto vibra el La5, una octava arriba?',['450 Hz','660 Hz','880 Hz','1760 Hz'],2,'La octava duplica la frecuencia: 440 × 2 = 880 Hz.'),
+  TQ('¿Qué nota sigue después de Si al subir?',['La','Do','Re','Sol'],1,'Los nombres se repiten: …La, Si, Do, Re… El Do siguiente abre la nueva octava.')
+ ]},
+{id:'n1l2',t:'El pentagrama y la clave de sol',s:'Líneas MI-SOL-SI-RE-FA y espacios FA-LA-DO-MI',
+ body:['El <strong>pentagrama</strong> son cinco líneas con cuatro espacios entre ellas. Cada línea y cada espacio es una nota: al subir un escalón (de línea a espacio o de espacio a línea) subes a la nota siguiente.',
+ 'La <strong>clave de sol</strong> se enrolla sobre la segunda línea y nos dice que esa línea es Sol. Con esa referencia: las líneas, de abajo hacia arriba, son <strong>Mi, Sol, Si, Re, Fa</strong>, y los espacios forman <strong>Fa, La, Do, Mi</strong>. Es el mismo truco del reel de FV: memoriza las dos series y leerás sin contar.'],
+ points:['5 líneas y 4 espacios; cada escalón es una nota.','Líneas (abajo→arriba): Mi, Sol, Si, Re, Fa.','Espacios (abajo→arriba): Fa, La, Do, Mi.','La clave de sol marca la segunda línea: Sol.'],
+ staff:[64,67,71,74,77],play:[64,67,71,74,77],
+ quiz:[
+  TQ('¿Qué nota es esta, en la segunda línea del pentagrama?',['Mi','Sol','Si','Fa'],1,'La clave de sol se enrolla en la segunda línea: es Sol.',{staff:[67]}),
+  TQ('¿Qué nota ocupa el tercer espacio?',['La','Do','Mi','Fa'],1,'Los espacios son Fa, La, Do, Mi: el tercero es Do.',{staff:[72]}),
+  TQ('Las líneas del pentagrama en clave de sol, de abajo hacia arriba, son…',['Fa, La, Do, Mi','Mi, Sol, Si, Re, Fa','Do, Re, Mi, Fa, Sol','Sol, Si, Re, Fa, La'],1,'Mi, Sol, Si, Re, Fa. Los espacios son Fa, La, Do, Mi.'),
+  TQ('Escucha estas dos notas. ¿Cuál serie suena?',['Mi, Sol, Si, Re, Fa (las líneas)','Fa, La, Do, Mi (los espacios)','Do, Mi, Sol, Do','Sol, Fa, Mi, Re'],0,'Suena Mi, Sol, Si, Re, Fa: las cinco líneas subiendo.',{play:[64,67,71,74,77]})
+ ]},
+{id:'n1l3',t:'Figuras y silencios',s:'Cuánto dura cada sonido',
+ body:['Además de la altura, cada nota tiene <strong>duración</strong>, y se escribe con figuras. Tomando la negra como un tiempo: la <strong>redonda</strong> dura 4 tiempos, la <strong>blanca</strong> 2, la <strong>negra</strong> 1, la <strong>corchea</strong> medio tiempo y la <strong>semicorchea</strong> un cuarto. Cada figura vale la mitad que la anterior.',
+ 'Los <strong>silencios</strong> son pausas con la misma duración que su figura: también se cuentan. En el coro, entrar después de un silencio exacto es tan importante como afinar la nota. Un <strong>puntillo</strong> junto a la figura añade la mitad de su valor: una blanca con puntillo dura 3 tiempos.'],
+ points:['Redonda 4 · blanca 2 · negra 1 · corchea ½ · semicorchea ¼.','Cada figura vale la mitad que la anterior.','Los silencios también se cuentan.','El puntillo suma la mitad del valor.'],
+ staff:[72,72,72,72],play:[72,72,72,72],
+ quiz:[
+  TQ('Si la negra vale 1 tiempo, ¿cuánto dura una blanca?',['Medio tiempo','1 tiempo','2 tiempos','4 tiempos'],2,'La blanca dura 2 tiempos; la redonda, 4.'),
+  TQ('¿Cuántas corcheas caben en una negra?',['Una','Dos','Tres','Cuatro'],1,'La corchea vale medio tiempo: dos corcheas = una negra.'),
+  TQ('Una blanca con puntillo dura…',['2 tiempos','2 tiempos y medio','3 tiempos','4 tiempos'],2,'Blanca (2) + su mitad (1) = 3 tiempos.'),
+  TQ('En un compás de 4 tiempos ya van una blanca y una negra. ¿Qué falta para completarlo?',['Una redonda','Una negra','Dos blancas','Una corchea'],1,'2 + 1 = 3; falta 1 tiempo: una negra (o dos corcheas).')
+ ]},
+{id:'n1l4',t:'Tu voz: respiración y emisión',s:'Aplicar la teoría al instrumento que eres',
+ body:['Tu instrumento tiene tres sistemas: el <strong>aire</strong> de los pulmones, la <strong>vibración</strong> de las cuerdas vocales en la laringe y la <strong>resonancia</strong> en garganta, boca y cavidades de la cabeza. Cantar bien no es empujar más aire: es coordinar los tres con el menor esfuerzo posible.',
+ 'La <strong>respiración diafragmática</strong> apoya ese trabajo: al inhalar se expanden abdomen y costillas bajas sin levantar los hombros; al cantar, el aire sale dosificado y la nota se mantiene estable. Practica: inhala en 4 tiempos, sostén 4 y exhala en una «s» larga y pareja durante 8. Esa estabilidad es la que mide el afinador de esta app en cents.'],
+ points:['Aire + vibración + resonancia, coordinados.','Inhala expandiendo abdomen y costillas bajas.','El apoyo dosifica el aire: nota estable, sin empujar.','Ejercicio: inhala 4, sostén 4, exhala en «s» 8.'],
+ staff:[69],play:[69],
+ quiz:[
+  TQ('¿Qué tres sistemas producen tu voz?',['Aire, vibración de cuerdas vocales y resonancia','Garganta, lengua y dientes','Pulmones, corazón y diafragma','Boca, nariz y oídos'],0,'Aire de los pulmones, vibración en la laringe y resonancia en las cavidades.'),
+  TQ('Al inhalar para cantar, lo correcto es…',['Levantar los hombros','Expandir abdomen y costillas bajas','Meter el abdomen con fuerza','Inhalar por la nariz muy rápido'],1,'La respiración diafragmática expande abdomen y costillas bajas, sin subir hombros.'),
+  TQ('Escucha la nota de referencia. Es el La4. ¿Cuánto vale en Hz?',['392 Hz','440 Hz','523 Hz','262 Hz'],1,'La4 = 440 Hz, la referencia de afinación.',{play:[69]}),
+  TQ('Una nota «estable» en el afinador significa que…',['Suena muy fuerte','Se mantiene en su altura sin moverse','Dura más de 10 segundos','Se canta con vibrato amplio'],1,'Estabilidad es mantener la altura dentro de la zona afinada, sin derivar.')
+ ]}
+]},
+{id:'n2',title:'Nivel 2 · Lectura y ritmo',sub:'Clave de fa, compases, pulso y solfeo',lessons:[
+{id:'n2l1',t:'Clave de fa y notas fuera del pentagrama',s:'Voces graves y líneas adicionales',
+ body:['Las voces graves y la mano izquierda del piano leen en <strong>clave de fa</strong>: sus dos puntos abrazan la cuarta línea, que es Fa. Las líneas, de abajo hacia arriba, son <strong>Sol, Si, Re, Fa, La</strong>, y los espacios <strong>La, Do, Mi, Sol</strong>.',
+ 'Cuando una nota queda fuera del pentagrama se añaden <strong>líneas adicionales</strong> cortas. La más famosa es el <strong>Do central (Do4)</strong>: en clave de sol va en una línea adicional debajo del pentagrama, y es el puente entre ambas claves. En un coro SATB, soprano y contralto suelen leer en clave de sol; tenor y bajo, en clave de fa.'],
+ points:['Clave de fa: la cuarta línea es Fa.','Líneas: Sol, Si, Re, Fa, La. Espacios: La, Do, Mi, Sol.','Las líneas adicionales extienden el pentagrama.','Do4 (central) une ambas claves.'],
+ staff:[60,62,64],play:[60,62,64],
+ quiz:[
+  TQ('Esta nota, en una línea adicional debajo del pentagrama en clave de sol, es…',['Si3','Do4, el Do central','Re4','La3'],1,'Es el Do central (Do4), en su línea adicional.',{staff:[60]}),
+  TQ('En clave de fa, las líneas de abajo hacia arriba son…',['Mi, Sol, Si, Re, Fa','Sol, Si, Re, Fa, La','Fa, La, Do, Mi, Sol','Do, Mi, Sol, Si, Re'],1,'Sol, Si, Re, Fa, La. Los espacios: La, Do, Mi, Sol.'),
+  TQ('¿Qué cuerdas del coro leen normalmente en clave de fa?',['Soprano y contralto','Tenor y bajo','Solo la soprano','Todas'],1,'Tenor y bajo leen en clave de fa; soprano y contralto, en clave de sol.'),
+  TQ('Escucha la subida Do, Re, Mi. La última nota, en el pentagrama, está…',['En un espacio','En la primera línea','En una línea adicional','Fuera del pentagrama sin línea'],1,'Mi4 es la primera línea del pentagrama en clave de sol.',{play:[60,62,64]})
+ ]},
+{id:'n2l2',t:'Compases: organizar el tiempo',s:'2/4, 3/4, 4/4 y el 6/8',
+ body:['El <strong>compás</strong> agrupa los tiempos en ciclos regulares, separados por barras. La cifra de compás lo resume: el número de arriba dice cuántos tiempos hay por compás y el de abajo, qué figura vale un tiempo. En <strong>4/4</strong> hay cuatro tiempos de negra; en <strong>3/4</strong>, tres, como un vals; en <strong>2/4</strong>, dos, como una marcha.',
+ 'El primer tiempo de cada compás es el <strong>acentuado</strong>: sentir dónde cae el «uno» es lo que mantiene unido a un coro. El <strong>6/8</strong> es especial: seis corcheas que se sienten en dos grandes pulsos de tres, muy común en baladas de adoración.'],
+ points:['Arriba: tiempos por compás. Abajo: figura que vale un tiempo.','4/4 cuatro negras · 3/4 vals · 2/4 marcha.','El primer tiempo lleva el acento.','6/8 se siente en dos pulsos de tres corcheas.'],
+ staff:[67,67,67,67],play:[67,67,67,67],
+ quiz:[
+  TQ('En un compás de 3/4 caben…',['Tres redondas','Tres negras','Cuatro negras','Tres corcheas'],1,'3/4 = tres tiempos de negra por compás.'),
+  TQ('¿Qué tiempo del compás lleva el acento principal?',['El último','El segundo','El primero','Ninguno'],2,'El primer tiempo es el acentuado: ahí cae el «uno».'),
+  TQ('Un compás de 6/8 se siente normalmente en…',['Seis pulsos iguales','Dos pulsos de tres corcheas','Tres pulsos de dos negras','Un solo pulso'],1,'El 6/8 agrupa las corcheas en dos grandes pulsos de tres.'),
+  TQ('En 4/4, una blanca con puntillo (3 tiempos) más una negra suman…',['3 tiempos','4 tiempos: el compás completo','5 tiempos','2 tiempos'],1,'3 + 1 = 4 tiempos: justo un compás de 4/4.')
+ ]},
+{id:'n2l3',t:'Pulso, subdivisión y síncopa',s:'El ritmo por dentro',
+ body:['El <strong>pulso</strong> es el latido regular de la música, lo que marcas con el pie. <strong>Subdividir</strong> es partir cada tiempo en mitades (corcheas) o cuartos (semicorcheas) para ubicar con precisión las entradas entre tiempo y tiempo. Los coros que subdividen mentalmente entran juntos.',
+ 'La <strong>ligadura</strong> une dos notas en una sola duración que cruza tiempos o compases. La <strong>síncopa</strong> acentúa donde no se espera, por ejemplo empezando en la segunda mitad del tiempo y ligando al siguiente: es el motor rítmico de mucha música de alabanza contemporánea.'],
+ points:['Pulso: latido regular. Subdividir: partir el tiempo.','La ligadura suma duraciones.','La síncopa desplaza el acento.','Subdividir ayuda a entrar juntos.'],
+ staff:[64,64,67,67],play:[64,64,67,67],
+ quiz:[
+  TQ('Subdividir el pulso significa…',['Cantar más rápido','Partir cada tiempo en mitades o cuartos','Saltarse tiempos','Acentuar el primer tiempo'],1,'Subdividir es dividir el tiempo en partes iguales para ubicar las entradas.'),
+  TQ('La ligadura sirve para…',['Unir dos notas en una sola duración','Separar frases','Subir el volumen','Indicar repetición'],0,'La ligadura suma la duración de dos notas de la misma altura.'),
+  TQ('La síncopa es…',['Un silencio largo','Acentuar fuera del tiempo esperado','Cantar en octavas','Un cambio de tonalidad'],1,'La síncopa desplaza el acento a un punto débil del compás.'),
+  TQ('Escucha: dos notas iguales y dos iguales más agudas, en pulso parejo. Son…',['Mi, Mi, Sol, Sol','Do, Do, Mi, Mi','Sol, Sol, Mi, Mi','Fa, Fa, La, La'],0,'Suena Mi, Mi, Sol, Sol.',{play:[64,64,67,67]})
+ ]},
+{id:'n2l4',t:'Lectura musical y solfeo',s:'Escuchar con los ojos',
+ body:['<strong>Solfeo</strong> es cantar lo que lees nombrando las notas. La meta es la <strong>audiación</strong>: escuchar la melodía en tu mente antes de abrir la boca. Se entrena por pasos: primero reconoce las notas sin contar (líneas y espacios), luego ubica la primera nota con una referencia, y después lee por <strong>distancias</strong>: «sube un escalón», «baja dos», en vez de nota por nota.',
+ 'Mira la melodía de ejemplo: Do, Mi, Sol, Mi. Antes de escucharla, cántala por dentro. Luego comprueba con el audio. Ese hábito, unos minutos al día, es lo que convierte a un corista que sigue al de al lado en uno que sostiene su línea.'],
+ points:['Solfeo: cantar nombrando las notas.','Audiación: oír la melodía antes de cantarla.','Lee por distancias, no solo nota a nota.','Practica: mira, imagina, canta, comprueba.'],
+ staff:[60,64,67,64],play:[60,64,67,64],
+ quiz:[
+  TQ('¿Qué melodía está escrita aquí?',['Do, Mi, Sol, Mi','Mi, Sol, Do, Sol','Do, Re, Mi, Fa','Sol, Mi, Do, Mi'],0,'Do (línea adicional), Mi (primera línea), Sol (segunda línea), Mi.',{staff:[60,64,67,64]}),
+  TQ('La audiación es…',['Escuchar grabaciones','Oír la música en tu mente antes de cantarla','Cantar muy afinado','Leer rápido'],1,'Audiación: escuchar internamente lo que está escrito.'),
+  TQ('Escucha la melodía. ¿Cuál es su nota más aguda?',['Mi','Fa','Sol','La'],2,'La melodía Do, Mi, Sol, Mi llega hasta Sol.',{play:[60,64,67,64]}),
+  TQ('Al leer una melodía nueva, conviene…',['Contar cada línea desde abajo','Leer por distancias desde la nota anterior','Cantarla primero muy fuerte','Memorizar el audio del compañero'],1,'Leer por distancias (sube un escalón, baja dos) da fluidez.')
+ ]}
+]},
+{id:'n3',title:'Nivel 3 · Escalas e intervalos',sub:'Tonos, semitonos y distancias que se escuchan',lessons:[
+{id:'n3l1',t:'Tonos y semitonos',s:'La materia prima de las escalas',
+ body:['El <strong>semitono</strong> es la distancia más pequeña entre dos notas vecinas del piano: de una tecla a la inmediata, blanca o negra. El <strong>tono</strong> equivale a dos semitonos. Entre Mi y Fa, y entre Si y Do, no hay tecla negra: ya están a un semitono. Todas las demás parejas de notas naturales están a un tono.',
+ 'Las <strong>alteraciones</strong> mueven una nota un semitono: el sostenido (♯) la sube y el bemol (♭) la baja. Fa♯ está entre Fa y Sol. Con tonos, semitonos y alteraciones se construyen todas las escalas y acordes.'],
+ points:['Semitono: tecla a tecla vecina. Tono: dos semitonos.','Mi–Fa y Si–Do ya son semitonos naturales.','♯ sube un semitono; ♭ baja un semitono.'],
+ staff:[64,65,71,72],play:[64,65,71,72],
+ quiz:[
+  TQ('¿Qué pareja de notas naturales está a un semitono?',['Do–Re','Mi–Fa','Fa–Sol','La–Si'],1,'Mi–Fa (y Si–Do) son semitonos naturales: no hay tecla negra entre ellas.'),
+  TQ('Un tono equivale a…',['Medio semitono','Dos semitonos','Tres semitonos','Una octava'],1,'Un tono = dos semitonos.'),
+  TQ('Fa♯ suena…',['Igual que Fa','Un semitono más agudo que Fa','Un tono más agudo que Fa','Igual que Sol'],1,'El sostenido sube la nota un semitono.'),
+  TQ('Escucha Mi, Fa, Si, Do. Esas distancias son…',['Tonos','Semitonos','Octavas','Quintas'],1,'Mi–Fa y Si–Do son los semitonos naturales.',{play:[64,65,71,72]})
+ ]},
+{id:'n3l2',t:'La escala mayor',s:'El patrón tono-tono-semitono',
+ body:['La <strong>escala mayor</strong> sigue siempre el mismo patrón de distancias: <strong>tono, tono, semitono, tono, tono, tono, semitono</strong>. En Do mayor no hacen falta alteraciones: Do, Re, Mi, Fa, Sol, La, Si, Do. Si empiezas en Sol, el patrón obliga a usar Fa♯: Sol, La, Si, Do, Re, Mi, Fa♯, Sol.',
+ 'Cada nota de la escala es un <strong>grado</strong>: el primero es la tónica, la casa a la que la melodía quiere volver. Vocalizar la escala mayor subiendo y bajando, como en el módulo de Escalas, entrena afinación y memoria muscular en cualquier tonalidad.'],
+ points:['Patrón mayor: T, T, S, T, T, T, S.','Do mayor no usa alteraciones.','Sol mayor necesita Fa♯.','La tónica (grado 1) es la «casa».'],
+ staff:[60,62,64,65,67,69,71,72],play:[60,62,64,65,67,69,71,72],
+ quiz:[
+  TQ('El patrón de la escala mayor es…',['T, S, T, T, S, T, T','T, T, S, T, T, T, S','S, T, T, S, T, T, T','T, T, T, S, T, T, S'],1,'Tono, tono, semitono, tono, tono, tono, semitono.'),
+  TQ('La escala de Sol mayor necesita…',['Si♭','Fa♯','Do♯','Ninguna alteración'],1,'Sol mayor usa Fa♯ para cumplir el patrón.'),
+  TQ('Escucha la escala. Es…',['Do mayor','Do menor','Sol mayor','La menor'],0,'Suena Do, Re, Mi, Fa, Sol, La, Si, Do: Do mayor.',{play:[60,62,64,65,67,69,71,72]}),
+  TQ('El primer grado de la escala se llama…',['Dominante','Tónica','Sensible','Subdominante'],1,'El grado 1 es la tónica, el centro de la tonalidad.')
+ ]},
+{id:'n3l3',t:'Escalas menores y pentatónicas',s:'El color melancólico y el de la alabanza',
+ body:['La <strong>escala menor natural</strong> sigue el patrón tono, semitono, tono, tono, semitono, tono, tono. La menor no usa alteraciones: La, Si, Do, Re, Mi, Fa, Sol, La. Suena más íntima que la mayor. La <strong>menor armónica</strong> sube el séptimo grado (Sol♯ en La menor) para crear tensión hacia la tónica; la <strong>melódica</strong> sube el sexto y el séptimo al ascender.',
+ 'La <strong>pentatónica</strong> usa cinco notas. La mayor de Do es Do, Re, Mi, Sol, La: sin semitonos que choquen, casi todo lo que improvises con ella encaja. Por eso es la escala favorita para vocalizar y para las melodías de adoración.'],
+ points:['Menor natural: T, S, T, T, S, T, T.','La menor no usa alteraciones.','Menor armónica: 7.º grado subido.','Pentatónica mayor de Do: Do Re Mi Sol La.'],
+ staff:[69,71,72,74,76,77,79,81],play:[69,71,72,74,76,77,79,81],
+ quiz:[
+  TQ('La escala menor natural de La es…',['La, Si, Do, Re, Mi, Fa, Sol, La','La, Si, Do♯, Re, Mi, Fa♯, Sol♯, La','La, Do, Re, Mi, Sol, La','La, Si♭, Do, Re, Mi♭, Fa, Sol, La'],0,'La menor natural no usa alteraciones.'),
+  TQ('La pentatónica mayor de Do contiene…',['Do, Re, Mi, Fa, Sol','Do, Re, Mi, Sol, La','Do, Mi, Fa, Sol, Si','Do, Re, Fa, Sol, Si'],1,'Do, Re, Mi, Sol, La: cinco notas sin semitonos conflictivos.'),
+  TQ('Escucha la escala que sube desde La. Suena…',['Mayor','Menor natural','Pentatónica','Cromática'],1,'La, Si, Do, Re, Mi, Fa, Sol, La: menor natural.',{play:[69,71,72,74,76,77,79,81]}),
+  TQ('En la menor armónica se sube…',['El tercer grado','El séptimo grado','El cuarto grado','La tónica'],1,'El séptimo grado subido crea la sensible que tira a la tónica.')
+ ]},
+{id:'n3l4',t:'Intervalos: distancias con nombre',s:'Segundas, terceras, quintas y más',
+ body:['Un <strong>intervalo</strong> es la distancia entre dos notas y tiene dos datos: el <strong>número</strong> (cuántas letras abarca: Do a Mi es una tercera) y la <strong>calidad</strong> (mayor, menor o justa, según los semitonos). Do a Mi son 4 semitonos: tercera mayor. Do a Mi♭ son 3: tercera menor, el color del acorde menor.',
+ 'Las cuartas, quintas y octavas son <strong>justas</strong>: Do a Fa es cuarta justa (5 semitonos) y Do a Sol, quinta justa (7). Reconocer intervalos de oído es la habilidad que te permite cantar una segunda voz: sabes exactamente a qué distancia estás de la melodía.'],
+ points:['Número = letras que abarca. Calidad = semitonos.','Do–Mi tercera mayor (4); Do–Mi♭ tercera menor (3).','Do–Fa cuarta justa (5); Do–Sol quinta justa (7).'],
+ staff:[60,67],play:[60,67],
+ quiz:[
+  TQ('De Do a Sol hay una…',['Cuarta justa','Quinta justa','Sexta mayor','Tercera mayor'],1,'Do, Re, Mi, Fa, Sol: cinco letras, 7 semitonos. Quinta justa.',{staff:[60,67]}),
+  TQ('Escucha las dos notas. El intervalo es…',['Tercera menor','Tercera mayor','Cuarta justa','Segunda mayor'],1,'Do a Mi: tercera mayor, 4 semitonos.',{play:[60,64]}),
+  TQ('¿Cuántos semitonos tiene una tercera menor?',['2','3','4','5'],1,'La tercera menor tiene 3 semitonos (Do a Mi♭).'),
+  TQ('Escucha el intervalo descendente. De Sol a Do hay una…',['Quinta justa','Cuarta justa','Tercera mayor','Octava'],1,'Sol a Do descendiendo abarca cuatro letras y 5 semitonos: cuarta justa.',{play:[67,60]})
+ ]}
+]},
+{id:'n4',title:'Nivel 4 · Acordes y armonía básica',sub:'Armaduras, tríadas, funciones y canto coral',lessons:[
+{id:'n4l1',t:'Armaduras y tonalidades',s:'El mapa de sostenidos y bemoles',
+ body:['La <strong>armadura</strong> es el conjunto de sostenidos o bemoles al inicio del pentagrama: indica la tonalidad y evita escribir cada alteración. Los sostenidos aparecen siempre en este orden: <strong>Fa, Do, Sol, Re, La, Mi, Si</strong>. Los bemoles, en el orden inverso: <strong>Si, Mi, La, Re, Sol, Do, Fa</strong>.',
+ 'Do mayor no tiene alteraciones; Sol mayor tiene Fa♯; Re mayor, Fa♯ y Do♯. Del lado de los bemoles: Fa mayor tiene Si♭ y Si♭ mayor tiene Si♭ y Mi♭. Cada tonalidad mayor comparte armadura con su <strong>relativa menor</strong>: Do mayor y La menor usan las mismas notas.'],
+ points:['Orden de sostenidos: Fa Do Sol Re La Mi Si.','Orden de bemoles: Si Mi La Re Sol Do Fa.','Sol mayor: Fa♯. Fa mayor: Si♭.','Do mayor y La menor son relativas.'],
+ staff:[66,72],play:[67,69,71,72,74,76,66,67],
+ quiz:[
+  TQ('La armadura de Sol mayor tiene…',['Si♭','Fa♯','Fa♯ y Do♯','Ninguna alteración'],1,'Sol mayor lleva un sostenido: Fa♯.'),
+  TQ('El orden de los bemoles empieza…',['Fa, Do, Sol…','Si, Mi, La…','Mi, La, Re…','Do, Fa, Si…'],1,'Si, Mi, La, Re, Sol, Do, Fa.'),
+  TQ('La relativa menor de Do mayor es…',['Mi menor','La menor','Sol menor','Re menor'],1,'Do mayor y La menor comparten armadura sin alteraciones.'),
+  TQ('Escucha la escala de Sol mayor. La nota alterada que suena antes de volver a Sol es…',['Do♯','Fa♯','Si♭','Mi♭'],1,'En Sol mayor el séptimo grado es Fa♯.',{play:[67,69,71,72,74,76,66,67]})
+ ]},
+{id:'n4l2',t:'Construcción de acordes: tríadas',s:'Raíz, tercera y quinta',
+ body:['Un <strong>acorde</strong> reúne notas que suenan juntas. La <strong>tríada</strong> se construye apilando terceras: raíz, tercera y quinta. Si la tercera es mayor (4 semitonos) el acorde es <strong>mayor</strong>: Do, Mi, Sol. Si es menor (3 semitonos), el acorde es <strong>menor</strong>: Do, Mi♭, Sol. La quinta suele ser justa (7 semitonos).',
+ 'Hay dos tríadas especiales: la <strong>disminuida</strong> (tercera menor y quinta disminuida: Si, Re, Fa) suena tensa, y la <strong>aumentada</strong> (tercera mayor y quinta aumentada) suena suspendida. En el Laboratorio de acordes puedes escucharlas todas y entrenar el reto de oído.'],
+ points:['Tríada = raíz + tercera + quinta.','Tercera mayor → acorde mayor. Tercera menor → menor.','Do mayor: Do Mi Sol. Do menor: Do Mi♭ Sol.'],
+ staff:[60,64,67],play:[60,64,67],
+ quiz:[
+  TQ('El acorde de Do mayor está formado por…',['Do, Mi♭, Sol','Do, Mi, Sol','Do, Fa, La','Do, Mi, Sol♯'],1,'Do, Mi, Sol: raíz, tercera mayor y quinta justa.',{staff:[60,64,67]}),
+  TQ('Escucha el arpegio. El acorde es…',['Mayor','Menor','Disminuido','Aumentado'],1,'Do, Mi♭, Sol: tercera menor, acorde menor.',{play:[60,63,67]}),
+  TQ('Lo que decide si una tríada es mayor o menor es…',['La raíz','La tercera','La quinta','El volumen'],1,'La tercera: mayor (4 semitonos) o menor (3).'),
+  TQ('La tríada disminuida de Si es…',['Si, Re, Fa','Si, Re♯, Fa♯','Si, Mi, Sol','Si, Re, Fa♯'],0,'Si, Re, Fa: tercera menor y quinta disminuida.')
+ ]},
+{id:'n4l3',t:'Cuatriadas y funciones armónicas',s:'I, IV, V y la cadencia',
+ body:['Añadiendo una tercera más a la tríada nace la <strong>cuatriada</strong>: Do, Mi, Sol, Si es Do maj7, sonido abierto; Do, Mi, Sol, Si♭ es Do7, dominante que pide resolver. En adoración contemporánea abundan las cuatriadas menores y maj7.',
+ 'Cada acorde de la tonalidad tiene una <strong>función</strong>: el grado I es la <strong>tónica</strong> (reposo), el IV la <strong>subdominante</strong> (movimiento) y el V la <strong>dominante</strong> (tensión que resuelve en I). La progresión I–IV–V–I sostiene miles de canciones; la llegada V–I se llama <strong>cadencia</strong> y es el «punto final» musical.'],
+ points:['Cuatriada = tríada + séptima.','I tónica · IV subdominante · V dominante.','La cadencia V–I cierra la frase.'],
+ staff:[60,64,67,71],play:[60,64,67,71],
+ quiz:[
+  TQ('Do, Mi, Sol, Si forma el acorde…',['Do7 dominante','Do maj7','Do menor 7','Do disminuido'],1,'Séptima mayor (Si): Do maj7.',{staff:[60,64,67,71]}),
+  TQ('En Do mayor, el acorde dominante (V) es…',['Fa mayor','Sol mayor','La menor','Do mayor'],1,'El grado V de Do mayor es Sol mayor.'),
+  TQ('Escucha la progresión de dos acordes. Es una cadencia…',['I–IV','V–I','IV–V','I–vi'],1,'Sol mayor resuelve en Do mayor: cadencia V–I.',{play:[67,71,74,72,76,79]}),
+  TQ('La función del grado IV es…',['Tónica','Dominante','Subdominante','Sensible'],2,'El IV es la subdominante: mueve la armonía sin tensión fuerte.')
+ ]},
+{id:'n4l4',t:'Armonía coral y tu segunda voz',s:'Aplicar todo al canto en equipo',
+ body:['En un coro <strong>SATB</strong> (soprano, contralto, tenor, bajo) cada cuerda canta una nota del acorde. La melodía suele ir en la soprano; las demás voces completan la armonía moviéndose lo menos posible: quedarse en la nota común o bajar un escalón suele ser la mejor segunda voz.',
+ 'Tres reglas prácticas: primero asegura la <strong>melodía</strong>; después <strong>escucha el acorde</strong> (piano o bajo), no al cantante de al lado; y canta <strong>más suave que la melodía</strong>, acompañando. Si sabes en qué acorde estás y qué nota te toca, tu línea encaja aunque la melodía se mueva. Eso es exactamente lo que entrenan el afinador, las escalas y el laboratorio de acordes de VocalEar.'],
+ points:['SATB: cada cuerda, una nota del acorde.','Segunda voz: nota común o movimiento corto.','Melodía primero, escucha el acorde, acompaña suave.'],
+ staff:[60,64,67,72],play:[60,64,67,72],
+ quiz:[
+  TQ('En un coro SATB, cada cuerda canta…',['La misma melodía','Una nota del acorde','Solo la tónica','Lo que quiera'],1,'Cada cuerda aporta una nota del acorde: así nace la armonía.'),
+  TQ('Escucha el arpegio Do, Mi, Sol, Do. Si la melodía canta Sol, una segunda voz natural sería…',['Fa','Mi','Re','Si'],1,'Mi es la tercera del acorde de Do: segunda voz clásica bajo el Sol.',{play:[60,64,67,72]}),
+  TQ('Para no perderte en la segunda voz, debes escuchar sobre todo…',['Al cantante de al lado','El acorde: piano o bajo','Tu propia voz muy fuerte','La batería'],1,'Escucha el acorde; tu nota debe encajar en él.'),
+  TQ('La armonía debe cantarse…',['Más fuerte que la melodía','Igual de fuerte siempre','Más suave que la melodía, acompañando','Solo en los coros finales'],2,'La armonía acompaña y embellece; la melodía lleva el protagonismo.')
+ ]}
+]}
+];
+const THEORY_TOTAL_LESSONS=THEORY_LEVELS.reduce((n,l)=>n+l.lessons.length,0);
+function theoryState(){
+ if(!state.theory||typeof state.theory!=='object')state.theory={done:{},exams:{},correct:0,answered:0};
+ if(!state.theory.done)state.theory.done={};
+ if(!state.theory.exams)state.theory.exams={};
+ if(typeof state.theory.correct!=='number')state.theory.correct=0;
+ if(typeof state.theory.answered!=='number')state.theory.answered=0;
+ return state.theory;
+}
+function theoryStats(){
+ const th=theoryState();
+ const done=Object.keys(th.done).length;
+ const examsPassed=THEORY_LEVELS.filter(l=>th.exams[l.id]&&th.exams[l.id].passed).length;
+ const pct=Math.round(70*done/THEORY_TOTAL_LESSONS+30*examsPassed/THEORY_LEVELS.length);
+ return {done,total:THEORY_TOTAL_LESSONS,examsPassed,levels:THEORY_LEVELS.length,pct,correct:th.correct,answered:th.answered};
+}
+
+/* Pentagrama SVG exacto: clave de sol completa sobre la 2.ª línea (Sol),
+   notas en su línea/espacio real, líneas adicionales y etiquetas. */
+const LETTER_IDX={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
+function staffSVG(midis,labels=true){
+ const step=56,w=Math.max(190,96+midis.length*step),h=132;
+ const bottomY=88,lineGap=14,half=lineGap/2;
+ const diatonic=m=>{const name=NAMES_EN[((m%12)+12)%12].replace('♯','');const oct=Math.floor(m/12)-1;return oct*7+LETTER_IDX[name];};
+ const E4=4*7+2;
+ const yOf=m=>bottomY-(diatonic(m)-E4)*half;
+ let s='<svg class="staff" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Pentagrama: '+midis.map(midiName).join(', ')+'">';
+ for(let i=0;i<5;i++){const y=bottomY-i*lineGap;s+='<line x1="14" y1="'+y+'" x2="'+(w-12)+'" y2="'+y+'" class="staffline"/>';}
+ /* Clave de sol dibujada: espiral alrededor de la línea de Sol (2.ª línea)
+    y trazo vertical completo que baja bajo el pentagrama. */
+ const gy=bottomY-lineGap;
+ s+='<g class="clef" fill="none" stroke-linecap="round">'
+  +'<path d="M46 '+(bottomY-78)+' C36 '+(bottomY-60)+' 36 '+(bottomY-44)+' 46 '+(bottomY-32)
+  +' C58 '+(bottomY-18)+' 56 '+(bottomY+2)+' 44 '+(bottomY+8)
+  +' C34 '+(bottomY+13)+' 28 '+(bottomY+4)+' 35 '+(bottomY-3)
+  +' C41 '+(bottomY-9)+' 50 '+(bottomY-6)+' 50 '+gy+'"/>'
+  +'<circle cx="44" cy="'+gy+'" r="11"/>'
+  +'<path d="M46 '+(bottomY-78)+' C48 '+(bottomY-46)+' 48 '+(bottomY-8)+' 42 '+(bottomY+18)
+  +' C40 '+(bottomY+25)+' 32 '+(bottomY+24)+' 33 '+(bottomY+16)+'"/></g>';
+ midis.forEach((m,i)=>{
+  const x=104+i*step,y=yOf(m),d=diatonic(m);
+  for(let v=28;v>=d;v-=2){if(v<30)s+='<line x1="'+(x-15)+'" y1="'+(bottomY-(v-E4)*half)+'" x2="'+(x+15)+'" y2="'+(bottomY-(v-E4)*half)+'" class="staffline"/>';}
+  for(let v=40;v<=d;v+=2){s+='<line x1="'+(x-15)+'" y1="'+(bottomY-(v-E4)*half)+'" x2="'+(x+15)+'" y2="'+(bottomY-(v-E4)*half)+'" class="staffline"/>';}
+  if(NAMES_EN[((m%12)+12)%12].includes('♯'))s+='<text x="'+(x-24)+'" y="'+(y+6)+'" class="accidental">♯</text>';
+  const stemDown=d>=34;
+  s+='<line x1="'+(stemDown?x-9:x+9)+'" y1="'+y+'" x2="'+(stemDown?x-9:x+9)+'" y2="'+(stemDown?y+42:y-42)+'" class="stem"/>';
+  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" class="notehead"/>';
+  if(labels)s+='<text x="'+x+'" y="'+(h-6)+'" class="notelabel">'+NAMES_ES[((m%12)+12)%12]+'</text>';
+ });
+ return s+'</svg>';
+}
+
+let theoryView={kind:'list'};
+let quizRun=null;
+function levelDoneCount(level){const th=theoryState();return level.lessons.filter(l=>th.done[l.id]).length;}
+function nextLesson(){
+ const th=theoryState();
+ for(const level of THEORY_LEVELS)for(const lesson of level.lessons)if(!th.done[lesson.id])return {level,lesson};
+ return null;
+}
+function renderTheory(){
+ const box=$('theoryApp');if(!box)return;
+ const th=theoryState(),stats=theoryStats();
+ if(theoryView.kind==='lesson'){renderLesson(box);return;}
+ if(theoryView.kind==='quiz'){renderQuiz(box);return;}
+ const nxt=nextLesson();
+ let html='<div class="panel theory-hero"><div class="row between" style="flex-wrap:wrap">'
+  +'<div><strong>Tu avance en teoría</strong><div class="small">'+stats.done+' de '+stats.total+' lecciones · '+stats.examsPassed+' de '+stats.levels+' niveles aprobados'
+  +(stats.answered?' · '+stats.correct+'/'+stats.answered+' respuestas correctas':'')+'</div></div>'
+  +'<strong style="color:var(--gold2);font-size:22px">'+stats.pct+'%</strong></div>'
+  +'<div class="progressline"><span style="width:'+stats.pct+'%"></span></div>'
+  +(nxt?'<button class="btn goldbtn" data-theory-next>▶ Continuar: '+nxt.lesson.t+'</button>'
+       :'<p class="small" style="margin:0">🎉 Completaste todas las lecciones. Repite evaluaciones cuando quieras reforzar.</p>')
+  +'</div>';
+ THEORY_LEVELS.forEach((level,li)=>{
+  const done=levelDoneCount(level),exam=th.exams[level.id];
+  const examReady=done===level.lessons.length;
+  html+='<div class="panel"><div class="eyebrow">'+level.title.toUpperCase()+'</div>'
+   +'<p class="muted" style="margin:6px 0">'+level.sub+'</p>'
+   +'<div class="progressline"><span style="width:'+Math.round(100*done/level.lessons.length)+'%"></span></div>'
+   +level.lessons.map((lesson,idx)=>{
+     const rec=th.done[lesson.id];
+     return '<button class="lessonrow" data-theory-lesson="'+li+':'+idx+'">'
+      +'<span class="dot" style="background:'+(rec?'var(--green)':'var(--gold)')+'"></span>'
+      +'<span class="lessonrow-main"><strong>'+lesson.t+'</strong><small>'+lesson.s+'</small></span>'
+      +'<span class="small">'+(rec?'✓ '+rec.best+'/'+rec.total:'›')+'</span></button>';
+    }).join('')
+   +'<div class="row between" style="flex-wrap:wrap;margin-top:12px">'
+   +'<span class="small">'+(exam?(exam.passed?'🏅 Nivel aprobado · mejor: '+exam.best+'/'+exam.total:'Evaluación: mejor '+exam.best+'/'+exam.total+' · aún sin aprobar')
+        :(examReady?'Ya puedes presentar la evaluación del nivel.':'Completa las '+level.lessons.length+' lecciones para desbloquear la evaluación.'))+'</span>'
+   +'<button class="btn '+(examReady?'goldbtn':'')+'" data-theory-exam="'+li+'" '+(examReady?'':'disabled')+'>📝 Evaluación del nivel</button>'
+   +'</div></div>';
+ });
+ box.innerHTML=html;
+ const nextBtn=box.querySelector('[data-theory-next]');
+ if(nextBtn&&nxt)nextBtn.addEventListener('click',()=>openLesson(THEORY_LEVELS.indexOf(nxt.level),nxt.level.lessons.indexOf(nxt.lesson)));
+ box.querySelectorAll('[data-theory-lesson]').forEach(b=>b.addEventListener('click',()=>{
+  const [li,idx]=b.dataset.theoryLesson.split(':').map(Number);openLesson(li,idx);
+ }));
+ box.querySelectorAll('[data-theory-exam]').forEach(b=>b.addEventListener('click',()=>startExam(Number(b.dataset.theoryExam))));
+}
+function openLesson(li,idx){if(window.franvi)franvi.start();theoryView={kind:'lesson',li,idx};renderTheory();window.scrollTo({top:0,behavior:'smooth'});}
+function renderLesson(box){
+ const level=THEORY_LEVELS[theoryView.li],lesson=level.lessons[theoryView.idx];
+ const rec=theoryState().done[lesson.id];
+ box.innerHTML='<button class="btn" data-theory-back>← Todos los niveles</button>'
+  +'<div class="panel"><div class="eyebrow">'+level.title.toUpperCase()+'</div>'
+  +'<h2 style="margin:8px 0 2px">'+lesson.t+'</h2><p class="small" style="margin:0 0 10px">'+lesson.s+'</p>'
+  +lesson.body.map(p=>'<p class="muted">'+p+'</p>').join('')
+  +(lesson.staff?'<div class="staffwrap">'+staffSVG(lesson.staff)+'</div>':'')
+  +(lesson.play?'<div class="row" style="flex-wrap:wrap;margin:10px 0"><button class="btn primary" data-theory-play>🔊 Escuchar el ejemplo</button>'
+     +'<span class="small">'+lesson.play.map(midiName).join(' · ')+'</span></div>':'')
+  +'<div class="keypoints"><strong>Ideas clave</strong><ul>'+lesson.points.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>'
+  +'<div class="row between" style="flex-wrap:wrap;margin-top:14px">'
+  +'<span class="small">'+(rec?'✓ Ejercicio completado · mejor puntaje '+rec.best+'/'+rec.total:'Al terminar, responde el ejercicio corto de '+lesson.quiz.length+' preguntas.')+'</span>'
+  +'<button class="btn goldbtn" data-theory-quiz>'+(rec?'↻ Repetir ejercicio':'▶ Hacer el ejercicio')+'</button></div></div>';
+ box.querySelector('[data-theory-back]').addEventListener('click',()=>{theoryView={kind:'list'};renderTheory();});
+ const playBtn=box.querySelector('[data-theory-play]');
+ if(playBtn)playBtn.addEventListener('click',()=>playSequence(lesson.play,0.55,1.2));
+ box.querySelector('[data-theory-quiz]').addEventListener('click',()=>{
+  quizRun={mode:'lesson',li:theoryView.li,idx:theoryView.idx,title:'Ejercicio · '+lesson.t,
+   questions:lesson.quiz.map(q=>Object.assign({},q)),pos:0,score:0,answered:false};
+  theoryView={kind:'quiz'};renderTheory();window.scrollTo({top:0,behavior:'smooth'});
+ });
+}
+function startExam(li){
+ if(window.franvi)franvi.start();
+ const level=THEORY_LEVELS[li];
+ const pool=[];
+ level.lessons.forEach(lesson=>lesson.quiz.forEach(q=>pool.push(Object.assign({},q,{from:lesson.t}))));
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ quizRun={mode:'exam',li,title:'Evaluación · '+level.title,questions:pool.slice(0,10),pos:0,score:0,answered:false};
+ theoryView={kind:'quiz'};renderTheory();window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderQuiz(box){
+ if(!quizRun){theoryView={kind:'list'};renderTheory();return;}
+ if(quizRun.pos>=quizRun.questions.length){renderQuizResult(box);return;}
+ const q=quizRun.questions[quizRun.pos];
+ box.innerHTML='<div class="panel"><div class="row between" style="flex-wrap:wrap">'
+  +'<span class="eyebrow">'+quizRun.title.toUpperCase()+'</span>'
+  +'<span class="small">Pregunta '+(quizRun.pos+1)+' de '+quizRun.questions.length+' · Aciertos: '+quizRun.score+'</span></div>'
+  +'<div class="progressline"><span style="width:'+Math.round(100*quizRun.pos/quizRun.questions.length)+'%"></span></div>'
+  +(q.from?'<p class="small" style="margin:0">De la lección: '+q.from+'</p>':'')
+  +'<h3 style="margin:10px 0">'+q.q+'</h3>'
+  +(q.staff?'<div class="staffwrap">'+staffSVG(q.staff,false)+'</div>':'')
+  +(q.play?'<button class="btn primary" data-quiz-play style="margin:6px 0">🔊 Escuchar</button>':'')
+  +'<div class="quizoptions">'+q.options.map((o,i)=>'<button class="btn quizopt" data-quiz-opt="'+i+'">'+o+'</button>').join('')+'</div>'
+  +'<p class="small" data-quiz-feedback style="min-height:20px"></p>'
+  +'<button class="btn goldbtn" data-quiz-next hidden>'+(quizRun.pos+1>=quizRun.questions.length?'Ver resultado →':'Siguiente →')+'</button>'
+  +'</div>';
+ const playBtn=box.querySelector('[data-quiz-play]');
+ if(playBtn)playBtn.addEventListener('click',()=>playSequence(q.play,0.55,1.2));
+ box.querySelectorAll('[data-quiz-opt]').forEach(btn=>btn.addEventListener('click',()=>{
+  if(quizRun.answered)return;
+  quizRun.answered=true;
+  const chosen=Number(btn.dataset.quizOpt),ok=chosen===q.answer;
+  const th=theoryState();th.answered++;if(ok){th.correct++;quizRun.score++;}
+  touchStreak();saveState();
+  box.querySelectorAll('[data-quiz-opt]').forEach((b,i)=>{
+   b.disabled=true;
+   if(i===q.answer)b.classList.add('correct');
+   else if(i===chosen)b.classList.add('wrong');
+  });
+  const fb=box.querySelector('[data-quiz-feedback]');
+  fb.innerHTML=(ok?'✅ <strong>¡Correcto!</strong> ':'❌ <strong>No exactamente.</strong> ')+q.explain;if(window.franvi)franvi.answer(ok);
+  box.querySelector('[data-quiz-next]').hidden=false;
+ }));
+ box.querySelector('[data-quiz-next]').addEventListener('click',()=>{
+  quizRun.pos++;quizRun.answered=false;renderTheory();window.scrollTo({top:0,behavior:'smooth'});
+ });
+}
+function renderQuizResult(box){
+ const total=quizRun.questions.length,score=quizRun.score;
+ const th=theoryState();
+ let headline,detail,actions='';
+ if(quizRun.mode==='lesson'){
+  const lesson=THEORY_LEVELS[quizRun.li].lessons[quizRun.idx];
+  const prev=th.done[lesson.id];
+  th.done[lesson.id]={score,total,best:Math.max(score,prev?prev.best:0)};
+  headline=score===total?'🎉 ¡Ejercicio perfecto!':'✅ Lección completada';
+  detail='Obtuviste '+score+' de '+total+' en «'+lesson.t+'». La lección quedó marcada como completada'
+   +(levelDoneCount(THEORY_LEVELS[quizRun.li])===THEORY_LEVELS[quizRun.li].lessons.length
+     ?' y ya desbloqueaste la evaluación de este nivel. 🏅':'.');
+  const nxt=nextLesson();
+  actions=(nxt?'<button class="btn goldbtn" data-result-next>▶ Siguiente lección: '+nxt.lesson.t+'</button>':'')
+   +'<button class="btn" data-result-list>Ver niveles</button>';
+ }else{
+  const level=THEORY_LEVELS[quizRun.li];
+  const passed=score>=Math.ceil(total*0.7);
+  const prev=th.exams[level.id];
+  th.exams[level.id]={score,total,passed:passed||(prev&&prev.passed),best:Math.max(score,prev?prev.best:0)};
+  headline=passed?'🏅 ¡Nivel aprobado!':'📚 Casi: sigue practicando';
+  detail='Obtuviste '+score+' de '+total+' en la evaluación de '+level.title+'. '
+   +(passed?'Superaste el 70 % requerido. ¡Felicidades!':'Necesitas al menos '+Math.ceil(total*0.7)+' aciertos (70 %). Repasa las lecciones y vuelve a intentarlo: las preguntas se mezclan en cada intento.');
+  actions='<button class="btn goldbtn" data-result-retry>↻ Repetir evaluación</button><button class="btn" data-result-list>Ver niveles</button>';
+ }
+ saveState();renderProgress();if(window.franvi){if(quizRun.mode==='lesson')franvi.lesson();else franvi.exam(score>=Math.ceil(total*0.7));}
+ box.innerHTML='<div class="panel" style="text-align:center"><div class="metric" style="font-size:44px">'+score+'/'+total+'</div>'
+  +'<h2 style="margin:8px 0">'+headline+'</h2><p class="muted">'+detail+'</p>'
+  +'<div class="row" style="justify-content:center;flex-wrap:wrap;margin-top:14px">'+actions+'</div></div>';
+ const listBtn=box.querySelector('[data-result-list]');
+ if(listBtn)listBtn.addEventListener('click',()=>{quizRun=null;theoryView={kind:'list'};renderTheory();});
+ const retryBtn=box.querySelector('[data-result-retry]');
+ if(retryBtn)retryBtn.addEventListener('click',()=>startExam(quizRun.li));
+ const nextBtn=box.querySelector('[data-result-next]');
+ if(nextBtn)nextBtn.addEventListener('click',()=>{const nxt=nextLesson();quizRun=null;if(nxt)openLesson(THEORY_LEVELS.indexOf(nxt.level),nxt.level.lessons.indexOf(nxt.lesson));else{theoryView={kind:'list'};renderTheory();}});
+}
+
+
+/* ---------- Escalas ---------- */
+const SCALES={
+ mayor:{name:'Mayor',steps:[0,2,4,5,7,9,11,12]},
+ menor:{name:'Menor natural',steps:[0,2,3,5,7,8,10,12]},
+ pentatonica:{name:'Pentatónica mayor',steps:[0,2,4,7,9,12]},
+ pentamenor:{name:'Pentatónica menor',steps:[0,3,5,7,10,12]}
+};
+const VOICE_ROOT={soprano:65,mezzo:62,contralto:60,tenor:57,baritono:55,bajo:52};
+const scaleRootSel=$('scaleRoot');
+for(let m=48;m<=67;m++){const o=document.createElement('option');o.value=m;o.textContent=midiName(m)+' ('+midiNameEn(m)+')';if(m===60)o.selected=true;scaleRootSel.appendChild(o);}
+function scaleNotes(){const root=Number(scaleRootSel.value);return SCALES[$('scaleType').value].steps.map(s=>root+s);}
+function renderScale(){
+ const notes=scaleNotes();
+ $('scaleKeys').innerHTML=notes.map(m=>'<div class="key'+(NAMES_ES[m%12].includes('♯')?' black':'')+'" data-key="'+m+'">'+NAMES_ES[m%12]+'</div>').join('');
+ $('scaleDesc').textContent='Escala de '+midiName(Number(scaleRootSel.value))+' '+SCALES[$('scaleType').value].name.toLowerCase()+' · '+notes.map(midiName).join(' – ')+'.';
+}
+$('scaleType').addEventListener('change',renderScale);
+scaleRootSel.addEventListener('change',renderScale);
+$('voiceType').addEventListener('change',()=>{
+ scaleRootSel.value=VOICE_ROOT[$('voiceType').value];renderScale();
+ $('scaleMsg').textContent='Tónica ajustada a tu registro. Escucha la escala y luego cántala nota a nota.';
+});
+function highlightKey(container,midi){
+ container.querySelectorAll('.key').forEach(k=>k.classList.toggle('on',Number(k.dataset.key)===midi));
+}
+$('scalePlay').addEventListener('click',()=>{
+ const notes=scaleNotes();
+ const seq=[...notes,...notes.slice(0,-1).reverse()];
+ $('scaleMsg').textContent='Escucha y sigue las teclas iluminadas. Después cántala tú.';
+ playSequence(seq,0.5,1.0,(m)=>highlightKey($('scaleKeys'),m));
+});
+$('scaleSing').addEventListener('click',()=>{
+ if(window.franvi)franvi.start();
+ const notes=scaleNotes();
+ scalePractice={notes,index:0};exerciseActive=false;
+ targetSel.value=notes[0];refreshTarget();
+ go('tuner');
+ playNote(notes[0],0.1,1.4,0.22);
+ $('hint').textContent='🎼 Cantando la escala nota a nota: empieza con '+midiName(notes[0])+' (1 de '+notes.length+'). '+(micStream?'Cántala afinada y estable.':'Activa el micrófono y cántala afinada y estable.');
+ $('scaleMsg').textContent='Práctica en curso en la pantalla de Práctica.';
+});
+
+/* ---------- Acordes ---------- */
+const CHORDS={
+ mayor:{name:'Tríada mayor',steps:[0,4,7],desc:'Suena estable y luminosa: raíz, tercera mayor y quinta.'},
+ menor:{name:'Tríada menor',steps:[0,3,7],desc:'Suena íntima y melancólica: raíz, tercera menor y quinta.'},
+ maj7:{name:'Cuatriada maj7',steps:[0,4,7,11],desc:'Mayor con séptima mayor: sonido abierto y soñador, muy usado en baladas.'},
+ dom7:{name:'Cuatriada dominante 7',steps:[0,4,7,10],desc:'Mayor con séptima menor: tensión que pide resolver al acorde siguiente.'},
+ min7:{name:'Cuatriada menor 7',steps:[0,3,7,10],desc:'Menor con séptima menor: cálida y suave, común en adoración contemporánea.'},
+ dim:{name:'Tríada disminuida',steps:[0,3,6],desc:'Dos terceras menores: sonido tenso e inestable que busca resolución.'}
+};
+const chordRootSel=$('chordRoot');
+for(let m=48;m<=65;m++){const o=document.createElement('option');o.value=m;o.textContent=midiName(m)+' ('+midiNameEn(m)+')';if(m===60)o.selected=true;chordRootSel.appendChild(o);}
+function chordNotes(type,root){return CHORDS[type].steps.map(s=>root+s);}
+function renderChord(){
+ const notes=chordNotes($('chordType').value,Number(chordRootSel.value));
+ $('chordKeys').innerHTML=notes.map(m=>'<div class="key'+(NAMES_ES[m%12].includes('♯')?' black':'')+'" data-key="'+m+'">'+NAMES_ES[m%12]+'</div>').join('');
+ $('chordDesc').textContent=midiName(Number(chordRootSel.value))+' · '+CHORDS[$('chordType').value].name+': '+notes.map(midiName).join(' – ')+'. '+CHORDS[$('chordType').value].desc;
+}
+$('chordType').addEventListener('change',renderChord);
+chordRootSel.addEventListener('change',renderChord);
+$('chordArp').addEventListener('click',()=>{
+ const notes=chordNotes($('chordType').value,Number(chordRootSel.value));
+ playSequence(notes,0.55,1.3,m=>highlightKey($('chordKeys'),m));
+});
+$('chordPlay').addEventListener('click',()=>{
+ const notes=chordNotes($('chordType').value,Number(chordRootSel.value));
+ notes.forEach(m=>playNote(m,0,2.2,0.16));
+ notes.forEach(m=>{const k=$('chordKeys').querySelector('[data-key="'+m+'"]');if(k)k.classList.add('on');});
+ setTimeout(()=>highlightKey($('chordKeys'),null),2200);
+});
+/* Reto de oído */
+let quizAnswer=null,quizAnswered=true;
+$('quizBtn').addEventListener('click',()=>{
+ const types=Object.keys(CHORDS);
+ quizAnswer=types[Math.floor(Math.random()*types.length)];
+ const root=55+Math.floor(Math.random()*10);
+ quizAnswered=false;
+ chordNotes(quizAnswer,root).forEach((m,i)=>playNote(m,i*0.28,2.0,0.16));
+ $('quizMsg').textContent='Escucha… ¿qué tipo de acorde es?';
+ $('quizOptions').innerHTML=types.map(t=>'<button class="chip" data-quiz="'+t+'">'+CHORDS[t].name+'</button>').join('');
+});
+$('quizOptions').addEventListener('click',e=>{
+ const chip=e.target.closest('[data-quiz]');if(!chip||quizAnswered||!quizAnswer)return;
+ quizAnswered=true;touchStreak();
+ const ok=chip.dataset.quiz===quizAnswer;
+ state.chordTotal++;if(ok)state.chordOk++;
+ saveState();renderProgress();if(window.franvi)franvi.answer(ok);
+ document.querySelectorAll('[data-quiz]').forEach(c=>{
+  if(c.dataset.quiz===quizAnswer)c.classList.add('sel');
+  c.disabled=true;
+ });
+ $('quizMsg').textContent=ok
+  ?'🎉 ¡Correcto! Era '+CHORDS[quizAnswer].name+'. '+CHORDS[quizAnswer].desc
+  :'Era '+CHORDS[quizAnswer].name+'. '+CHORDS[quizAnswer].desc+' Pulsa «Nuevo acorde misterioso» para seguir.';
+});
+
+/* ---------- Zona docente: audio local ---------- */
+let localUrl=null;
+$('uploadBtn').addEventListener('click',()=>$('fileInput').click());
+$('fileInput').addEventListener('change',e=>{
+ const f=e.target.files[0];
+ if(!f){$('fileName').textContent='No se seleccionó archivo.';return;}
+ if(localUrl)URL.revokeObjectURL(localUrl);
+ if(f.type.startsWith('audio/')||/\.(mp3|wav|ogg|m4a)$/i.test(f.name)){
+  localUrl=URL.createObjectURL(f);
+  const player=$('localAudio');player.src=localUrl;player.hidden=false;
+  $('fileName').textContent='Reproduciendo localmente: '+f.name+' (no se subió a ningún servidor).';
+ }else{
+  $('localAudio').hidden=true;
+  $('fileName').textContent='Archivo seleccionado: '+f.name+'. Los MIDI quedan para una etapa posterior; por ahora puedes reproducir audios MP3, WAV, OGG o M4A.';
+ }
+});
+
+/* ---------- Reto del día ---------- */
+const DAILY=[
+ {t:'Canta una nota estable',x:'Respira con comodidad, escucha la referencia e intenta mantener el tono durante unos segundos.',go:'tuner'},
+ {t:'Escala de tu registro',x:'Escucha la escala completa y cántala nota a nota, sin apurarte.',go:'scales'},
+ {t:'Oído armónico',x:'Resuelve tres acordes misteriosos seguidos en el Laboratorio de acordes.',go:'chords'},
+ {t:'Una lección de teoría',x:'Avanza una lección de tu nivel actual y completa su ejercicio corto.',go:'theory'},
+ {t:'Sesión de entrenamiento auditivo',x:'Diez preguntas de oído en tu nivel: intervalos, melodías y progresiones.',go:'ear'},
+ {t:'Ejercicio guiado de afinación',x:'Deja que la app elija la nota: escúchala y afínala estable.',go:'tuner'}
+];
+const daily=DAILY[new Date().getDate()%DAILY.length];
+$('dailyTitle').textContent=daily.t;$('dailyText').textContent=daily.x;
+$('dailyBtn').addEventListener('click',()=>go(daily.go));
+
+/* ---------- Inicio ---------- */
+refreshTarget();
+renderTheory();
+renderScale();
+renderChord();
+renderProgress();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+<script>
+'use strict';
+/* ---------- Módulo B: Entrenamiento auditivo ---------- */
+/* EAR-LOGIC-START */
+/* Lógica generadora pura (probable en Node): intervalos, escalas,
+   progresiones, opciones con una sola respuesta válida y puntaje/racha.
+   Todo el audio usa el piano sintetizado de la app, afinación A4 = 440. */
+const EAR_INTERVAL_NAMES={1:'segunda menor',2:'segunda mayor',3:'tercera menor',4:'tercera mayor',5:'cuarta justa',6:'tritono',7:'quinta justa',8:'sexta menor',9:'sexta mayor',10:'séptima menor',11:'séptima mayor',12:'octava justa'};
+const EAR_SCALES={
+ mayor:{name:'Mayor',steps:[0,2,4,5,7,9,11,12],desc:'La escala mayor sigue el patrón tono-tono-semitono-tono-tono-tono-semitono y suena luminosa y estable.'},
+ menor:{name:'Menor natural',steps:[0,2,3,5,7,8,10,12],desc:'La menor natural baja el tercer, sexto y séptimo grado respecto a la mayor: suena íntima y melancólica.'},
+ pentatonica:{name:'Pentatónica mayor',steps:[0,2,4,7,9,12],desc:'La pentatónica mayor tiene cinco notas (sin cuarta ni séptima): suena abierta y muy cantable.'},
+ pentamenor:{name:'Pentatónica menor',steps:[0,3,5,7,10,12],desc:'La pentatónica menor tiene cinco notas con tercera menor: es la base de mucho canto popular y de adoración.'}
+};
+/* Acordes de una tonalidad mayor, relativos a la tónica (MIDI + desplazamiento). */
+const EAR_CHORD_STEPS={I:[0,4,7],IV:[5,9,12],V:[7,11,14],vi:[9,12,16]};
+const EAR_PROGRESSIONS={
+ intermedio:[
+  {label:'I – IV – V',chords:['I','IV','V'],desc:'I–IV–V: tónica, subdominante y dominante. Es la progresión clásica que sostiene himnos y coros.'},
+  {label:'I – V – IV',chords:['I','V','IV'],desc:'I–V–IV: la dominante llega antes que la subdominante; el cierre queda abierto, pidiendo volver a la tónica.'},
+  {label:'vi – IV – V',chords:['vi','IV','V'],desc:'vi–IV–V: empieza en la relativa menor y sube la tensión hasta la dominante.'},
+  {label:'I – vi – V',chords:['I','vi','V'],desc:'I–vi–V: de la tónica a su relativa menor y de ahí a la dominante que pide resolver.'}
+ ],
+ avanzado:[
+  {label:'I – vi – IV – V',chords:['I','vi','IV','V'],desc:'I–vi–IV–V: la progresión de los años cincuenta, base de incontables canciones de adoración.'},
+  {label:'I – V – vi – IV',chords:['I','V','vi','IV'],desc:'I–V–vi–IV: la progresión pop por excelencia; gira sin perder impulso.'},
+  {label:'vi – IV – I – V',chords:['vi','IV','I','V'],desc:'vi–IV–I–V: la misma familia empezando en la relativa menor, con un color más íntimo.'},
+  {label:'I – IV – vi – V',chords:['I','IV','vi','V'],desc:'I–IV–vi–V: subdominante temprana y paso por la relativa menor antes de la dominante.'}
+ ]
+};
+const EAR_TYPES={
+ iguales:{name:'¿Iguales o diferentes?',icon:'👂',desc:'Dos notas: decide si son la misma o no.',levels:['basico','intermedio','avanzado']},
+ altura:{name:'¿Cuál suena más alta?',icon:'↕️',desc:'Comparación de alturas entre dos notas.',levels:['basico','intermedio','avanzado']},
+ nota:{name:'Identifica la nota',icon:'🎵',desc:'Escucha y elige el nombre de la nota.',levels:['basico','intermedio','avanzado']},
+ intervalo:{name:'Identifica el intervalo',icon:'↔️',desc:'Distancia entre dos notas, subiendo o bajando.',levels:['basico','intermedio','avanzado']},
+ escala:{name:'¿Qué escala suena?',icon:'🎼',desc:'Mayor, menor o pentatónica de oído.',levels:['basico','intermedio','avanzado']},
+ melodia:{name:'Memoria melódica',icon:'🧠',desc:'Escucha la secuencia y reprodúcela en el piano.',levels:['basico','intermedio','avanzado']},
+ progresion:{name:'Progresiones armónicas',icon:'🔁',desc:'Reconoce el camino de acordes en la tonalidad.',levels:['intermedio','avanzado']},
+ cantar:{name:'Escuchar y cantar',icon:'🎙️',desc:'Suena una nota: cántala afinada con tu micrófono.',levels:['basico','intermedio','avanzado']}
+};
+const EAR_LEVELS={
+ basico:{name:'Básico',desc:'Distancias amplias, referencia antes de identificar y melodías de 3 notas.',
+  pool:['iguales','altura','nota','intervalo','escala','melodia','cantar','iguales','intervalo','nota']},
+ intermedio:{name:'Intermedio',desc:'Intervalos que bajan, melodías de 4 notas y primeras progresiones.',
+  pool:['iguales','altura','nota','intervalo','escala','melodia','progresion','cantar','intervalo','melodia']},
+ avanzado:{name:'Avanzado',desc:'Semitonos, sin referencia previa, pentatónicas y progresiones de 4 acordes.',
+  pool:['iguales','nota','intervalo','escala','melodia','progresion','cantar','intervalo','progresion','melodia']}
+};
+function earRand(rng,lo,hi){return lo+Math.floor(rng()*(hi-lo+1));}
+function earPick(rng,arr){return arr[Math.floor(rng()*arr.length)];}
+function earShuffle(rng,arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* Opciones mezcladas con una sola respuesta válida; devuelve {options,answer}. */
+function earOptions(rng,correct,distractors){
+ const uniq=[...new Set(distractors.filter(d=>d!==correct))];
+ const options=earShuffle(rng,[correct,...uniq.slice(0,3)]);
+ return {options,answer:options.indexOf(correct)};
+}
+function earEv(midi,at,dur,vol){return {midi,at,dur:dur||1.3,vol:vol||0.22};}
+function makeEarQuestion(type,level,rng,range){
+ rng=rng||Math.random;range=range||[55,69];
+ const q={type,level,title:EAR_TYPES[type].name,prompt:'',options:[],answer:-1,explain:'',events:[]};
+ if(type==='iguales'){
+  const base=earRand(rng,57,69);
+  const same=rng()<0.45;
+  const minD=level==='basico'?4:level==='intermedio'?2:1;
+  const maxD=level==='basico'?12:level==='intermedio'?7:4;
+  const dist=same?0:earRand(rng,minD,maxD)*(rng()<0.5?-1:1);
+  const second=Math.max(48,Math.min(79,base+dist));
+  const isSame=second===base;
+  q.prompt='Escucha las dos notas. ¿Son iguales o diferentes?';
+  q.events=[earEv(base,0),earEv(second,0.95)];
+  const o=earOptions(rng,isSame?'Iguales':'Diferentes',[isSame?'Diferentes':'Iguales']);
+  q.options=o.options;q.answer=o.answer;
+  q.explain=isSame
+   ?'Eran la misma nota: '+midiName(base)+' dos veces.'
+   :'Eran diferentes: '+midiName(base)+' y luego '+midiName(second)+' ('+Math.abs(second-base)+' semitono'+(Math.abs(second-base)===1?'':'s')+' de distancia).';
+ }else if(type==='altura'){
+  const minD=level==='basico'?5:level==='intermedio'?3:1;
+  const a=earRand(rng,55,70);
+  let b=a+earRand(rng,minD,minD+6)*(rng()<0.5?-1:1);
+  b=Math.max(48,Math.min(79,b));
+  if(b===a)b=a+minD;
+  q.prompt='Escucha las dos notas. ¿Cuál suena más alta (más aguda)?';
+  q.events=[earEv(a,0),earEv(b,0.95)];
+  const correct=b>a?'La segunda':'La primera';
+  const o=earOptions(rng,correct,[correct==='La segunda'?'La primera':'La segunda']);
+  q.options=o.options;q.answer=o.answer;
+  q.explain='Sonaron '+midiName(a)+' y luego '+midiName(b)+': la más aguda fue la '+(b>a?'segunda':'primera')+'.';
+ }else if(type==='nota'){
+  let target,ref=null;
+  if(level==='basico'){
+   ref=60; /* Do4 de referencia */
+   target=earPick(rng,[60,62,64,65,67,69,71,72]);
+  }else if(level==='intermedio'){
+   ref=69; /* La4 de referencia */
+   target=earRand(rng,60,72);
+  }else{
+   target=earRand(rng,57,74);
+  }
+  q.prompt=ref!=null
+   ?'Primero suena la referencia ('+midiName(ref)+'). Después, ¿qué nota es la segunda?'
+   :'Sin referencia previa: ¿qué nota suena?';
+  q.events=ref!=null?[earEv(ref,0,1.2),earEv(target,1.15,1.6)]:[earEv(target,0,1.6)];
+  const pool=level==='basico'?[60,62,64,65,67,69,71,72]:Array.from({length:13},(_,i)=>target-6+i);
+  const distract=earShuffle(rng,pool.filter(m=>m!==target)).slice(0,3).map(midiName);
+  const o=earOptions(rng,midiName(target),distract);
+  q.options=o.options;q.answer=o.answer;
+  q.explain='La nota era '+midiName(target)+' ('+Math.round(440*Math.pow(2,(target-69)/12))+' Hz).'
+   +(ref!=null?' Desde la referencia '+midiName(ref)+' hay '+Math.abs(target-ref)+' semitono'+(Math.abs(target-ref)===1?'':'s')+'.':'');
+ }else if(type==='intervalo'){
+  const allowed=level==='basico'?[2,4,5,7,12]
+   :level==='intermedio'?[1,2,3,4,5,6,7,9,12]
+   :[1,2,3,4,5,6,7,8,9,10,11,12];
+  const semis=earPick(rng,allowed);
+  const down=level!=='basico'&&rng()<0.45;
+  const base=down?earRand(rng,60,72):earRand(rng,53,65);
+  const second=down?base-semis:base+semis;
+  q.prompt='Escucha las dos notas. ¿Qué intervalo es? '+(down?'(La segunda nota baja.)':'(La segunda nota sube.)');
+  q.events=[earEv(base,0),earEv(second,0.95,1.5)];
+  const correct=EAR_INTERVAL_NAMES[semis];
+  const distract=earShuffle(rng,allowed.filter(s=>s!==semis)).slice(0,3).map(s=>EAR_INTERVAL_NAMES[s]);
+  const o=earOptions(rng,correct,distract);
+  q.options=o.options;q.answer=o.answer;
+  q.semis=semis;q.down=down;
+  q.explain='De '+midiName(base)+' a '+midiName(second)+' hay una '+correct+' ('+semis+' semitono'+(semis===1?'':'s')+', '+(down?'descendente':'ascendente')+').';
+ }else if(type==='escala'){
+  const types=level==='basico'?['mayor','menor']
+   :level==='intermedio'?['mayor','menor','pentatonica']
+   :['mayor','menor','pentatonica','pentamenor'];
+  const kind=earPick(rng,types);
+  const root=earRand(rng,55,62);
+  const notes=EAR_SCALES[kind].steps.map(s=>root+s);
+  q.prompt='Escucha la escala completa. ¿Qué tipo de escala es?';
+  q.events=notes.map((m,i)=>earEv(m,i*0.42,1.0,0.2));
+  const o=earOptions(rng,EAR_SCALES[kind].name,types.filter(t=>t!==kind).map(t=>EAR_SCALES[t].name));
+  q.options=o.options;q.answer=o.answer;
+  q.explain='Era la escala de '+midiName(root)+' '+EAR_SCALES[kind].name.toLowerCase()+'. '+EAR_SCALES[kind].desc;
+ }else if(type==='melodia'){
+  const len=level==='basico'?3:level==='intermedio'?4:5;
+  const scale=[60,62,64,65,67,69,71,72];
+  const seq=[];let idx=earRand(rng,2,5);
+  for(let i=0;i<len;i++){
+   seq.push(scale[idx]);
+   const step=earPick(rng,level==='avanzado'?[-3,-2,-1,1,2,3]:[-2,-1,1,2]);
+   idx=Math.max(0,Math.min(scale.length-1,idx+step));
+  }
+  q.prompt='Escucha la melodía de '+len+' notas y reprodúcela tocando el piano en el mismo orden.';
+  q.events=seq.map((m,i)=>earEv(m,i*0.62,1.1,0.22));
+  q.sequence=seq;q.piano=[60,72];
+  q.explain='La melodía era '+seq.map(midiName).join(' – ')+'.';
+ }else if(type==='progresion'){
+  const list=EAR_PROGRESSIONS[level]||EAR_PROGRESSIONS.intermedio;
+  const prog=earPick(rng,list);
+  const root=earRand(rng,53,60);
+  q.prompt='En una tonalidad mayor suenan '+prog.chords.length+' acordes. ¿Qué progresión es?';
+  q.events=[];
+  prog.chords.forEach((ch,ci)=>{
+   EAR_CHORD_STEPS[ch].forEach(s=>q.events.push(earEv(root+s,ci*1.05,1.5,0.13)));
+  });
+  const o=earOptions(rng,prog.label,list.filter(p=>p.label!==prog.label).map(p=>p.label));
+  q.options=o.options;q.answer=o.answer;
+  q.explain=prog.desc+' (Tonalidad: '+midiName(root)+' mayor.)';
+ }else if(type==='cantar'){
+  const midi=earRand(rng,range[0],range[1]);
+  q.prompt='Escucha la nota y cántala afinada. Mantén el tono dentro de ±35 cents durante un segundo y medio.';
+  q.events=[earEv(midi,0,1.8,0.25)];
+  q.singMidi=midi;
+  q.explain='La nota era '+midiName(midi)+'.';
+ }
+ return q;
+}
+function createEarSession(level,focusType,rng,range){
+ rng=rng||Math.random;
+ const types=focusType?Array(10).fill(focusType):earShuffle(rng,EAR_LEVELS[level].pool);
+ return {level,focus:focusType||null,
+  questions:types.map(t=>makeEarQuestion(t,level,rng,range)),
+  pos:0,score:0,answered:0,skipped:0,streak:0,bestStreak:0,saved:false};
+}
+function recordEarAnswer(session,ok){
+ session.answered++;
+ if(ok){session.score++;session.streak++;session.bestStreak=Math.max(session.bestStreak,session.streak);}
+ else session.streak=0;
+ return session;
+}
+/* EAR-LOGIC-END */
+
+/* ---------- Estado y progreso del módulo ---------- */
+function earState(){
+ if(!state.ear||typeof state.ear!=='object')state.ear={sessions:0,correct:0,total:0,bestStreak:0,byType:{},levels:{}};
+ const e=state.ear;
+ if(typeof e.sessions!=='number')e.sessions=0;
+ if(typeof e.correct!=='number')e.correct=0;
+ if(typeof e.total!=='number')e.total=0;
+ if(typeof e.bestStreak!=='number')e.bestStreak=0;
+ if(!e.byType)e.byType={};
+ if(!e.levels)e.levels={};
+ return e;
+}
+function earStats(){
+ const e=earState();
+ const acc=e.total?e.correct/e.total:0;
+ const volume=Math.min(1,e.total/60);
+ const streakPart=Math.min(1,e.bestStreak/10);
+ const pct=e.total?Math.round(100*(0.55*acc+0.25*volume+0.20*streakPart)):0;
+ return {sessions:e.sessions,correct:e.correct,total:e.total,bestStreak:e.bestStreak,
+  acc:Math.round(100*acc),pct};
+}
+
+/* ---------- Interfaz del módulo ---------- */
+let earLevel='basico';
+let earSession=null;
+let earAnswered=false;
+let earPianoInput=[];
+let earView='home'; /* home | session | result */
+
+function earTypeStats(type){
+ const rec=earState().byType[type];
+ return rec&&rec.total?rec.ok+'/'+rec.total:'sin práctica';
+}
+function renderEar(){
+ const box=$('earApp');if(!box)return;
+ if(earView==='session'&&earSession){renderEarQuestion(box);return;}
+ if(earView==='result'&&earSession){renderEarResult(box);return;}
+ const stats=earStats();
+ const lvl=EAR_LEVELS[earLevel];
+ let html='<div class="panel"><div class="row between" style="flex-wrap:wrap">'
+  +'<div><strong>Tu oído en cifras</strong><div class="small">'
+  +(stats.total?stats.sessions+' sesiones · '+stats.correct+'/'+stats.total+' aciertos ('+stats.acc+' %) · mejor racha '+stats.bestStreak
+                :'Todavía no hay sesiones. Empieza con el nivel básico: 10 preguntas cortas.')
+  +'</div></div><strong style="color:var(--gold2);font-size:22px">'+stats.pct+'%</strong></div>'
+  +'<div class="progressline"><span style="width:'+stats.pct+'%"></span></div>'
+  +'<div class="chiprow" id="earLevelChips">'
+  +Object.keys(EAR_LEVELS).map(k=>'<button class="chip'+(k===earLevel?' sel':'')+'" data-ear-level="'+k+'">'+EAR_LEVELS[k].name+'</button>').join('')
+  +'</div><p class="muted" style="margin:4px 0 12px">'+lvl.desc+'</p>'
+  +'<button class="btn goldbtn" data-ear-start>▶ Sesión de 10 preguntas · '+lvl.name+'</button>'
+  +'<p class="small">Cada sesión mezcla los ejercicios del nivel. También puedes practicar un solo tipo tocando su tarjeta. En «Escuchar y cantar» puedes saltar la pregunta si no tienes micrófono.</p></div>'
+  +'<div class="sectionhead"><h2>Ejercicios</h2><span class="small">NIVEL '+lvl.name.toUpperCase()+'</span></div>'
+  +'<div class="cards">'
+  +Object.keys(EAR_TYPES).map(t=>{
+    const avail=EAR_TYPES[t].levels.includes(earLevel);
+    return '<button class="card'+(avail?' gold':'')+'" data-ear-type="'+t+'" '+(avail?'':'disabled style="opacity:.45"')+'>'
+     +'<div class="ico">'+EAR_TYPES[t].icon+'</div><strong>'+EAR_TYPES[t].name+'</strong>'
+     +'<small>'+EAR_TYPES[t].desc+'</small>'
+     +'<small style="color:var(--gold2)">'+(avail?'Aciertos: '+earTypeStats(t):'Desde nivel intermedio')+'</small></button>';
+   }).join('')
+  +'<button class="card blue" data-ear-chords><div class="ico">🎹</div><strong>Identificación de acordes</strong>'
+  +'<small>El reto «¿Qué acorde suena?» vive en el Laboratorio de acordes.</small>'
+  +'<small style="color:var(--gold2)">Aciertos: '+(state.chordTotal?state.chordOk+'/'+state.chordTotal:'sin práctica')+' · Ir →</small></button>'
+  +'</div>';
+ box.innerHTML=html;
+ box.querySelectorAll('[data-ear-level]').forEach(b=>b.addEventListener('click',()=>{
+  earLevel=b.dataset.earLevel;renderEar();
+ }));
+ box.querySelector('[data-ear-start]').addEventListener('click',()=>startEarSession(null));
+ box.querySelectorAll('[data-ear-type]').forEach(b=>b.addEventListener('click',()=>startEarSession(b.dataset.earType)));
+ box.querySelector('[data-ear-chords]').addEventListener('click',()=>go('chords'));
+}
+function startEarSession(focusType){
+ if(window.franvi)franvi.start();
+ earSession=createEarSession(earLevel,focusType,Math.random,RANGES[currentRange]);
+ earView='session';
+ renderEar();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function playEarEvents(q){
+ ensureAudio();
+ q.events.forEach(ev=>playNote(ev.midi,ev.at,ev.dur,ev.vol));
+}
+function earPianoHTML(q){
+ const [lo,hi]=q.piano;
+ let keys='';
+ for(let m=lo;m<=hi;m++){
+  const black=NAMES_ES[m%12].includes('♯');
+  keys+='<button class="key'+(black?' black':'')+'" data-ear-key="'+m+'" aria-label="'+midiName(m)+'">'+NAMES_ES[m%12]+'</button>';
+ }
+ return '<div class="keys earpiano" style="height:130px">'+keys+'</div>'
+  +'<p class="small">Tu secuencia: <strong data-ear-input style="color:var(--gold2)">—</strong></p>'
+  +'<div class="row" style="flex-wrap:wrap"><button class="btn" data-ear-undo>⌫ Deshacer</button>'
+  +'<button class="btn" data-ear-clear>Borrar</button></div>';
+}
+function renderEarQuestion(box){
+ const s=earSession;
+ if(s.pos>=s.questions.length){finishEarSession();return;}
+ const q=s.questions[s.pos];
+ earAnswered=false;earPianoInput=[];earSing=null;
+ const isMelody=q.type==='melodia',isSing=q.type==='cantar';
+ box.innerHTML='<div class="panel"><div class="row between" style="flex-wrap:wrap">'
+  +'<span class="eyebrow">'+q.title.toUpperCase()+' · '+EAR_LEVELS[s.level].name.toUpperCase()+'</span>'
+  +'<span class="small">Pregunta '+(s.pos+1)+' de '+s.questions.length+' · Aciertos: '+s.score
+  +(s.streak>1?' · 🔥 racha '+s.streak:'')+'</span></div>'
+  +'<div class="progressline"><span style="width:'+Math.round(100*s.pos/s.questions.length)+'%"></span></div>'
+  +'<h3 style="margin:10px 0">'+q.prompt+'</h3>'
+  +'<div class="row" style="flex-wrap:wrap;margin:8px 0">'
+  +'<button class="btn primary" data-ear-play>🔊 '+(isSing?'Escuchar la nota':'Escuchar de nuevo')+'</button>'
+  +(isSing?'<button class="btn" data-ear-mic>🎙 '+(micStream?'Micrófono activo':'Activar micrófono')+'</button>':'')
+  +'</div>'
+  +(isSing?'<p class="small" data-ear-sing-status>Usa auriculares para que la nota no entre por el micrófono. '
+     +(micStream?'Canta la nota sostenida cuando la escuches.':'Activa el micrófono para cantar tu respuesta, o salta la pregunta.')+'</p>'
+     +'<div class="holdbar"><span data-ear-sing-bar></span></div>':'')
+  +(isMelody?earPianoHTML(q):'')
+  +(!isMelody&&!isSing?'<div class="quizoptions">'+q.options.map((o,i)=>'<button class="btn quizopt" data-ear-opt="'+i+'">'+o+'</button>').join('')+'</div>':'')
+  +'<p class="small" data-ear-feedback style="min-height:20px"></p>'
+  +'<div class="row" style="flex-wrap:wrap">'
+  +'<button class="btn goldbtn" data-ear-next hidden>'+(s.pos+1>=s.questions.length?'Ver resultado →':'Siguiente →')+'</button>'
+  +(isSing?'<button class="btn" data-ear-skip>Saltar esta pregunta</button>':'')
+  +'<button class="btn" data-ear-quit>Salir de la sesión</button></div></div>';
+ const playBtn=box.querySelector('[data-ear-play]');
+ playBtn.addEventListener('click',()=>{
+  playEarEvents(q);
+  if(isSing&&earSing){earSing.hold=0;earSing.readyAt=Date.now()+1100;}
+ });
+ box.querySelector('[data-ear-quit]').addEventListener('click',()=>{
+  earSing=null;earSession=null;earView='home';renderEar();
+ });
+ box.querySelector('[data-ear-next]').addEventListener('click',()=>{
+  earSing=null;s.pos++;renderEar();window.scrollTo({top:0,behavior:'smooth'});
+ });
+ /* Opciones escuchar-y-seleccionar */
+ box.querySelectorAll('[data-ear-opt]').forEach(btn=>btn.addEventListener('click',()=>{
+  if(earAnswered)return;
+  const chosen=Number(btn.dataset.earOpt),ok=chosen===q.answer;
+  box.querySelectorAll('[data-ear-opt]').forEach((b,i)=>{
+   b.disabled=true;
+   if(i===q.answer)b.classList.add('correct');
+   else if(i===chosen)b.classList.add('wrong');
+  });
+  answerEar(ok,q);
+ }));
+ /* Melodía: reproducir en el piano virtual */
+ if(isMelody){
+  const inputEl=box.querySelector('[data-ear-input]');
+  const showInput=()=>{inputEl.textContent=earPianoInput.length?earPianoInput.map(midiName).join(' – '):'—';};
+  box.querySelectorAll('[data-ear-key]').forEach(k=>k.addEventListener('click',()=>{
+   if(earAnswered)return;
+   const m=Number(k.dataset.earKey);
+   playNote(m,0,1.1,0.22);
+   k.classList.add('on');setTimeout(()=>k.classList.remove('on'),350);
+   earPianoInput.push(m);showInput();
+   if(earPianoInput.length>=q.sequence.length){
+    const ok=earPianoInput.every((n,i)=>n===q.sequence[i]);
+    box.querySelectorAll('[data-ear-key]').forEach(b=>b.disabled=true);
+    answerEar(ok,q,'Tu secuencia: '+earPianoInput.map(midiName).join(' – ')+'. ');
+   }
+  }));
+  box.querySelector('[data-ear-undo]').addEventListener('click',()=>{
+   if(earAnswered)return;earPianoInput.pop();showInput();
+  });
+  box.querySelector('[data-ear-clear]').addEventListener('click',()=>{
+   if(earAnswered)return;earPianoInput=[];showInput();
+  });
+ }
+ /* Escuchar y cantar con el detector del afinador */
+ if(isSing){
+  earSing={midi:q.singMidi,hold:0,done:false,readyAt:Date.now()+1400};
+  targetSel.value=q.singMidi;refreshTarget(); /* el detector compara contra esta nota */
+  const micBtnEar=box.querySelector('[data-ear-mic]');
+  micBtnEar.addEventListener('click',async()=>{
+   if(micStream){setEarSingStatus('Micrófono activo. Escucha la nota y cántala sostenida.');return;}
+   $('micBtn').click();
+   setTimeout(()=>{
+    if(micStream){micBtnEar.textContent='🎙 Micrófono activo';
+     setEarSingStatus('Micrófono activo. Pulsa «Escuchar la nota» y canta tu respuesta.');}
+    else setEarSingStatus('No se pudo activar el micrófono (permiso o HTTPS). Puedes saltar esta pregunta sin perder tu racha.');
+   },900);
+  });
+  box.querySelector('[data-ear-skip]').addEventListener('click',()=>{
+   if(earAnswered)return;
+   earAnswered=true;earSing=null;s.skipped++;
+   const fb=box.querySelector('[data-ear-feedback]');
+   fb.innerHTML='⏭️ <strong>Pregunta saltada.</strong> '+q.explain+' No cuenta como error ni rompe tu racha.';
+   box.querySelector('[data-ear-next]').hidden=false;
+   box.querySelector('[data-ear-skip]').hidden=true;
+  });
+ }
+ /* Suena al entrar la pregunta (el toque en «Siguiente»/inicio da el gesto). */
+ setTimeout(()=>{if(earView==='session'&&earSession===s&&!earAnswered)playEarEvents(q);},350);
+}
+function setEarSingStatus(text){
+ const el=document.querySelector('[data-ear-sing-status]');
+ if(el)el.textContent=text;
+}
+/* Llamados desde el detector de tono del afinador (primer script). */
+function earSingProgress(cents,hold){
+ const bar=document.querySelector('[data-ear-sing-bar]');
+ if(bar)bar.style.width=Math.min(100,100*hold/1.5)+'%';
+ if(Math.abs(cents)<=35)setEarSingStatus('¡Ahí! Mantén el tono… ('+(cents>0?'+':'')+cents+' cents)');
+ else setEarSingStatus(cents<0?'Estás baja ('+cents+' cents): sube un poco.':'Estás alta (+'+cents+' cents): baja un poco.');
+}
+function earSingComplete(){
+ if(earAnswered||!earSession)return;
+ const q=earSession.questions[earSession.pos];
+ setEarSingStatus('🎉 ¡Nota cantada y afinada!');
+ answerEar(true,q);
+}
+function answerEar(ok,q,prefix){
+ if(earAnswered)return;
+ earAnswered=true;earSing=null;
+ const s=earSession;
+ recordEarAnswer(s,ok);
+ const e=earState();
+ e.total++;if(ok)e.correct++;
+ if(!e.byType[q.type])e.byType[q.type]={ok:0,total:0};
+ e.byType[q.type].total++;if(ok)e.byType[q.type].ok++;
+ e.bestStreak=Math.max(e.bestStreak,s.bestStreak);
+ touchStreak();saveState();renderProgress();
+ const fb=document.querySelector('[data-ear-feedback]');
+ if(fb)fb.innerHTML=(ok?'✅ <strong>¡Correcto!</strong> ':'❌ <strong>No exactamente.</strong> ')+(prefix||'')+q.explain;if(window.franvi)franvi.answer(ok,s.streak);
+ const next=document.querySelector('[data-ear-next]');
+ if(next)next.hidden=false;
+ const skip=document.querySelector('[data-ear-skip]');
+ if(skip)skip.hidden=true;
+}
+function finishEarSession(){
+ const s=earSession;
+ if(!s.saved){
+  s.saved=true;
+  const e=earState();
+  e.sessions++;
+  if(!e.levels[s.level])e.levels[s.level]={sessions:0,best:0};
+  e.levels[s.level].sessions++;
+  e.levels[s.level].best=Math.max(e.levels[s.level].best,s.score);
+  saveState();renderProgress();
+ }
+ earView='result';renderEar();
+}
+function renderEarResult(box){
+ const s=earSession;
+ const pct=s.answered?Math.round(100*s.score/s.answered):0;
+ if(window.franvi&&!s._franviDone){s._franviDone=true;franvi.session(pct);}
+ const headline=pct>=80?'🎉 ¡Oído fino!':pct>=50?'✅ Buen trabajo':'📚 A seguir entrenando el oído';
+ box.innerHTML='<div class="panel" style="text-align:center">'
+  +'<div class="metric" style="font-size:44px">'+s.score+'/'+s.answered+'</div>'
+  +'<h2 style="margin:8px 0">'+headline+'</h2>'
+  +'<p class="muted">Sesión '+EAR_LEVELS[s.level].name.toLowerCase()+(s.focus?' de «'+EAR_TYPES[s.focus].name+'»':' mezclada')
+  +': '+pct+' % de aciertos · mejor racha '+s.bestStreak
+  +(s.skipped?' · '+s.skipped+' pregunta'+(s.skipped===1?'':'s')+' saltada'+(s.skipped===1?'':'s'):'')
+  +'. Tu progreso quedó guardado.</p>'
+  +'<div class="row" style="justify-content:center;flex-wrap:wrap;margin-top:14px">'
+  +'<button class="btn goldbtn" data-ear-again>↻ Otra sesión</button>'
+  +'<button class="btn" data-ear-home>Ver ejercicios</button>'
+  +'<button class="btn" data-ear-progress>Mi progreso</button></div></div>';
+ box.querySelector('[data-ear-again]').addEventListener('click',()=>startEarSession(s.focus));
+ box.querySelector('[data-ear-home]').addEventListener('click',()=>{earSession=null;earView='home';renderEar();});
+ box.querySelector('[data-ear-progress]').addEventListener('click',()=>go('progress'));
+}
+renderProgress();
+renderEar();
+</script>
+</body></html>

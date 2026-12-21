@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#061321"/>
+  <circle cx="256" cy="256" r="238" fill="#0b2034" stroke="#dfb84f" stroke-width="10"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#dfb84f" stroke-width="2" opacity="0.55"/>
+  <g fill="#ffe08a">
+    <path d="M256 108 C214 108 196 146 198 190 C199 224 192 252 184 282 L328 282 C320 252 313 224 314 190 C316 146 298 108 256 108Z" fill="#2a1a12"/>
+    <ellipse cx="256" cy="196" rx="42" ry="47" fill="#f2c49b"/>
+    <path d="M214 192 C212 150 232 132 256 132 C280 132 300 150 298 192 C292 164 278 154 256 154 C234 154 220 164 214 192Z" fill="#2a1a12"/>
+    <circle cx="241" cy="198" r="5" fill="#241610"/>
+    <circle cx="271" cy="198" r="5" fill="#241610"/>
+    <path d="M243 222 Q256 232 269 222" stroke="#a34a3a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M218 300 C224 264 238 248 256 248 C274 248 288 264 294 300Z" fill="#0e2c4c"/>
+    <path d="M238 252 L256 272 L274 252 L264 248 L256 258 L248 248Z" fill="#dfb84f"/>
+    <g transform="rotate(-18 318 268)">
+      <rect x="314" y="258" width="8" height="34" rx="4" fill="#3a4a5a"/>
+      <circle cx="318" cy="248" r="13" fill="#1b2c3d" stroke="#dfb84f" stroke-width="3"/>
+    </g>
+    <text x="150" y="150" font-size="44" fill="#ffe08a">♪</text>
+    <text x="256" y="392" font-family="Georgia, serif" font-size="92" font-weight="bold" fill="#dfb84f" text-anchor="middle">FV</text>
+    <text x="256" y="436" font-family="Arial, sans-serif" font-size="25" letter-spacing="4" fill="#f4f7fb" text-anchor="middle">VOCALEAR</text>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+VocalEar Studio · FV — Versión continuada
+==========================================
+Extensión del canal FV | Canto coral, formación y adoración.
+«Voces que se unen, adoración que transforma.»
+
+QUÉ HACE HOY
+- Inicio con ruta de aprendizaje real (según tu práctica), racha de días y reto del día que rota.
+- Práctica / afinador en vivo con micrófono real:
+  · Nota objetivo seleccionable (Do3–Sol5) con botones anterior/siguiente y registro vocal (grave/medio/agudo).
+  · Referencia sonora tipo piano de la nota objetivo.
+  · Detección de tono por autocorrelación, nota detectada en español, Hz, desviación en cents
+    con aguja visual (−50 a +50 cents) y barra de estabilidad: mantener la nota afinada
+    (±25 cents) durante 3 segundos completa el ejercicio.
+  · Ejercicio guiado: la app elige una nota de tu registro, la escuchas y debes afinarla;
+    lleva aciertos/total.
+- Teoría musical: módulo completo por niveles (16 lecciones, 64 preguntas).
+  · Nivel 1 Fundamentos: sonido y notas, pentagrama y clave de sol, figuras y
+    silencios, respiración y emisión.
+  · Nivel 2 Lectura y ritmo: clave de fa y líneas adicionales, compases,
+    pulso/subdivisión/síncopa, lectura y solfeo.
+  · Nivel 3 Escalas e intervalos: tonos y semitonos, escala mayor, menores y
+    pentatónicas, intervalos.
+  · Nivel 4 Acordes y armonía básica: armaduras y tonalidades, tríadas,
+    cuatriadas y funciones (I-IV-V), armonía coral y segunda voz.
+  Cada lección: explicación breve, ejemplo en pentagrama SVG (clave de sol
+  completa, notas en su línea/espacio real), ejemplo auditivo con piano
+  sintetizado en afinación exacta y ejercicio corto de 4 preguntas con
+  retroalimentación inmediata (opción múltiple, identificar nota en el
+  pentagrama, escuchar y elegir). Se puede leer todo en cualquier orden.
+  Cada nivel cierra con una evaluación de 10 preguntas mezcladas (se
+  desbloquea al completar las lecciones del nivel; se aprueba con 70 %).
+- Entrenamiento auditivo (Módulo B): sesiones cortas de 10 preguntas en tres
+  niveles (básico, intermedio, avanzado), mezcladas o enfocadas en un solo
+  ejercicio, con puntaje, racha y retroalimentación inmediata con explicación.
+  · ¿Iguales o diferentes? y ¿Cuál suena más alta? (distancias que se acortan
+    al subir de nivel).
+  · Identifica la nota: con referencia Do4 (básico) o La4 (intermedio), sin
+    referencia en avanzado.
+  · Identifica el intervalo: segunda a octava con nombres en español;
+    ascendente en básico, también descendente desde intermedio.
+  · ¿Qué escala suena?: mayor/menor, pentatónica mayor en intermedio y
+    pentatónica menor en avanzado.
+  · Memoria melódica: secuencias de 3/4/5 notas para reproducir en un piano
+    virtual con notas etiquetadas en español (deshacer/borrar).
+  · Progresiones armónicas (intermedio y avanzado): I-IV-V, I-vi-IV-V y
+    variantes en tonalidades mayores.
+  · Escuchar y cantar: suena una nota de tu registro y la cantas con el
+    micrófono (detector del afinador, ±35 cents durante ~1,5 s); se puede
+    saltar sin que cuente como error ni rompa la racha.
+  · La identificación de acordes enlaza al reto «¿Qué acorde suena?» del
+    Laboratorio de acordes (no está duplicada).
+  El progreso auditivo (sesiones, aciertos por tipo de ejercicio, mejor racha,
+  mejor puntaje por nivel) se guarda en localStorage y alimenta la habilidad
+  «Entrenamiento auditivo» de Mi progreso y la ruta de aprendizaje del inicio.
+- Escalas vocales con audio real: mayor, menor natural, pentatónicas; tónica según registro;
+  reproducción subida+bajada con teclas iluminadas y modo «cantarla nota a nota» que avanza
+  cuando afinas cada nota con el micrófono.
+- Laboratorio de acordes con audio real: tríadas y cuatriadas (mayor, menor, maj7,
+  dominante 7, menor 7, disminuida), arpegio, acorde completo y reto de oído
+  «¿Qué acorde suena?» con puntaje.
+- Mi progreso real guardado en el dispositivo (localStorage): notas logradas, mejor
+  desviación, racha, habilidades y botón para reiniciar. El avance de teoría
+  (lecciones completadas con su mejor puntaje, niveles aprobados y respuestas
+  correctas) alimenta la habilidad «Teoría musical» y la ruta de aprendizaje
+  del inicio. Sin cuentas ni servidor.
+- Zona docente: biblioteca de ejercicios y reproductor de audio local (el archivo no se
+  sube a ningún servidor).
+- PWA instalable: manifest con logo FV y service worker con caché offline y
+  actualización automática (red primero para el HTML).
+
+IDENTIDAD FV
+Azul noche, dorado y blanco; logo circular FV en encabezado, pie e icono de la app;
+eslogan y referencia a FV | Canto coral, formación y adoración.
+
+ARCHIVOS
+- index.html: aplicación completa (HTML + CSS + JS en un solo archivo).
+- manifest.json: metadatos de instalación PWA.
+- sw.js: service worker (caché offline; sube la versión CACHE al publicar cambios).
+- logo-fv.svg: logo circular FV (SVG, se publica como texto).
+- logo-fv.jpg: logo circular FV original (respaldo local).
+- original-index.html: copia de la versión anterior más avanzada, como respaldo.
+
+PUBLICACIÓN
+Nueva casa de la app desde el 2026-12-20: cuenta GitHub FranVi-FV (correo
+francisvieramaonline@gmail.com), repositorio VocalEar-Studio:
+https://franvi-fv.github.io/VocalEar-Studio/
+(archivos: index.html, manifest.json, sw.js, logo-fv.svg y este README). La
+publicación anterior en academusciudadaguilas.github.io quedó descontinuada por
+decisión de FRANCIS; no se publican más versiones allí. El micrófono requiere
+HTTPS, que GitHub Pages ya ofrece. Usar auriculares al practicar para que la
+referencia no entre por el micrófono.
+
+FRANVI MINI (coach)
+Personaje caricatura en SVG propio dentro de index.html, esquina inferior con burbuja
+de diálogo: saluda, anima al empezar, celebra aciertos y rachas, anima al fallar y da
+tips musicales (tocándola o en la pantalla de inicio). Se puede ocultar con la × y
+volver a mostrar; la preferencia se guarda en el dispositivo. Respeta
+prefers-reduced-motion.
+
+HUECOS CONOCIDOS / IDEAS PARA SEGUIR (a decisión de FRANCIS)
+- Cuentas de usuario, sincronización entre dispositivos y base de datos (requiere servidor).
+- Zona docente real: autenticación, subir ejercicios, asignar tareas y ver progreso de alumnos.
+- Reproducción de archivos MIDI en la zona docente.
+- Más ejercicios: intervalos cantados, segundas voces sobre una melodía, ritmo y lectura
+  (módulo E), práctica vocal por seis rangos y entrenamiento coral SATB (módulo F).
+- Grabación de la propia voz para escucharse y comparar.
+- Rutinas de vocalización guiadas por tiempo (calentamiento paso a paso con metrónomo).
+- Estadísticas por nota (qué notas cuestan más) e historial por fecha.
+- Modo coro SATB: practicar tu cuerda mientras suenan las demás.
+
+CONTACTO OFICIAL
+Correo oficial de VocalEar Studio FV: francisvieramaonline@gmail.com
+(visible en el pie de página de la app, con enlace mailto).
