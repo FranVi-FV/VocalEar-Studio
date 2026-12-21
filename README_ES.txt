@@ -292,3 +292,5 @@ Correcciones de teoría niveles 1-4 de FRANCIS (2026-12-21):
 Caché del service worker: vocalear-fv-v15.
 
 Mini FranVi viva (2026-12-21): spritesheets de 4 frames por expresión (material de FRANCIS), parpadeo natural irregular, boca sincronizada al hablar y al cantar con las notas de referencia, saludo con el brazo, celebración al completar ejercicios, pose de señalar en lecciones/pentagrama y respuesta al toque. Respeta prefers-reduced-motion y pausa al minimizar/ocultar la pestaña.
+
+Corrección Mini FranVi animada (2026-12-21): proporción exacta 4:5 sin deformación, assets limpios sin restos blancos entre piernas ni halo de fondo, sin overlays de párpados/boca, animación por crossfade entre frames con respiración corporal. Caché v17.

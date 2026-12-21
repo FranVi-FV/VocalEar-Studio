@@ -1,7 +1,7 @@
 /* VocalEar Studio · FV — service worker
    Estrategia: red primero para el HTML (para recibir actualizaciones),
    caché como respaldo sin conexión. Sube la versión al publicar cambios. */
-const CACHE = 'vocalear-fv-v16';
+const CACHE = 'vocalear-fv-v17';
 const ASSETS = ['./', './index.html', './manifest.json', './logo-fv.svg','./logo-fv-completo.svg','./franvi-anim-presenta.svg','./franvi-anim-celebra.svg','./franvi-anim-piensa.svg','./franvi-anim-idea.svg','./franvi-anim-ok.svg','./franvi-anim-canta.svg','./franvi-anim-recuerda.svg','./franvi-anim-saluda.svg','./franvi-anim-error.svg','./franvi-anim-oreja.svg','./franvi-anim-animo.svg','./franvi-anim-escucha.svg'];
 
 self.addEventListener('install', event => {
