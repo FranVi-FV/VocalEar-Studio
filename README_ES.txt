@@ -141,3 +141,28 @@ mano extendida), recortado con fondo transparente y optimizado a 480 px de
 alto en franvi-mini.svg (WebP incrustado, ~31 KB). Animaciones CSS:
 flotación, saltito y destellos al celebrar, asentimiento al animar,
 balanceo al pensar/dar tips y rebote al hablar. Caché SW vocalear-fv-v8.
+
+CORRECCIONES RONDA 2 (2026-12-20 noche)
+1. Pentagrama sonoro en todas las lecciones y evaluaciones: al abrir una
+   lección el ejemplo suena nota por nota iluminándose; tocar cualquier
+   nota la suena en afinación exacta y la ilumina. En preguntas de
+   identificación (pentagrama sin audio de apoyo) el sonido queda
+   bloqueado hasta responder, para no regalar la respuesta; al responder
+   se desbloquea y suena la secuencia. En preguntas con audio de apoyo
+   las notas se pueden tocar libremente.
+2. Mini FranVi con 12 expresiones reales de la lámina cómic de FRANCIS
+   (presenta, idea, escucha con audífonos, pulgar arriba, celebra,
+   recuerda, escucha con la mano en la oreja, piensa, error, estrella,
+   ánimo «sigue adelante» y saluda), recortadas con fondo transparente
+   (franvi-*.svg, WebP 300 px incrustado) y cambio de pose según
+   contexto, con animaciones CSS y minimizar corregido.
+3. Laboratorio de acordes: etiqueta principal por cualidad (p. ej.
+   «Re menor», «Do aumentado», «Si disminuido»), notas sin octava como
+   detalle secundario, tríada aumentada añadida y reto con indicador de
+   aciertos/intentos/precisión/racha/mejor racha, intentos ilimitados.
+4. Tipografía móvil más grande en teoría, respuestas, tips/consejos y
+   textos de lectura.
+5. Cantar la escala nota a nota permanece en Escalas, con afinación
+   integrada (nota objetivo, referencia, tu voz en cents, medidor,
+   pasos de la escala y criterio ±25 cents durante 1,2 s por nota).
+Caché del service worker: vocalear-fv-v9.
