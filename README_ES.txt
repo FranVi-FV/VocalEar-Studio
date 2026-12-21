@@ -264,3 +264,29 @@ publicadas juntas):
 - Módulo: 19 lecciones, 81 preguntas; progreso previo conservado,
   botón Siguiente funcionando, sin autoplay.
 Caché del service worker: vocalear-fv-v14.
+
+Correcciones de teoría niveles 1-4 de FRANCIS (2026-12-21):
+- Nivel 1: respiración con cuenta regresiva de 3 segundos en pantalla
+  al pulsar «Practica ahora» y metrónomo (tic por segundo, acento al
+  cambiar de fase) al tomar aire, retener y exhalar con la «s».
+- Nivel 2: clave de fa con la gráfica de líneas (Sol Si Re Fa La)
+  justo encima de la de espacios (La Do Mi Sol), en continuidad;
+  síncopa en anticipación corregida para no montarse sobre la barra
+  de compás.
+- Nivel 3: escala mayor sin el ejemplo repetido de Do mayor (solo el
+  primer Do mayor y Sol mayor); grados con comparaciones de función
+  en acordes I-V, IV-V, ii-V, vii°-I y V-I; menor natural un solo
+  ejemplo; «Intervalos descendentes e inversión» como tema aparte
+  (descendentes, inversión, regla números suman 9 / semitonos 12).
+- Nivel 4: tabla completa de tonalidades (mayor, relativa menor y
+  alteraciones, sostenidos y bemoles) y ejemplos Sol mayor ascendente
+  completo primero, luego Re mayor y Fa mayor; tríada de Do mayor en
+  segunda inversión (Sol-Do-Mi, quinta en el bajo) además de estado
+  fundamental y primera inversión; cadencia I-IV-V-I también en
+  acordes completos además de arpegiada; armonía coral explicando que
+  la melodía no siempre la lleva la soprano y ejemplo SATB con
+  melodía Sol en Do mayor (bajo Do, tenor Mi, contralto Do, soprano
+  Sol) en dos pentagramas, acorde completo y voz por voz.
+- Módulo: 20 lecciones, 85 preguntas; progreso previo conservado,
+  botón Siguiente, sin autoplay.
+Caché del service worker: vocalear-fv-v15.
