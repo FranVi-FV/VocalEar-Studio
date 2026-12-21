@@ -296,3 +296,25 @@ Mini FranVi viva (2026-12-21): spritesheets de 4 frames por expresión (material
 Corrección Mini FranVi animada (2026-12-21): proporción exacta 4:5 sin deformación, assets limpios sin restos blancos entre piernas ni halo de fondo, sin overlays de párpados/boca, animación por crossfade entre frames con respiración corporal. Caché v17.
 
 Corrección titileo Mini FranVi y piano de memoria melódica (2026-12-21): el fundido entre frames ya no deja ambas capas semitransparentes (se veía el fondo a través de la silueta y titilaba); la capa inferior permanece opaca y el frame nuevo entra encima, sin reasignar la imagen si la pose no cambia. El teclado de memoria melódica es ahora un piano real que cabe en el móvil: blancas en fila a todo el ancho y negras encima entre blancas, sin desbordamiento horizontal; igual ajuste anti-desborde en teclados de escalas/acordes y piano de teoría. Caché v18.
+
+
+ACTUALIZACIÓN 2026-12-21 — Tips, Mi voz y zona docente
+- Tip de líneas del pentagrama precisado: en clave de sol MI-SOL-SI-RE-FA;
+  en clave de fa SOL-SI-RE-FA-LA. Mini FranVi rota 10 tips.
+- Mi voz: botones «Volver a grabar nota grave» y «Volver a grabar nota
+  aguda» para regrabar solo un extremo conservando el otro, más «Repetir
+  detección completa». Al regrabar se actualizan rango, registro estimado
+  y adaptación sin borrar el progreso; si la nota no encaja, el perfil
+  anterior queda intacto.
+- Zona docente, primera versión útil: biblioteca de repertorio cristiano
+  con CRUD de canciones (título, tonalidad, notas, canción original, pista
+  instrumental y armonía vocal). Los audios se guardan como Blob en
+  IndexedDB de este navegador/dispositivo, sin subir a ningún servidor;
+  el espacio depende del teléfono y borrar los datos del sitio borra la
+  biblioteca. Compartir entre dispositivos requerirá backend/cuentas.
+- Práctica por voz: melodía, segunda voz, soprano, contralto, tenor o
+  bajo, cantando sobre la pista con micrófono. FranVi analiza precisión
+  frente a notas temperadas, estabilidad y rango cantado frente al perfil
+  Mi voz, recomienda en qué trabajar y registra el resultado en Mi
+  progreso. Sin partitura no verifica la nota escrita de cada frase.
+- Caché del service worker: vocalear-fv-v19.

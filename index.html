@@ -251,6 +251,18 @@ button.stepchip{cursor:pointer;font:inherit}button.stepchip.on,.pianorow .wk.on,
 .pianorow .bk{position:absolute;top:0;width:9%;height:56px;background:#1b2c3d;border:1px solid #36536b;border-radius:0 0 5px 5px;z-index:2;color:var(--gold2);font-size:9.5px;font-weight:800;padding:34px 0 0;white-space:nowrap;overflow:hidden;cursor:pointer}
 .pianorow button.wk{border:0;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion:reduce){.breathstage .lung{animation:none}.breathstage .lung,.breathstage .ribs,.breathstage .diaphragm,.breathstage .abdomen{transition:none}}
+
+/* ---------- Zona docente: repertorio cristiano local ---------- */
+.teacherform label{display:block;font-weight:800;color:var(--gold2);margin:14px 0 4px;font-size:15px}
+.teacherform input[type=text],.teacherform textarea,.teacherform select{width:100%;background:#102940;color:var(--text);border:1px solid #36536b;border-radius:11px;padding:12px;font:inherit;font-size:16px;margin:4px 0}
+.teacherform textarea{min-height:74px;resize:vertical}
+.teacherform input[type=file]{width:100%;background:#0b2034;color:var(--muted);border:1px dashed #61778a;border-radius:11px;padding:11px;font-size:14.5px;margin:4px 0}
+.songcard{border:1px solid #29445c;background:linear-gradient(145deg,#102940,#091a2a);border-radius:16px;padding:15px;margin:12px 0}
+.songcard h3{margin:0 0 4px;font-size:18px}.songmeta{color:var(--muted);font-size:14.5px;line-height:1.55}
+.trackpills{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.trackpill{border:1px solid #36536b;background:#0b2034;color:var(--muted);border-radius:99px;padding:7px 11px;font-size:13.5px;font-weight:800}.trackpill.has{color:#68f0b2;border-color:#1c8060}
+.songactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.songactions .btn{padding:10px 12px}
+.practicevoice{font-size:30px;font-weight:900;color:var(--gold2);line-height:1.1}
+.storagebox{border:1px solid #8b7138;background:#2a2110;border-radius:13px;padding:12px 14px;color:var(--gold2);font-size:15px;line-height:1.55;margin:12px 0}
 </style>
 </head>
 <body>
@@ -267,7 +279,7 @@ button.stepchip{cursor:pointer;font:inherit}button.stepchip.on,.pianorow .wk.on,
   <button class="card" data-go="scales"><div class="ico">🎼</div><strong>Escalas</strong><small>Escucha la escala y cántala nota a nota.</small></button>
   <button class="card" data-go="chords"><div class="ico">🎹</div><strong>Acordes</strong><small>Escucha y reconoce tríadas y cuatriadas.</small></button>
   <button class="card" data-go="progress"><div class="ico">📈</div><strong>Mi progreso</strong><small>Tu avance real, guardado en este dispositivo.</small></button>
-  <button class="card" data-go="teacher"><div class="ico">🛠️</div><strong>Zona docente</strong><small>Biblioteca de ejercicios y audio local.</small></button>
+  <button class="card" data-go="teacher"><div class="ico">🛠️</div><strong>Zona docente</strong><small>Repertorio cristiano, pistas y práctica por voz.</small></button>
  </div>
  <div class="panel"><div class="eyebrow">RETO DEL DÍA</div><h3 style="margin:8px 0" id="dailyTitle">Canta una nota estable</h3><p class="muted" id="dailyText">Respira con comodidad, escucha la referencia e intenta mantener el tono durante unos segundos.</p><button class="btn goldbtn" id="dailyBtn">Comenzar reto →</button></div>
 </section>
@@ -313,7 +325,8 @@ button.stepchip{cursor:pointer;font:inherit}button.stepchip.on,.pianorow .wk.on,
  <div class="sectionhead"><h2>Elige tu registro</h2><span class="small">SEIS RANGOS</span></div>
  <div class="voicegrid" id="voiceGrid"></div>
  <div class="panel"><div class="eyebrow">DETECCIÓN GUIADA</div><h3 style="margin:8px 0">Descubre tu rango real</h3><p class="muted">Sin empujar la voz: canta primero tu nota grave cómoda y luego tu nota aguda cómoda, sostenidas unos segundos con una vocal abierta («a» o «u»). FranVi te escucha y estima tu perfil.</p>
-  <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="captureLowBtn">🎙 Cantar mi nota grave cómoda</button><button class="btn primary" id="captureHighBtn">🎙 Cantar mi nota aguda cómoda</button><button class="btn" id="captureCancelBtn" hidden>Cancelar detección</button></div>
+  <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="captureLowBtn">🎙 Cantar mi nota grave cómoda</button><button class="btn primary" id="captureHighBtn">🎙 Cantar mi nota aguda cómoda</button><button class="btn goldbtn" id="captureBothBtn">↻ Repetir detección completa</button><button class="btn" id="captureCancelBtn" hidden>Cancelar detección</button></div>
+  <p class="small">Si ya tienes perfil, puedes volver a grabar solo la nota grave o solo la aguda: la otra se conserva y la adaptación se actualiza al instante. Tu progreso no se borra.</p>
   <p class="small" id="voiceCaptureStatus" style="font-size:15px">Todavía no has detectado tu rango con el micrófono.</p>
   <div class="metricgrid"><div class="metricbox"><div class="label">Nota grave cómoda</div><div class="value" id="capturedLow">—</div></div><div class="metricbox"><div class="label">Nota aguda cómoda</div><div class="value" id="capturedHigh">—</div></div></div>
  </div>
@@ -396,12 +409,78 @@ button.stepchip{cursor:pointer;font:inherit}button.stepchip.on,.pianorow .wk.on,
  </div>
 </section>
 
-<section id="teacher" class="screen"><div class="eyebrow">ESPACIO DOCENTE</div><h1>Administración</h1>
+<section id="teacher" class="screen"><div class="eyebrow">ESPACIO DOCENTE · REPERTORIO CRISTIANO</div><h1>Zona docente</h1>
+ <p class="muted">Biblioteca de repertorio para tu equipo de alabanza: el docente añade cada canción con su tonalidad, canción original, pista instrumental y armonía vocal. El estudiante elige practicar la melodía o una voz de la armonía, canta sobre la pista y FranVi le indica en qué trabajar.</p>
+ <div class="storagebox">💾 <strong>Guardado local en este dispositivo.</strong> Los audios se guardan en el navegador (IndexedDB) y no se suben a ningún servidor. El espacio depende del teléfono y del navegador; si se borran los datos del sitio, la biblioteca se pierde. Compartirla entre dispositivos requerirá una etapa con servidor/cuentas. <span id="teacherStorage"></span></div>
+
+ <div class="panel teacherform" id="songFormPanel">
+  <div class="eyebrow" id="songFormEyebrow">AÑADIR CANCIÓN</div>
+  <h3 style="margin:8px 0" id="songFormTitle">Nueva canción del repertorio</h3>
+  <label for="songTitle">Título de la canción *</label>
+  <input type="text" id="songTitle" placeholder="Ej.: Cuán grande es Él" autocomplete="off">
+  <label for="songKey">Tonalidad</label>
+  <select id="songKey">
+   <option value="">Sin especificar</option>
+   <option>Do mayor</option><option>Sol mayor</option><option>Re mayor</option><option>La mayor</option><option>Mi mayor</option><option>Si mayor</option><option>Fa mayor</option><option>Si♭ mayor</option><option>Mi♭ mayor</option><option>La♭ mayor</option>
+   <option>La menor</option><option>Mi menor</option><option>Si menor</option><option>Fa♯ menor</option><option>Re menor</option><option>Sol menor</option><option>Do menor</option>
+  </select>
+  <label for="songNotes">Notas para el equipo (opcional)</label>
+  <textarea id="songNotes" placeholder="Ej.: Entrada suave; segunda voz en el coro; cuidado con la subida del puente…"></textarea>
+  <label for="songOriginal">🎧 Canción original (audio)</label>
+  <input type="file" id="songOriginal" accept="audio/*,.mp3,.wav,.ogg,.m4a">
+  <div class="small" id="songOriginalCurrent"></div>
+  <label for="songInstrumental">🎹 Pista instrumental (audio)</label>
+  <input type="file" id="songInstrumental" accept="audio/*,.mp3,.wav,.ogg,.m4a">
+  <div class="small" id="songInstrumentalCurrent"></div>
+  <label for="songHarmony">🎼 Armonía vocal (audio)</label>
+  <input type="file" id="songHarmony" accept="audio/*,.mp3,.wav,.ogg,.m4a">
+  <div class="small" id="songHarmonyCurrent"></div>
+  <p class="small">Al editar, deja vacío un archivo para conservar el audio ya guardado; elige uno nuevo solo si quieres reemplazarlo.</p>
+  <div class="row" style="flex-wrap:wrap"><button class="btn goldbtn" id="songSaveBtn">💾 Guardar canción</button><button class="btn" id="songCancelEditBtn" hidden>Cancelar edición</button></div>
+  <p class="small" id="songFormMsg" style="font-size:15px"></p>
+ </div>
+
+ <div class="sectionhead"><h2>Biblioteca de repertorio</h2><span class="small" id="songCount">0 CANCIONES</span></div>
+ <div id="songList"></div>
+
+ <div class="panel" id="repertoirePracticePanel" hidden>
+  <div class="eyebrow">PRACTICAR CON LA PISTA</div>
+  <h3 style="margin:8px 0" id="practiceSongTitle">—</h3>
+  <p class="muted" id="practiceSongMeta"></p>
+  <label for="practiceTrack" style="display:block;font-weight:800;color:var(--gold2);margin:12px 0 4px">Audio que sonará</label>
+  <select id="practiceTrack">
+   <option value="instrumental">Pista instrumental (para cantar encima)</option>
+   <option value="harmony">Armonía vocal (escuchar tu voz de referencia)</option>
+   <option value="original">Canción original (escuchar y cantar con ella)</option>
+  </select>
+  <label for="practiceVoice" style="display:block;font-weight:800;color:var(--gold2);margin:12px 0 4px">¿Qué vas a practicar?</label>
+  <select id="practiceVoice">
+   <option value="melodia">Melodía principal</option>
+   <option value="segunda">Segunda voz</option>
+   <option value="soprano">Soprano</option>
+   <option value="contralto">Contralto</option>
+   <option value="tenor">Tenor</option>
+   <option value="bajo">Bajo</option>
+  </select>
+  <p class="small" id="practiceGuide"></p>
+  <audio id="repertoireAudio" controls preload="metadata"></audio>
+  <div class="row between" style="flex-wrap:wrap;align-items:flex-end;margin-top:12px">
+   <div><div class="small">TU VOZ AHORA</div><div class="practicevoice" id="practiceDetected">—</div><div class="small" id="practiceCents">Activa la práctica y canta sobre la pista.</div></div>
+   <div style="text-align:right"><div class="small">TIEMPO CANTADO</div><div class="practicevoice" id="practiceTime">0 s</div></div>
+  </div>
+  <div class="criteria"><strong>Cómo te evalúa FranVi:</strong> mientras cantas, mide tu precisión frente a las notas temperadas, la estabilidad de tu línea y si tu rango cantado cabe en tu perfil «Mi voz». Sin la partitura no puede saber si cantaste la nota escrita de cada frase, así que úsalo como espejo de afinación y estabilidad, y escucha la armonía para comprobar tu voz.</div>
+  <div class="row" style="flex-wrap:wrap">
+   <button class="btn primary" id="practiceStartBtn">🎙 Cantar con la pista</button>
+   <button class="btn goldbtn" id="practiceStopBtn" disabled>⏹ Terminar y ver mi resultado</button>
+  </div>
+  <div id="practiceResult"></div>
+ </div>
+
  <div class="panel"><h3>Biblioteca de ejercicios</h3>
   <div class="listitem"><div class="dot" style="background:var(--green)"></div><div><strong>Respiración diafragmática</strong><div class="small">Técnica vocal · Principiante</div></div></div>
   <div class="listitem"><div class="dot" style="background:var(--gold)"></div><div><strong>Intervalos de quinta</strong><div class="small">Intervalos · Intermedio</div></div></div>
   <div class="listitem"><div class="dot" style="background:var(--red)"></div><div><strong>Polifonía SATB</strong><div class="small">Polifonía · Avanzado</div></div></div>
-  <p class="muted">Puedes abrir un audio de tu dispositivo para reproducirlo aquí mismo (pista de práctica, ejemplo cantado). El archivo no se sube a ningún servidor: se reproduce localmente. Las cuentas docentes y la biblioteca compartida quedan para una etapa con servidor.</p>
+  <p class="muted">También puedes abrir un audio suelto de tu dispositivo para reproducirlo aquí mismo, sin guardarlo en la biblioteca.</p>
   <button class="btn" id="uploadBtn">🎧 Abrir audio local</button>
   <input type="file" id="fileInput" accept="audio/*,.mid,.midi" hidden>
   <p id="fileName" class="small"></p>
@@ -450,7 +529,7 @@ var PHRASES={
  voice:['Cuéntame cómo es tu voz y adapto cada ejercicio a tu registro.','Tu tesitura manda: elige tu registro o cántame tus notas cómodas.'],
  voiceListen:['Te escucho. Canta sostenido, cómodo y sin empujar.','Eso, una vocal abierta y tranquila. Estoy midiendo tu nota.'],
  voiceDone:['¡Perfil vocal listo! Ahora cada ejercicio se adapta a tu voz.','¡Ya conozco tu registro! A entrenar en tu zona cómoda.'],
- tip:['Tip: inhala expandiendo abdomen y costillas bajas, sin subir los hombros.','Tip: antes de cantar una nota, escúchala en tu mente. Eso es oído interno.','Tip: en la segunda voz, escucha el acorde, no al cantante de al lado.','Tip: las líneas del pentagrama son MI-SOL-SI-RE-FA. Repítelas en ritmo.','Tip: canta más suave que la melodía cuando armonices: acompaña, no compitas.','Tip: una nota afinada se sostiene con aire constante, no con fuerza.','Tip: lee la nota, imagina su sonido y recién entonces cántala.','Tip: practica 5 minutos diarios; la racha vale más que una sesión larga.','Tip: si te pierdes en el coro, vuelve a la melodía y reengancha en la frase siguiente.','Tip: unifica las vocales con tu cuerda: el empaste nace de la pronunciación.']
+ tip:['Tip: inhala expandiendo abdomen y costillas bajas, sin subir los hombros.','Tip: antes de cantar una nota, escúchala en tu mente. Eso es oído interno.','Tip: en la segunda voz, escucha el acorde, no al cantante de al lado.','Tip: en clave de sol, las líneas del pentagrama son MI-SOL-SI-RE-FA. En clave de fa son SOL-SI-RE-FA-LA.','Tip: canta más suave que la melodía cuando armonices: acompaña, no compitas.','Tip: una nota afinada se sostiene con aire constante, no con fuerza.','Tip: lee la nota, imagina su sonido y recién entonces cántala.','Tip: practica 5 minutos diarios; la racha vale más que una sesión larga.','Tip: si te pierdes en el coro, vuelve a la melodía y reengancha en la frase siguiente.','Tip: unifica las vocales con tu cuerda: el empaste nace de la pronunciación.']
 };
 var lastIdx={},timer=null,tipIdx=Math.floor(Math.random()*PHRASES.tip.length);
 /* Expresiones reales de FranVi (lámina cómic de FRANCIS): una pose por contexto. */
@@ -582,6 +661,7 @@ window.franvi={
   else if(id==='tuner'){express('presenta');}
   else if(id==='progress'){express('estrella');}
   else if(id==='voice'){say('voice','encourage',6500);}
+  else if(id==='teacher'){express('recuerda');}
  },
  start:function(){say('start','encourage');},
  answer:function(ok,streak){if(ok&&streak>=3)say('streak','celebrate');else if(ok)say('correct','celebrate');else say('wrong','encourage');},
@@ -775,7 +855,7 @@ function renderVoiceProfile(){
  const p=state.voiceProfile;
  const cur=$('voiceCurrent');
  if(cur)cur.innerHTML=p
-  ?'<div class="eyebrow">TU PERFIL ACTUAL</div><h3 style="margin:8px 0">'+VOICE_TYPES[p.type].name+' · '+midiName(p.low)+' – '+midiName(p.high)+'</h3><p class="muted">Centro cómodo: <strong style="color:var(--gold2)">'+midiName(p.center)+'</strong> · '+(p.source==='detected'?'Detectado cantando tus notas cómodas.':'Elegido por ti.')+' Todos los ejercicios se adaptan a este rango; puedes cambiarlo cuando quieras.</p>'
+  ?'<div class="eyebrow">TU PERFIL ACTUAL</div><h3 style="margin:8px 0">'+VOICE_TYPES[p.type].name+' · '+midiName(p.low)+' – '+midiName(p.high)+'</h3><p class="muted">Centro cómodo: <strong style="color:var(--gold2)">'+midiName(p.center)+'</strong> · '+(p.source==='detected'?'Detectado cantando tus notas cómodas.':p.source==='mixed'?'Ajustado cantando una de tus notas cómodas; la otra quedó como estaba registrada.':'Elegido por ti.')+' Todos los ejercicios se adaptan a este rango; puedes cambiarlo cuando quieras.</p>'
   :'<div class="eyebrow">SIN PERFIL TODAVÍA</div><h3 style="margin:8px 0">Conozcamos tu voz</h3><p class="muted">Elige un registro abajo o detecta tu rango real cantando. En cuanto lo guardes, afinador, escalas, intervalos y oído trabajarán en tu tesitura.</p>';
  const grid=$('voiceGrid');
  if(grid){
@@ -785,6 +865,17 @@ function renderVoiceProfile(){
   }).join('');
   grid.querySelectorAll('[data-voice-type]').forEach(b=>b.addEventListener('click',()=>setVoiceProfile(b.dataset.voiceType,'manual')));
  }
+ /* Regrabar: si ya hay perfil, las notas registradas se muestran y cada
+    botón regraba solo ese extremo conservando el otro. */
+ if(typeof capturedRange!=='undefined'&&p&&!voiceCapture&&capturedRange.low==null&&capturedRange.high==null){
+  capturedRange={low:p.low,high:p.high};
+ }
+ const cl=$('capturedLow'),ch=$('capturedHigh');
+ if(cl)cl.textContent=(typeof capturedRange!=='undefined'&&capturedRange.low!=null)?midiName(capturedRange.low):(p?midiName(p.low):'—');
+ if(ch)ch.textContent=(typeof capturedRange!=='undefined'&&capturedRange.high!=null)?midiName(capturedRange.high):(p?midiName(p.high):'—');
+ const lb=$('captureLowBtn'),hb=$('captureHighBtn');
+ if(lb)lb.textContent=p?'🎙 Volver a grabar nota grave':'🎙 Cantar mi nota grave cómoda';
+ if(hb)hb.textContent=p?'🎙 Volver a grabar nota aguda':'🎙 Cantar mi nota aguda cómoda';
  renderAdaptedNotes();
 }
 let exerciseRangeOverride=null;
@@ -806,17 +897,32 @@ function applyVoiceProfile(announce){
 }
 function setVoiceProfile(type,source,low,high){
  state.voiceProfile=makeVoiceProfile(type,source,low,high);
+ if(typeof capturedRange!=='undefined')capturedRange={low:state.voiceProfile.low,high:state.voiceProfile.high};
  saveState();touchStreak();
  applyVoiceProfile(true);renderProgress();
  const st=$('voiceCaptureStatus');
  if(st)st.textContent='✅ Perfil guardado: '+VOICE_TYPES[state.voiceProfile.type].name+', '+midiName(state.voiceProfile.low)+'–'+midiName(state.voiceProfile.high)+'. Afinador, escalas, intervalos y oído ya se adaptaron a tu voz.';
 }
 /* Detección guiada del rango real con el micrófono. */
-let voiceCapture=null,capturedRange={low:null,high:null};
-async function startVoiceCapture(which){
+let voiceCapture=null,capturedRange={low:null,high:null},voiceCaptureFull=false;
+function seedCapturedRangeFromProfile(){
+ const p=state.voiceProfile;
+ capturedRange=p?{low:p.low,high:p.high}:{low:null,high:null};
+ const cl=$('capturedLow'),ch=$('capturedHigh');
+ if(cl)cl.textContent=capturedRange.low!=null?midiName(capturedRange.low):'—';
+ if(ch)ch.textContent=capturedRange.high!=null?midiName(capturedRange.high):'—';
+}
+async function startVoiceCapture(which,full){
  const st=$('voiceCaptureStatus');
  if(window.franvi&&franvi.voiceListen)franvi.voiceListen();
- if(!(await startMic(st)))return;
+ if(full===true){voiceCaptureFull=true;capturedRange={low:null,high:null};}
+ else if(full==='continue'){voiceCaptureFull=true;}
+ else{
+  voiceCaptureFull=false;
+  /* Regrabar un extremo: el otro extremo registrado se conserva. */
+  if(state.voiceProfile&&(capturedRange.low==null||capturedRange.high==null))seedCapturedRangeFromProfile();
+ }
+ if(!(await startMic(st))){voiceCaptureFull=false;seedCapturedRangeFromProfile();return;}
  voiceCapture={which,samples:[],startedAt:Date.now()};
  $('captureCancelBtn').hidden=false;
  st.textContent=which==='low'
@@ -829,24 +935,39 @@ function finishVoiceCapture(){
  const which=voiceCapture.which;
  voiceCapture=null;$('captureCancelBtn').hidden=true;
  if(samples.length<8){
-  $('voiceCaptureStatus').textContent='No escuché una nota sostenida con claridad. Acércate al teléfono, canta una vocal abierta a volumen cómodo y vuelve a intentarlo.';
+  voiceCaptureFull=false;seedCapturedRangeFromProfile();
+  $('voiceCaptureStatus').textContent='No escuché una nota sostenida con claridad. Tu perfil anterior quedó intacto. Acércate al teléfono, canta una vocal abierta a volumen cómodo y vuelve a intentarlo.';
   return;
  }
  const median=samples[Math.floor(samples.length/2)];
  const midi=Math.max(36,Math.min(84,Math.round(median)));
- capturedRange[which]=midi;
- $(which==='low'?'capturedLow':'capturedHigh').textContent=midiName(midi);
- if(capturedRange.low!=null&&capturedRange.high!=null){
-  if(capturedRange.high<=capturedRange.low){
-   $('voiceCaptureStatus').textContent='La nota aguda ('+midiName(capturedRange.high)+') debe ser más alta que la grave ('+midiName(capturedRange.low)+'). Repite la detección sin forzar.';
-   capturedRange={low:null,high:null};$('capturedLow').textContent='—';$('capturedHigh').textContent='—';
+ const candidate={low:capturedRange.low,high:capturedRange.high};
+ candidate[which]=midi;
+ if(candidate.low!=null&&candidate.high!=null){
+  if(candidate.high<=candidate.low){
+   /* Validación igual que la detección original, sin borrar el perfil. */
+   voiceCaptureFull=false;seedCapturedRangeFromProfile();
+   $('voiceCaptureStatus').textContent='La nota aguda debe ser más alta que la grave. Escuché '+midiName(midi)+' como nota '+(which==='low'?'grave':'aguda')+', pero no encaja con la otra nota registrada; tu perfil anterior quedó intacto. Repite sin forzar.';
    return;
   }
+  capturedRange=candidate;
+  $(which==='low'?'capturedLow':'capturedHigh').textContent=midiName(midi);
   const type=nearestVoiceType(capturedRange.low,capturedRange.high);
-  setVoiceProfile(type,'detected',capturedRange.low,capturedRange.high);
+  const source=voiceCaptureFull||!state.voiceProfile||state.voiceProfile.source==='detected'?'detected':'mixed';
+  voiceCaptureFull=false;
+  setVoiceProfile(type,source,capturedRange.low,capturedRange.high);
+  $('voiceCaptureStatus').textContent='✅ Nota '+(which==='low'?'grave':'aguda')+' actualizada: '+midiName(midi)+'. Nuevo rango '+midiName(capturedRange.low)+'–'+midiName(capturedRange.high)+' ('+VOICE_TYPES[type].name+'); afinador, escalas, intervalos y oído ya se readaptaron. Tu progreso se conserva.';
  }else{
-  $('voiceCaptureStatus').textContent='✓ Nota '+(which==='low'?'grave':'aguda')+' cómoda: '+midiName(midi)+'. Ahora canta tu nota '+(which==='low'?'AGUDA':'GRAVE')+' cómoda para completar tu perfil.';
-  if(window.franvi&&franvi.express)franvi.express('ok');
+  capturedRange=candidate;
+  $(which==='low'?'capturedLow':'capturedHigh').textContent=midiName(midi);
+  if(voiceCaptureFull&&which==='low'){
+   $('voiceCaptureStatus').textContent='✓ Nota grave cómoda: '+midiName(midi)+'. Ahora canta tu nota AGUDA cómoda para completar la detección.';
+   if(window.franvi&&franvi.express)franvi.express('ok');
+   startVoiceCapture('high','continue');
+  }else{
+   $('voiceCaptureStatus').textContent='✓ Nota '+(which==='low'?'grave':'aguda')+' cómoda: '+midiName(midi)+'. Ahora canta tu nota '+(which==='low'?'AGUDA':'GRAVE')+' cómoda para completar tu perfil.';
+   if(window.franvi&&franvi.express)franvi.express('ok');
+  }
  }
 }
 function handleVoiceCaptureSample(freq){
@@ -1049,6 +1170,7 @@ function setPitch(freq,dt){
  freq=smoothedFreq;
  const midi=Math.round(69+12*Math.log2(freq/440));
  if(voiceCapture){handleVoiceCaptureSample(freq);return;}
+ if(typeof repertoirePractice!=='undefined'&&repertoirePractice){handleRepertoireSample(freq,dt);return;}
  const centsTarget=Math.round(1200*Math.log2(freq/midiFreq(targetMidi())));
  sampleAttempt(centsTarget);
  const absC=Math.abs(centsTarget);
@@ -2632,6 +2754,317 @@ $('quizOptions').addEventListener('click',e=>{
   :'Era '+chordQualityLabel(quizAnswer,quizRoot)+' ('+CHORDS[quizAnswer].name+'). '+CHORDS[quizAnswer].desc+' Pulsa «Nuevo acorde misterioso» para seguir practicando.';
 });
 
+/* ---------- Zona docente: repertorio cristiano local (IndexedDB) ---------- */
+/* Primera versión funcional: CRUD de canciones con audios guardados como
+   Blob en IndexedDB de este navegador (sin servidor), práctica cantando
+   sobre la pista y retroalimentación de precisión/estabilidad/rango.
+   Compartir entre dispositivos requerirá backend/cuentas. */
+const TEACHER_DB='vocalear-teacher-v1',TEACHER_STORE='songs';
+const TRACK_LABELS={original:'Canción original',instrumental:'Pista instrumental',harmony:'Armonía vocal'};
+const PRACTICE_VOICES={
+ melodia:{name:'Melodía principal',guide:'Lleva la melodía con claridad y dicción. Escucha primero la original si necesitas ubicar las entradas.'},
+ segunda:{name:'Segunda voz',guide:'Canta más suave que la melodía: escucha el acorde, acompaña y no compitas. La armonía vocal es tu referencia.'},
+ soprano:{name:'Soprano',guide:'Suele llevar la melodía o la voz más aguda del acorde. Brillo sin empujar.'},
+ contralto:{name:'Contralto',guide:'Voz interior: empaste y vocales unificadas con tu cuerda. Escucha la armonía para fijar tu línea.'},
+ tenor:{name:'Tenor',guide:'Voz interior aguda: cuida las entradas y no tapes a la melodía.'},
+ bajo:{name:'Bajo',guide:'Fundamento del acorde: notas firmes, aire constante y entradas precisas.'}
+};
+let teacherSongs=[],editingSongId=null,practiceSongId=null,practiceObjectUrl=null;
+let repertoirePractice=null; /* {songId,voice,track,samples:[{midiFloat,cents,dt}],startedAt} */
+function teacherDb(){
+ return new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(new Error('IndexedDB no disponible'));return;}
+  const req=indexedDB.open(TEACHER_DB,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(TEACHER_STORE))db.createObjectStore(TEACHER_STORE,{keyPath:'id'});};
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+function teacherTx(mode,fn){
+ return teacherDb().then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction(TEACHER_STORE,mode),store=tx.objectStore(TEACHER_STORE);
+  let result;
+  try{result=fn(store);}catch(e){reject(e);return;}
+  tx.oncomplete=()=>{db.close();resolve(result&&result._value!==undefined?result._value:result);};
+  tx.onerror=()=>{db.close();reject(tx.error);};
+  tx.onabort=()=>{db.close();reject(tx.error||new Error('Transacción cancelada'));};
+ }));
+}
+function teacherGetAll(){
+ return teacherDb().then(db=>new Promise((resolve,reject)=>{
+  const req=db.transaction(TEACHER_STORE,'readonly').objectStore(TEACHER_STORE).getAll();
+  req.onsuccess=()=>{db.close();resolve(req.result||[]);};
+  req.onerror=()=>{db.close();reject(req.error);};
+ }));
+}
+function teacherPut(song){return teacherTx('readwrite',store=>{store.put(song);});}
+function teacherDelete(id){return teacherTx('readwrite',store=>{store.delete(id);});}
+function escHtml(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtBytes(n){
+ if(!n)return '0 KB';
+ if(n<1024*1024)return Math.max(1,Math.round(n/1024))+' KB';
+ return (n/(1024*1024)).toFixed(1).replace('.',',')+' MB';
+}
+function songAudioSummary(song){
+ return Object.keys(TRACK_LABELS).map(k=>{
+  const a=song.audios&&song.audios[k];
+  return '<span class="trackpill'+(a?' has':'')+'">'+(a?'✓ ':'○ ')+TRACK_LABELS[k]+(a?' · '+fmtBytes(a.size):'')+'</span>';
+ }).join('');
+}
+async function refreshTeacherStorage(){
+ const el=$('teacherStorage');if(!el)return;
+ try{
+  if(navigator.storage&&navigator.storage.estimate){
+   const est=await navigator.storage.estimate();
+   el.textContent='Uso estimado del sitio: '+fmtBytes(est.usage||0)+(est.quota?' de '+fmtBytes(est.quota)+' disponibles para este navegador.':'.');
+  }
+ }catch(e){}
+}
+function renderSongList(){
+ const box=$('songList');if(!box)return;
+ $('songCount').textContent=teacherSongs.length+(teacherSongs.length===1?' CANCIÓN':' CANCIONES');
+ if(!teacherSongs.length){
+  box.innerHTML='<div class="panel"><h3>Tu biblioteca está vacía</h3><p class="muted">Añade la primera canción arriba: título, tonalidad y los audios que tengas. Puedes empezar solo con la pista instrumental e ir completando la original y la armonía después.</p></div>';
+  return;
+ }
+ box.innerHTML=teacherSongs.map(song=>
+  '<article class="songcard"><h3>'+escHtml(song.title)+'</h3>'
+  +'<div class="songmeta">'+(song.key?'🎼 Tonalidad: <strong>'+escHtml(song.key)+'</strong>':'🎼 Tonalidad sin especificar')
+  +(song.notes?'<br>📝 '+escHtml(song.notes):'')+'</div>'
+  +'<div class="trackpills">'+songAudioSummary(song)+'</div>'
+  +'<div class="songactions">'
+  +'<button type="button" class="btn goldbtn" data-practice-song="'+song.id+'">🎙 Practicar</button>'
+  +'<button type="button" class="btn" data-edit-song="'+song.id+'">✏️ Editar</button>'
+  +'<button type="button" class="btn" data-delete-song="'+song.id+'">🗑 Eliminar</button>'
+  +'</div></article>'
+ ).join('');
+ box.querySelectorAll('[data-practice-song]').forEach(b=>b.addEventListener('click',()=>openRepertoirePractice(b.dataset.practiceSong)));
+ box.querySelectorAll('[data-edit-song]').forEach(b=>b.addEventListener('click',()=>editSong(b.dataset.editSong)));
+ box.querySelectorAll('[data-delete-song]').forEach(b=>b.addEventListener('click',()=>removeSong(b.dataset.deleteSong)));
+}
+async function loadTeacherSongs(){
+ try{
+  teacherSongs=(await teacherGetAll()).sort((a,b)=>(a.title||'').localeCompare(b.title||'','es'));
+ }catch(e){
+  teacherSongs=[];
+  const msg=$('songFormMsg');
+  if(msg)msg.textContent='Este navegador no permitió abrir el almacenamiento local (IndexedDB). Prueba en Chrome con el enlace HTTPS de la app.';
+ }
+ renderSongList();refreshTeacherStorage();
+}
+function fileAudioRecord(file){
+ if(!file)return null;
+ return {name:file.name,type:file.type||'audio/mpeg',size:file.size,blob:file};
+}
+function clearSongForm(){
+ editingSongId=null;
+ $('songTitle').value='';$('songKey').value='';$('songNotes').value='';
+ ['songOriginal','songInstrumental','songHarmony'].forEach(id=>{$(id).value='';});
+ ['songOriginalCurrent','songInstrumentalCurrent','songHarmonyCurrent'].forEach(id=>{$(id).textContent='';});
+ $('songFormEyebrow').textContent='AÑADIR CANCIÓN';
+ $('songFormTitle').textContent='Nueva canción del repertorio';
+ $('songSaveBtn').textContent='💾 Guardar canción';
+ $('songCancelEditBtn').hidden=true;
+}
+function editSong(id){
+ const song=teacherSongs.find(x=>x.id===id);if(!song)return;
+ editingSongId=id;
+ $('songTitle').value=song.title||'';$('songKey').value=song.key||'';$('songNotes').value=song.notes||'';
+ const map={original:'songOriginalCurrent',instrumental:'songInstrumentalCurrent',harmony:'songHarmonyCurrent'};
+ Object.keys(map).forEach(k=>{
+  const a=song.audios&&song.audios[k];
+  $(map[k]).textContent=a?'Guardado: '+a.name+' ('+fmtBytes(a.size)+'). Elige otro archivo solo para reemplazarlo.':'Sin audio guardado todavía.';
+ });
+ $('songFormEyebrow').textContent='EDITAR CANCIÓN';
+ $('songFormTitle').textContent='Editar «'+song.title+'»';
+ $('songSaveBtn').textContent='💾 Guardar cambios';
+ $('songCancelEditBtn').hidden=false;
+ $('songFormMsg').textContent='';
+ $('songFormPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ if(window.franvi)franvi.express('recuerda');
+}
+async function removeSong(id){
+ const song=teacherSongs.find(x=>x.id===id);if(!song)return;
+ if(!confirm('¿Eliminar «'+song.title+'» y sus audios guardados en este dispositivo?'))return;
+ try{
+  await teacherDelete(id);
+  if(editingSongId===id)clearSongForm();
+  if(practiceSongId===id){practiceSongId=null;$('repertoirePracticePanel').hidden=true;}
+  await loadTeacherSongs();
+  $('songFormMsg').textContent='🗑 «'+song.title+'» eliminada de este dispositivo.';
+ }catch(e){
+  $('songFormMsg').textContent='No pude eliminar la canción. Vuelve a intentarlo.';
+ }
+}
+async function saveSong(){
+ const title=$('songTitle').value.trim();
+ const msg=$('songFormMsg');
+ if(!title){msg.textContent='Escribe el título de la canción para guardarla.';$('songTitle').focus();return;}
+ const existing=editingSongId?teacherSongs.find(x=>x.id===editingSongId):null;
+ const audios=existing&&existing.audios?Object.assign({},existing.audios):{};
+ const inputs={original:'songOriginal',instrumental:'songInstrumental',harmony:'songHarmony'};
+ Object.keys(inputs).forEach(k=>{
+  const f=$(inputs[k]).files[0];
+  if(f)audios[k]=fileAudioRecord(f);
+ });
+ const song={
+  id:existing?existing.id:'song-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),
+  title:title,key:$('songKey').value,notes:$('songNotes').value.trim(),
+  audios:audios,createdAt:existing?existing.createdAt:Date.now(),updatedAt:Date.now()
+ };
+ $('songSaveBtn').disabled=true;msg.textContent='Guardando en este dispositivo…';
+ try{
+  await teacherPut(song);
+  const wasEdit=!!existing;
+  clearSongForm();
+  await loadTeacherSongs();
+  msg.textContent='✅ «'+title+'» '+(wasEdit?'actualizada':'añadida')+' en tu biblioteca local. Toca «Practicar» para cantar tu voz sobre la pista.';
+  if(window.franvi)franvi.lesson();
+ }catch(e){
+  msg.textContent='No pude guardar: puede que el navegador se haya quedado sin espacio local. Prueba con audios más livianos (MP3) o libera espacio del dispositivo.';
+ }finally{
+  $('songSaveBtn').disabled=false;
+ }
+}
+function currentPracticeSong(){return teacherSongs.find(x=>x.id===practiceSongId)||null;}
+function updatePracticeGuide(){
+ const v=PRACTICE_VOICES[$('practiceVoice').value]||PRACTICE_VOICES.melodia;
+ $('practiceGuide').textContent='🎯 '+v.name+': '+v.guide;
+}
+function setPracticeTrackSource(){
+ const song=currentPracticeSong();if(!song)return;
+ const track=$('practiceTrack').value;
+ const audio=song.audios&&song.audios[track];
+ const player=$('repertoireAudio');
+ if(practiceObjectUrl){URL.revokeObjectURL(practiceObjectUrl);practiceObjectUrl=null;}
+ if(audio&&audio.blob){
+  practiceObjectUrl=URL.createObjectURL(audio.blob);
+  player.src=practiceObjectUrl;player.hidden=false;
+  $('practiceCents').textContent=TRACK_LABELS[track]+': '+audio.name+'. Pulsa «Cantar con la pista» o reproduce para escuchar.';
+ }else{
+  player.removeAttribute('src');player.load();player.hidden=true;
+  $('practiceCents').textContent='Esta canción todavía no tiene '+TRACK_LABELS[track].toLowerCase()+' guardada. Edítala para añadirla o elige otro audio.';
+ }
+}
+function openRepertoirePractice(id){
+ practiceSongId=id;
+ const song=currentPracticeSong();if(!song)return;
+ $('repertoirePracticePanel').hidden=false;
+ $('practiceSongTitle').textContent=song.title;
+ $('practiceSongMeta').textContent=(song.key?'Tonalidad: '+song.key+'. ':'')+(song.notes||'Elige el audio y la voz que vas a practicar.');
+ const preferred=['instrumental','harmony','original'].find(k=>song.audios&&song.audios[k]);
+ if(preferred)$('practiceTrack').value=preferred;
+ updatePracticeGuide();setPracticeTrackSource();
+ $('practiceResult').innerHTML='';
+ $('practiceDetected').textContent='—';$('practiceTime').textContent='0 s';
+ $('repertoirePracticePanel').scrollIntoView({behavior:'smooth',block:'start'});
+ if(window.franvi)franvi.express('oreja');
+}
+function handleRepertoireSample(freq,dt){
+ if(!repertoirePractice)return;
+ const midiFloat=69+12*Math.log2(freq/440);
+ const nearest=Math.round(midiFloat);
+ const cents=Math.round((midiFloat-nearest)*100);
+ repertoirePractice.samples.push({midiFloat:midiFloat,cents:cents,dt:Math.min(0.25,Math.max(0.03,dt||0.07))});
+ if(repertoirePractice.samples.length>4000)repertoirePractice.samples.shift();
+ $('practiceDetected').textContent=midiName(nearest);
+ $('practiceCents').textContent=(cents>0?'+':'')+cents+' cents frente a '+midiName(nearest)+(Math.abs(cents)<=25?' · ✅ en zona afinada':' · ajusta un poco');
+ const sung=repertoirePractice.samples.reduce((a,x)=>a+x.dt,0);
+ $('practiceTime').textContent=Math.round(sung)+' s';
+}
+/* REPERTOIRE-LOGIC-START */
+function analyzeRepertoireSamples(samples,profile){
+ const list=Array.isArray(samples)?samples:[];
+ if(list.length<12)return null;
+ const sung=list.reduce((a,x)=>a+(x.dt||0),0);
+ const absCents=list.map(x=>Math.abs(x.cents));
+ const meanAbs=absCents.reduce((a,b)=>a+b,0)/list.length;
+ const inZone=100*list.filter(x=>Math.abs(x.cents)<=25).length/list.length;
+ const diffs=[];
+ for(let i=1;i<list.length;i++)diffs.push(Math.abs(list[i].midiFloat-list[i-1].midiFloat));
+ diffs.sort((a,b)=>a-b);
+ const medianDiff=diffs.length?diffs[Math.floor(diffs.length/2)]:0;
+ const stability=Math.max(0,Math.min(100,Math.round(100-medianDiff*260)));
+ const midis=list.map(x=>x.midiFloat).sort((a,b)=>a-b);
+ const pct=q=>midis[Math.min(midis.length-1,Math.max(0,Math.floor(q*midis.length)))];
+ const low=Math.round(pct(0.05)),high=Math.round(pct(0.95));
+ const center=Math.round(pct(0.5));
+ const inside=profile?100*list.filter(x=>x.midiFloat>=profile.low-0.5&&x.midiFloat<=profile.high+0.5).length/list.length:null;
+ let title,text;
+ if(inZone<55){
+  title='Trabaja la precisión nota a nota';
+  text='Solo el '+Math.round(inZone)+'% del tiempo estuviste dentro de ±25 cents de la nota temperada. Escucha la armonía vocal frase por frase, canta despacio con la original y luego repite sobre la pista.';
+ }else if(stability<60){
+  title='Trabaja la estabilidad y el aire';
+  text='Tu línea se movió bastante entre muestras (estabilidad '+stability+'%). Apoya con respiración baja, frases más cortas y vocales unificadas; busca sostener cada nota sin empujar.';
+ }else if(inside!=null&&inside<80){
+  title='Revisa la tonalidad para tu voz';
+  text='El '+Math.round(100-inside)+'% de lo cantado quedó fuera de tu rango cómodo de Mi voz. Prueba otra voz de la armonía o pide al docente una tonalidad que te quede mejor.';
+ }else{
+  title='Buena práctica: afina el detalle';
+  text='Precisión y estabilidad sólidas para esta pasada. Repite sin la canción original, solo con pista, y cuida entradas, dicción y empaste con tu cuerda.';
+ }
+ return {samples:list.length,sungSeconds:Math.round(sung),meanAbsCents:Math.round(meanAbs),
+  inZonePct:Math.round(inZone),stability:stability,low:low,high:high,center:center,
+  insidePct:inside==null?null:Math.round(inside),title:title,text:text};
+}
+/* REPERTOIRE-LOGIC-END */
+async function startRepertoirePractice(){
+ const song=currentPracticeSong();
+ const result=$('practiceResult');
+ if(!song){result.innerHTML='<p class="small">Elige primero una canción de la biblioteca.</p>';return;}
+ const track=$('practiceTrack').value;
+ if(!song.audios||!song.audios[track]){
+  result.innerHTML='<p class="small">Falta la '+TRACK_LABELS[track].toLowerCase()+' de esta canción. Edítala para añadir el audio o elige otro.</p>';return;
+ }
+ if(!(await startMic($('practiceCents'))))return;
+ repertoirePractice={songId:song.id,voice:$('practiceVoice').value,track:track,samples:[],startedAt:Date.now()};
+ $('practiceStartBtn').disabled=true;$('practiceStopBtn').disabled=false;
+ $('practiceDetected').textContent='—';$('practiceTime').textContent='0 s';
+ result.innerHTML='<p class="small">🎙 Escuchándote: canta tu voz ('+(PRACTICE_VOICES[repertoirePractice.voice].name)+') sobre la pista. Usa auriculares para que la pista no entre por el micrófono.</p>';
+ const player=$('repertoireAudio');
+ try{player.currentTime=0;await player.play();}catch(e){}
+ if(window.franvi)franvi.express('escucha');
+}
+function finishRepertoirePractice(auto){
+ if(!repertoirePractice)return;
+ const practice=repertoirePractice;repertoirePractice=null;
+ const player=$('repertoireAudio');player.pause();
+ $('practiceStartBtn').disabled=false;$('practiceStopBtn').disabled=true;
+ const song=teacherSongs.find(x=>x.id===practice.songId);
+ const voiceName=(PRACTICE_VOICES[practice.voice]||{}).name||'tu voz';
+ const a=analyzeRepertoireSamples(practice.samples,state.voiceProfile);
+ if(!a){
+  $('practiceResult').innerHTML='<div class="criteria">No escuché suficiente canto para analizar esta pasada. Acércate al teléfono, usa auriculares para la pista y canta la frase completa.</div>';
+  $('practiceCents').textContent='Práctica terminada sin análisis suficiente.';
+  return;
+ }
+ const ev={t:Date.now(),kind:'repertorio',midi:a.center,
+  zone:voiceZone(state.voiceProfile,a.center),ok:a.inZonePct>=60,
+  centsMean:0,centsAbsMean:a.meanAbsCents,stability:a.stability,
+  inZonePct:a.inZonePct,samples:a.samples};
+ const analytics=analyticsState();analytics.events.push(ev);
+ if(analytics.events.length>300)analytics.events=analytics.events.slice(-300);
+ touchStreak();saveState();renderProgress();
+ $('practiceResult').innerHTML='<div class="metricgrid">'
+  +'<div class="metricbox"><div class="label">🎯 Precisión</div><div class="value">±'+a.meanAbsCents+'¢</div><div class="label">'+a.inZonePct+'% del tiempo en zona afinada (±25¢)</div></div>'
+  +'<div class="metricbox"><div class="label">〰️ Estabilidad</div><div class="value">'+a.stability+'%</div><div class="label">'+a.sungSeconds+' s cantados analizados</div></div>'
+  +'<div class="metricbox"><div class="label">🎤 Rango cantado</div><div class="value" style="font-size:22px">'+midiName(a.low)+' – '+midiName(a.high)+'</div><div class="label">'+(a.insidePct==null?'Crea tu perfil en Mi voz para comparar con tu tesitura.':a.insidePct+'% dentro de tu rango cómodo')+'</div></div>'
+  +'<div class="metricbox"><div class="label">🎼 Voz practicada</div><div class="value" style="font-size:22px">'+escHtml(voiceName)+'</div><div class="label">'+escHtml(song?song.title:'')+(song&&song.key?' · '+escHtml(song.key):'')+'</div></div>'
+  +'</div><div class="adapted-note">💡 <strong>FranVi: '+a.title+'.</strong> '+a.text+' Quedó registrado en Mi progreso.</div>';
+ $('practiceCents').textContent='Práctica terminada. Tu resultado quedó en Mi progreso.';
+ if(window.franvi){if(a.inZonePct>=60)franvi.lesson();else franvi.express('animo');}
+}
+$('songSaveBtn').addEventListener('click',saveSong);
+$('songCancelEditBtn').addEventListener('click',()=>{clearSongForm();$('songFormMsg').textContent='Edición cancelada.';});
+$('practiceTrack').addEventListener('change',setPracticeTrackSource);
+$('practiceVoice').addEventListener('change',updatePracticeGuide);
+$('practiceStartBtn').addEventListener('click',startRepertoirePractice);
+$('practiceStopBtn').addEventListener('click',()=>finishRepertoirePractice(false));
+$('repertoireAudio').addEventListener('ended',()=>{if(repertoirePractice)finishRepertoirePractice(true);});
+loadTeacherSongs();
+
+
 /* ---------- Zona docente: audio local ---------- */
 let localUrl=null;
 $('uploadBtn').addEventListener('click',()=>$('fileInput').click());
@@ -2666,9 +3099,11 @@ $('dailyBtn').addEventListener('click',()=>go(daily.go));
 refreshTarget();
 renderVoiceProfile();
 applyVoiceProfile(false);
+seedCapturedRangeFromProfile();
 $('captureLowBtn').addEventListener('click',()=>startVoiceCapture('low'));
 $('captureHighBtn').addEventListener('click',()=>startVoiceCapture('high'));
-$('captureCancelBtn').addEventListener('click',()=>{voiceCapture=null;$('captureCancelBtn').hidden=true;$('voiceCaptureStatus').textContent='Detección cancelada. Elige tu registro en las tarjetas o vuelve a intentarlo cuando quieras.';});
+$('captureBothBtn').addEventListener('click',()=>startVoiceCapture('low',true));
+$('captureCancelBtn').addEventListener('click',()=>{voiceCapture=null;voiceCaptureFull=false;$('captureCancelBtn').hidden=true;seedCapturedRangeFromProfile();$('voiceCaptureStatus').textContent='Detección cancelada. Tu perfil anterior quedó intacto; elige tu registro en las tarjetas o vuelve a intentarlo cuando quieras.';});
 renderTheory();
 renderScale();
 renderChord();
