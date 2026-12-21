@@ -179,3 +179,11 @@ CORRECCIONES RONDA 2 (2026-12-20 noche)
    integrada (nota objetivo, referencia, tu voz en cents, medidor,
    pasos de la escala y criterio ±25 cents durante 1,2 s por nota).
 Caché del service worker: vocalear-fv-v9.
+
+Correcciones del módulo teórico (2026-12-21):
+- Figuras y silencios con representación gráfica tocable (duración audible/contada) y explicación del compás (barras, cifra indicadora, 2/4, 3/4, 4/4 y 6/8 dibujados) antes de evaluarlo.
+- El ejemplo de la lección ya no suena al entrar: solo con «Escuchar el ejemplo» o tocando una nota.
+- «Tu voz: respiración y emisión» sin pentagrama: torso con diafragma (fotogramas del video de FRANCIS) y ejercicio guiado «Practica ahora» (toma aire 4, retenlo 4, suelta con la «s» 8); resonadores explicados y evaluados; fuera la pregunta del La4 de ese tema.
+- Redacción de preguntas coherente con el audio (serie de líneas, cadencia arpegiada, pentagrama visible donde se menciona).
+- Clave de fa con pentagrama real: líneas Sol-Si-Re-Fa-La, espacios La-Do-Mi-Sol y Do central en ambas claves.
+- Auditoría de las 16 lecciones: gráfico para cada concepto visual (espacios, ligadura/síncopa, piano de semitonos, patrón mayor, pentatónica, terceras, orden de armaduras, cuatro tríadas, funciones I-IV-V-I y zonas SATB).

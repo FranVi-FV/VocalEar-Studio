@@ -162,6 +162,50 @@ details.lesson .body{font-size:16px;line-height:1.65}
 .metricgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}.metricbox{border:1px solid #29445c;background:#0b2034;border-radius:15px;padding:14px}.metricbox .value{font-size:27px;font-weight:850;color:var(--gold2)}.metricbox .label{color:var(--muted);font-size:14px;line-height:1.4}
 .chartbox{border:1px solid #29445c;background:#081827;border-radius:15px;padding:12px;margin:12px 0;overflow:hidden}.chartbox svg{width:100%;height:auto;display:block}
 @media(max-width:600px){.hero p,.muted{font-size:16.5px}.small{font-size:14.5px}#franviBubble{max-width:215px}}
+
+/* ---------- Correcciones teoría 2026-12-21: gráficos que acompañan ---------- */
+.visualbox{border:1px solid #29445c;background:#081827;border-radius:15px;padding:14px;margin:12px 0}
+.visualbox h4{margin:0 0 8px;font-size:16px;color:var(--gold2)}
+.visualbox p{font-size:15.5px;line-height:1.6;color:var(--muted);margin:8px 0}
+.figgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:10px 0}
+.figcard{background:#0b2034;border:1px solid #36536b;border-radius:13px;padding:10px 6px 8px;color:var(--text);cursor:pointer;text-align:center;font:inherit}
+.figcard:active{transform:scale(.97)}
+.figcard.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 0 14px rgba(255,224,138,.35)}
+.figcard svg{display:block;margin:0 auto}
+.figcard strong{display:block;font-size:14.5px;margin-top:4px}
+.figcard small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.figbar{height:6px;background:#243a4e;border-radius:6px;margin-top:7px;overflow:hidden}
+.figbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.figcard.on .figbar span{transition:width linear;width:100%}
+.chipsrow{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.stepchip{border:1px solid #36536b;background:#102940;color:var(--text);border-radius:10px;padding:8px 11px;font-weight:800;font-size:14.5px}
+.stepchip.semi{border-color:var(--gold);color:var(--gold2)}
+.breathstage{position:relative;max-width:330px;margin:10px auto;border-radius:16px;overflow:hidden;border:1px solid #36536b;background:#061321}
+.breathstage img{display:block;width:100%;height:auto}
+.breathstage .breath-full{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.breathstage.inhaling .breath-full,.breathstage.holding .breath-full{opacity:1}
+.breathstage .breath-glow{position:absolute;left:18%;right:18%;top:44%;height:16%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,224,138,.0),rgba(255,224,138,0) 70%);transition:all .9s ease;pointer-events:none}
+.breathstage.inhaling .breath-glow,.breathstage.holding .breath-glow{background:radial-gradient(ellipse,rgba(255,224,138,.45),rgba(255,224,138,0) 70%)}
+.breathphase{text-align:center;font-size:21px;font-weight:850;color:var(--gold2);min-height:30px}
+.breathcount{text-align:center;font-size:44px;font-weight:900;line-height:1.1;min-height:52px}
+.breathdots{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.breathdots span{width:15px;height:15px;border-radius:50%;border:2px solid #36536b;background:#102940}
+.breathdots span.on{background:var(--gold2);border-color:var(--gold)}
+.resonlist{display:grid;gap:9px;margin:10px 0}
+.resonitem{display:flex;gap:11px;align-items:flex-start;background:#0b2034;border:1px solid #29445c;border-radius:13px;padding:11px 13px}
+.resonitem .ric{font-size:23px;line-height:1.2}
+.resonitem strong{font-size:15.5px}
+.resonitem small{display:block;color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:2px}
+.voicebars{display:grid;gap:8px;margin:10px 0}
+.voicebar{display:flex;align-items:center;gap:10px;font-size:14.5px}
+.voicebar b{width:86px;text-align:right;color:var(--gold2)}
+.voicebar .track{flex:1;height:16px;background:#102940;border:1px solid #29445c;border-radius:8px;position:relative}
+.voicebar .fill{position:absolute;top:2px;bottom:2px;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.pianorow{display:flex;gap:3px;margin:10px 0;position:relative}
+.pianorow .wk{flex:1;background:#f0f1ee;color:#102033;border-radius:0 0 7px 7px;height:92px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-weight:800;font-size:13px;position:relative}
+.pianorow .wk.hot{background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.pianorow .bk{position:absolute;top:0;width:9%;height:56px;background:#1b2c3d;border:1px solid #36536b;border-radius:0 0 5px 5px;z-index:2}
+@media (prefers-reduced-motion:reduce){.breathstage .breath-full,.breathstage .breath-glow{transition:none}}
 </style>
 </head>
 <body>
@@ -1054,18 +1098,19 @@ const THEORY_LEVELS=[
  body:['El <strong>pentagrama</strong> son cinco líneas con cuatro espacios entre ellas. Cada línea y cada espacio es una nota: al subir un escalón (de línea a espacio o de espacio a línea) subes a la nota siguiente.',
  'La <strong>clave de sol</strong> se enrolla sobre la segunda línea y nos dice que esa línea es Sol. Con esa referencia: las líneas, de abajo hacia arriba, son <strong>Mi, Sol, Si, Re, Fa</strong>, y los espacios forman <strong>Fa, La, Do, Mi</strong>. Es el mismo truco del reel de FV: memoriza las dos series y leerás sin contar.'],
  points:['5 líneas y 4 espacios; cada escalón es una nota.','Líneas (abajo→arriba): Mi, Sol, Si, Re, Fa.','Espacios (abajo→arriba): Fa, La, Do, Mi.','La clave de sol marca la segunda línea: Sol.'],
- staff:[64,67,71,74,77],play:[64,67,71,74,77],
+ staff:[64,67,71,74,77],play:[64,67,71,74,77],visuals:['espacios'],
  quiz:[
   TQ('¿Qué nota es esta, en la segunda línea del pentagrama?',['Mi','Sol','Si','Fa'],1,'La clave de sol se enrolla en la segunda línea: es Sol.',{staff:[67]}),
   TQ('¿Qué nota ocupa el tercer espacio?',['La','Do','Mi','Fa'],1,'Los espacios son Fa, La, Do, Mi: el tercero es Do.',{staff:[72]}),
   TQ('Las líneas del pentagrama en clave de sol, de abajo hacia arriba, son…',['Fa, La, Do, Mi','Mi, Sol, Si, Re, Fa','Do, Re, Mi, Fa, Sol','Sol, Si, Re, Fa, La'],1,'Mi, Sol, Si, Re, Fa. Los espacios son Fa, La, Do, Mi.'),
-  TQ('Escucha estas dos notas. ¿Cuál serie suena?',['Mi, Sol, Si, Re, Fa (las líneas)','Fa, La, Do, Mi (los espacios)','Do, Mi, Sol, Do','Sol, Fa, Mi, Re'],0,'Suena Mi, Sol, Si, Re, Fa: las cinco líneas subiendo.',{play:[64,67,71,74,77]})
+  TQ('Escucha la serie de notas que suena, una tras otra. ¿Cuál es?',['Mi, Sol, Si, Re, Fa (las líneas)','Fa, La, Do, Mi (los espacios)','Do, Mi, Sol, Do','Sol, Fa, Mi, Re'],0,'Suena Mi, Sol, Si, Re, Fa: las cinco líneas subiendo.',{play:[64,67,71,74,77]})
  ]},
 {id:'n1l3',t:'Figuras y silencios',s:'Cuánto dura cada sonido',
  body:['Además de la altura, cada nota tiene <strong>duración</strong>, y se escribe con figuras. Tomando la negra como un tiempo: la <strong>redonda</strong> dura 4 tiempos, la <strong>blanca</strong> 2, la <strong>negra</strong> 1, la <strong>corchea</strong> medio tiempo y la <strong>semicorchea</strong> un cuarto. Cada figura vale la mitad que la anterior.',
- 'Los <strong>silencios</strong> son pausas con la misma duración que su figura: también se cuentan. En el coro, entrar después de un silencio exacto es tan importante como afinar la nota. Un <strong>puntillo</strong> junto a la figura añade la mitad de su valor: una blanca con puntillo dura 3 tiempos.'],
- points:['Redonda 4 · blanca 2 · negra 1 · corchea ½ · semicorchea ¼.','Cada figura vale la mitad que la anterior.','Los silencios también se cuentan.','El puntillo suma la mitad del valor.'],
- staff:[72,72,72,72],play:[72,72,72,72],
+ 'Los <strong>silencios</strong> son pausas con la misma duración que su figura: también se cuentan. En el coro, entrar después de un silencio exacto es tan importante como afinar la nota. Un <strong>puntillo</strong> junto a la figura añade la mitad de su valor: una blanca con puntillo dura 3 tiempos.',
+ 'Esas duraciones se organizan en <strong>compases</strong>: ciclos regulares de tiempos separados por <strong>barras de compás</strong>. La <strong>cifra indicadora</strong> al inicio lo resume: en <strong>4/4</strong> hay cuatro tiempos de negra por compás; en <strong>3/4</strong>, tres, como un vals; en <strong>2/4</strong>, dos, como una marcha. El primer tiempo lleva el acento: ahí cae el «uno». Abajo verás cada compás dibujado, con sus barras y su acento.'],
+ points:['Redonda 4 · blanca 2 · negra 1 · corchea ½ · semicorchea ¼.','Cada figura vale la mitad que la anterior.','Los silencios también se cuentan.','El puntillo suma la mitad del valor.','El compás agrupa los tiempos: 2/4, 3/4 y 4/4, con acento en el uno.'],
+ visuals:['figuras','compas'],
  quiz:[
   TQ('Si la negra vale 1 tiempo, ¿cuánto dura una blanca?',['Medio tiempo','1 tiempo','2 tiempos','4 tiempos'],2,'La blanca dura 2 tiempos; la redonda, 4.'),
   TQ('¿Cuántas corcheas caben en una negra?',['Una','Dos','Tres','Cuatro'],1,'La corchea vale medio tiempo: dos corcheas = una negra.'),
@@ -1074,13 +1119,15 @@ const THEORY_LEVELS=[
  ]},
 {id:'n1l4',t:'Tu voz: respiración y emisión',s:'Aplicar la teoría al instrumento que eres',
  body:['Tu instrumento tiene tres sistemas: el <strong>aire</strong> de los pulmones, la <strong>vibración</strong> de las cuerdas vocales en la laringe y la <strong>resonancia</strong> en garganta, boca y cavidades de la cabeza. Cantar bien no es empujar más aire: es coordinar los tres con el menor esfuerzo posible.',
- 'La <strong>respiración diafragmática</strong> apoya ese trabajo: al inhalar se expanden abdomen y costillas bajas sin levantar los hombros; al cantar, el aire sale dosificado y la nota se mantiene estable. Practica: inhala en 4 tiempos, sostén 4 y exhala en una «s» larga y pareja durante 8. Esa estabilidad es la que mide el afinador de esta app en cents.'],
- points:['Aire + vibración + resonancia, coordinados.','Inhala expandiendo abdomen y costillas bajas.','El apoyo dosifica el aire: nota estable, sin empujar.','Ejercicio: inhala 4, sostén 4, exhala en «s» 8.'],
- staff:[69],play:[69],
+ 'La <strong>respiración diafragmática</strong> apoya ese trabajo: al inhalar se expanden abdomen y costillas bajas sin levantar los hombros; el <strong>diafragma</strong>, la cúpula muscular bajo los pulmones, baja y se aplana. Al cantar, el diafragma sube despacio y el aire sale dosificado: la nota se mantiene estable. Abajo puedes practicarlo mirando el torso: toma aire en 4, retenlo en 4 y suéltalo con la «s» en 8.',
+ 'El tercer sistema son los <strong>resonadores</strong>: las cavidades que amplifican y colorean el zumbido básico de las cuerdas vocales, como la caja de una guitarra. Son la <strong>cavidad nasal y los senos paranasales</strong> (brillo en la cara), la <strong>boca</strong> (define las vocales), la <strong>faringe</strong> o garganta (cuerpo, si se mantiene abierta) y el <strong>pecho</strong> (calidez en los graves). No se empuja la voz hacia ellos: se relaja y el sonido los ocupa.'],
+ points:['Aire + vibración + resonancia, coordinados.','Inhala expandiendo abdomen y costillas bajas; el diafragma baja.','El apoyo dosifica el aire: nota estable, sin empujar.','Resonadores: nariz y senos, boca, faringe y pecho colorean la voz.','Ejercicio: toma aire 4, retenlo 4, suelta con la «s» 8.'],
+ visuals:['respiracion','resonadores'],
  quiz:[
   TQ('¿Qué tres sistemas producen tu voz?',['Aire, vibración de cuerdas vocales y resonancia','Garganta, lengua y dientes','Pulmones, corazón y diafragma','Boca, nariz y oídos'],0,'Aire de los pulmones, vibración en la laringe y resonancia en las cavidades.'),
   TQ('Al inhalar para cantar, lo correcto es…',['Levantar los hombros','Expandir abdomen y costillas bajas','Meter el abdomen con fuerza','Inhalar por la nariz muy rápido'],1,'La respiración diafragmática expande abdomen y costillas bajas, sin subir hombros.'),
-  TQ('Escucha la nota de referencia. Es el La4. ¿Cuánto vale en Hz?',['392 Hz','440 Hz','523 Hz','262 Hz'],1,'La4 = 440 Hz, la referencia de afinación.',{play:[69]}),
+  TQ('¿Para qué sirven los resonadores (nariz y senos, boca, faringe y pecho)?',['Para producir el aire','Para amplificar y colorear el sonido de las cuerdas vocales','Para afinar la nota','Para respirar más rápido'],1,'Los resonadores amplifican y dan color al zumbido de las cuerdas vocales, como la caja de una guitarra.'),
+  TQ('Al soltar el aire con la «s» en el ejercicio, lo correcto es…',['Soltarlo todo de golpe','Una «s» larga y pareja, dosificando el aire','Apretar la garganta','Levantar los hombros'],1,'La «s» pareja entrena el apoyo: el diafragma dosifica la salida del aire.'),
   TQ('Una nota «estable» en el afinador significa que…',['Suena muy fuerte','Se mantiene en su altura sin moverse','Dura más de 10 segundos','Se canta con vibrato amplio'],1,'Estabilidad es mantener la altura dentro de la zona afinada, sin derivar.')
  ]}
 ]},
@@ -1089,18 +1136,19 @@ const THEORY_LEVELS=[
  body:['Las voces graves y la mano izquierda del piano leen en <strong>clave de fa</strong>: sus dos puntos abrazan la cuarta línea, que es Fa. Las líneas, de abajo hacia arriba, son <strong>Sol, Si, Re, Fa, La</strong>, y los espacios <strong>La, Do, Mi, Sol</strong>.',
  'Cuando una nota queda fuera del pentagrama se añaden <strong>líneas adicionales</strong> cortas. La más famosa es el <strong>Do central (Do4)</strong>: en clave de sol va en una línea adicional debajo del pentagrama, y es el puente entre ambas claves. En un coro SATB, soprano y contralto suelen leer en clave de sol; tenor y bajo, en clave de fa.'],
  points:['Clave de fa: la cuarta línea es Fa.','Líneas: Sol, Si, Re, Fa, La. Espacios: La, Do, Mi, Sol.','Las líneas adicionales extienden el pentagrama.','Do4 (central) une ambas claves.'],
- staff:[60,62,64],play:[60,62,64],
+ staff:[43,47,50,53,57],play:[43,47,50,53,57],clef:'bass',visuals:['clavefa'],
  quiz:[
   TQ('Esta nota, en una línea adicional debajo del pentagrama en clave de sol, es…',['Si3','Do4, el Do central','Re4','La3'],1,'Es el Do central (Do4), en su línea adicional.',{staff:[60]}),
   TQ('En clave de fa, las líneas de abajo hacia arriba son…',['Mi, Sol, Si, Re, Fa','Sol, Si, Re, Fa, La','Fa, La, Do, Mi, Sol','Do, Mi, Sol, Si, Re'],1,'Sol, Si, Re, Fa, La. Los espacios: La, Do, Mi, Sol.'),
   TQ('¿Qué cuerdas del coro leen normalmente en clave de fa?',['Soprano y contralto','Tenor y bajo','Solo la soprano','Todas'],1,'Tenor y bajo leen en clave de fa; soprano y contralto, en clave de sol.'),
-  TQ('Escucha la subida Do, Re, Mi. La última nota, en el pentagrama, está…',['En un espacio','En la primera línea','En una línea adicional','Fuera del pentagrama sin línea'],1,'Mi4 es la primera línea del pentagrama en clave de sol.',{play:[60,62,64]})
+  TQ('Escucha la subida Do, Re, Mi y mira el pentagrama en clave de sol. La última nota está…',['En un espacio','En la primera línea','En una línea adicional','Fuera del pentagrama sin línea'],1,'Mi4 es la primera línea del pentagrama en clave de sol.',{staff:[60,62,64],play:[60,62,64]}),
+  TQ('Esta nota está en la cuarta línea del pentagrama en clave de fa, entre los dos puntos de la clave. Es…',['Re','Fa','La','Sol'],1,'Los dos puntos de la clave de fa abrazan la cuarta línea: es Fa.',{staff:[53],clef:'bass'})
  ]},
 {id:'n2l2',t:'Compases: organizar el tiempo',s:'2/4, 3/4, 4/4 y el 6/8',
  body:['El <strong>compás</strong> agrupa los tiempos en ciclos regulares, separados por barras. La cifra de compás lo resume: el número de arriba dice cuántos tiempos hay por compás y el de abajo, qué figura vale un tiempo. En <strong>4/4</strong> hay cuatro tiempos de negra; en <strong>3/4</strong>, tres, como un vals; en <strong>2/4</strong>, dos, como una marcha.',
  'El primer tiempo de cada compás es el <strong>acentuado</strong>: sentir dónde cae el «uno» es lo que mantiene unido a un coro. El <strong>6/8</strong> es especial: seis corcheas que se sienten en dos grandes pulsos de tres, muy común en baladas de adoración.'],
  points:['Arriba: tiempos por compás. Abajo: figura que vale un tiempo.','4/4 cuatro negras · 3/4 vals · 2/4 marcha.','El primer tiempo lleva el acento.','6/8 se siente en dos pulsos de tres corcheas.'],
- staff:[67,67,67,67],play:[67,67,67,67],
+ staff:[67,67,67,67],play:[67,67,67,67],visuals:['compas'],
  quiz:[
   TQ('En un compás de 3/4 caben…',['Tres redondas','Tres negras','Cuatro negras','Tres corcheas'],1,'3/4 = tres tiempos de negra por compás.'),
   TQ('¿Qué tiempo del compás lleva el acento principal?',['El último','El segundo','El primero','Ninguno'],2,'El primer tiempo es el acentuado: ahí cae el «uno».'),
@@ -1111,7 +1159,7 @@ const THEORY_LEVELS=[
  body:['El <strong>pulso</strong> es el latido regular de la música, lo que marcas con el pie. <strong>Subdividir</strong> es partir cada tiempo en mitades (corcheas) o cuartos (semicorcheas) para ubicar con precisión las entradas entre tiempo y tiempo. Los coros que subdividen mentalmente entran juntos.',
  'La <strong>ligadura</strong> une dos notas en una sola duración que cruza tiempos o compases. La <strong>síncopa</strong> acentúa donde no se espera, por ejemplo empezando en la segunda mitad del tiempo y ligando al siguiente: es el motor rítmico de mucha música de alabanza contemporánea.'],
  points:['Pulso: latido regular. Subdividir: partir el tiempo.','La ligadura suma duraciones.','La síncopa desplaza el acento.','Subdividir ayuda a entrar juntos.'],
- staff:[64,64,67,67],play:[64,64,67,67],
+ staff:[64,64,67,67],play:[64,64,67,67],visuals:['ligadura'],
  quiz:[
   TQ('Subdividir el pulso significa…',['Cantar más rápido','Partir cada tiempo en mitades o cuartos','Saltarse tiempos','Acentuar el primer tiempo'],1,'Subdividir es dividir el tiempo en partes iguales para ubicar las entradas.'),
   TQ('La ligadura sirve para…',['Unir dos notas en una sola duración','Separar frases','Subir el volumen','Indicar repetición'],0,'La ligadura suma la duración de dos notas de la misma altura.'),
@@ -1135,7 +1183,7 @@ const THEORY_LEVELS=[
  body:['El <strong>semitono</strong> es la distancia más pequeña entre dos notas vecinas del piano: de una tecla a la inmediata, blanca o negra. El <strong>tono</strong> equivale a dos semitonos. Entre Mi y Fa, y entre Si y Do, no hay tecla negra: ya están a un semitono. Todas las demás parejas de notas naturales están a un tono.',
  'Las <strong>alteraciones</strong> mueven una nota un semitono: el sostenido (♯) la sube y el bemol (♭) la baja. Fa♯ está entre Fa y Sol. Con tonos, semitonos y alteraciones se construyen todas las escalas y acordes.'],
  points:['Semitono: tecla a tecla vecina. Tono: dos semitonos.','Mi–Fa y Si–Do ya son semitonos naturales.','♯ sube un semitono; ♭ baja un semitono.'],
- staff:[64,65,71,72],play:[64,65,71,72],
+ staff:[64,65,71,72],play:[64,65,71,72],visuals:['piano'],
  quiz:[
   TQ('¿Qué pareja de notas naturales está a un semitono?',['Do–Re','Mi–Fa','Fa–Sol','La–Si'],1,'Mi–Fa (y Si–Do) son semitonos naturales: no hay tecla negra entre ellas.'),
   TQ('Un tono equivale a…',['Medio semitono','Dos semitonos','Tres semitonos','Una octava'],1,'Un tono = dos semitonos.'),
@@ -1146,7 +1194,7 @@ const THEORY_LEVELS=[
  body:['La <strong>escala mayor</strong> sigue siempre el mismo patrón de distancias: <strong>tono, tono, semitono, tono, tono, tono, semitono</strong>. En Do mayor no hacen falta alteraciones: Do, Re, Mi, Fa, Sol, La, Si, Do. Si empiezas en Sol, el patrón obliga a usar Fa♯: Sol, La, Si, Do, Re, Mi, Fa♯, Sol.',
  'Cada nota de la escala es un <strong>grado</strong>: el primero es la tónica, la casa a la que la melodía quiere volver. Vocalizar la escala mayor subiendo y bajando, como en el módulo de Escalas, entrena afinación y memoria muscular en cualquier tonalidad.'],
  points:['Patrón mayor: T, T, S, T, T, T, S.','Do mayor no usa alteraciones.','Sol mayor necesita Fa♯.','La tónica (grado 1) es la «casa».'],
- staff:[60,62,64,65,67,69,71,72],play:[60,62,64,65,67,69,71,72],
+ staff:[60,62,64,65,67,69,71,72],play:[60,62,64,65,67,69,71,72],visuals:['patron'],
  quiz:[
   TQ('El patrón de la escala mayor es…',['T, S, T, T, S, T, T','T, T, S, T, T, T, S','S, T, T, S, T, T, T','T, T, T, S, T, T, S'],1,'Tono, tono, semitono, tono, tono, tono, semitono.'),
   TQ('La escala de Sol mayor necesita…',['Si♭','Fa♯','Do♯','Ninguna alteración'],1,'Sol mayor usa Fa♯ para cumplir el patrón.'),
@@ -1157,7 +1205,7 @@ const THEORY_LEVELS=[
  body:['La <strong>escala menor natural</strong> sigue el patrón tono, semitono, tono, tono, semitono, tono, tono. La menor no usa alteraciones: La, Si, Do, Re, Mi, Fa, Sol, La. Suena más íntima que la mayor. La <strong>menor armónica</strong> sube el séptimo grado (Sol♯ en La menor) para crear tensión hacia la tónica; la <strong>melódica</strong> sube el sexto y el séptimo al ascender.',
  'La <strong>pentatónica</strong> usa cinco notas. La mayor de Do es Do, Re, Mi, Sol, La: sin semitonos que choquen, casi todo lo que improvises con ella encaja. Por eso es la escala favorita para vocalizar y para las melodías de adoración.'],
  points:['Menor natural: T, S, T, T, S, T, T.','La menor no usa alteraciones.','Menor armónica: 7.º grado subido.','Pentatónica mayor de Do: Do Re Mi Sol La.'],
- staff:[69,71,72,74,76,77,79,81],play:[69,71,72,74,76,77,79,81],
+ staff:[69,71,72,74,76,77,79,81],play:[69,71,72,74,76,77,79,81],visuals:['pentatonica'],
  quiz:[
   TQ('La escala menor natural de La es…',['La, Si, Do, Re, Mi, Fa, Sol, La','La, Si, Do♯, Re, Mi, Fa♯, Sol♯, La','La, Do, Re, Mi, Sol, La','La, Si♭, Do, Re, Mi♭, Fa, Sol, La'],0,'La menor natural no usa alteraciones.'),
   TQ('La pentatónica mayor de Do contiene…',['Do, Re, Mi, Fa, Sol','Do, Re, Mi, Sol, La','Do, Mi, Fa, Sol, Si','Do, Re, Fa, Sol, Si'],1,'Do, Re, Mi, Sol, La: cinco notas sin semitonos conflictivos.'),
@@ -1168,7 +1216,7 @@ const THEORY_LEVELS=[
  body:['Un <strong>intervalo</strong> es la distancia entre dos notas y tiene dos datos: el <strong>número</strong> (cuántas letras abarca: Do a Mi es una tercera) y la <strong>calidad</strong> (mayor, menor o justa, según los semitonos). Do a Mi son 4 semitonos: tercera mayor. Do a Mi♭ son 3: tercera menor, el color del acorde menor.',
  'Las cuartas, quintas y octavas son <strong>justas</strong>: Do a Fa es cuarta justa (5 semitonos) y Do a Sol, quinta justa (7). Reconocer intervalos de oído es la habilidad que te permite cantar una segunda voz: sabes exactamente a qué distancia estás de la melodía.'],
  points:['Número = letras que abarca. Calidad = semitonos.','Do–Mi tercera mayor (4); Do–Mi♭ tercera menor (3).','Do–Fa cuarta justa (5); Do–Sol quinta justa (7).'],
- staff:[60,67],play:[60,67],
+ staff:[60,67],play:[60,67],visuals:['intervalos'],
  quiz:[
   TQ('De Do a Sol hay una…',['Cuarta justa','Quinta justa','Sexta mayor','Tercera mayor'],1,'Do, Re, Mi, Fa, Sol: cinco letras, 7 semitonos. Quinta justa.',{staff:[60,67]}),
   TQ('Escucha las dos notas. El intervalo es…',['Tercera menor','Tercera mayor','Cuarta justa','Segunda mayor'],1,'Do a Mi: tercera mayor, 4 semitonos.',{play:[60,64]}),
@@ -1181,7 +1229,7 @@ const THEORY_LEVELS=[
  body:['La <strong>armadura</strong> es el conjunto de sostenidos o bemoles al inicio del pentagrama: indica la tonalidad y evita escribir cada alteración. Los sostenidos aparecen siempre en este orden: <strong>Fa, Do, Sol, Re, La, Mi, Si</strong>. Los bemoles, en el orden inverso: <strong>Si, Mi, La, Re, Sol, Do, Fa</strong>.',
  'Do mayor no tiene alteraciones; Sol mayor tiene Fa♯; Re mayor, Fa♯ y Do♯. Del lado de los bemoles: Fa mayor tiene Si♭ y Si♭ mayor tiene Si♭ y Mi♭. Cada tonalidad mayor comparte armadura con su <strong>relativa menor</strong>: Do mayor y La menor usan las mismas notas.'],
  points:['Orden de sostenidos: Fa Do Sol Re La Mi Si.','Orden de bemoles: Si Mi La Re Sol Do Fa.','Sol mayor: Fa♯. Fa mayor: Si♭.','Do mayor y La menor son relativas.'],
- staff:[66,72],play:[67,69,71,72,74,76,66,67],
+ staff:[67,69,71,72,74,76,66,67],play:[67,69,71,72,74,76,66,67],visuals:['armadura'],
  quiz:[
   TQ('La armadura de Sol mayor tiene…',['Si♭','Fa♯','Fa♯ y Do♯','Ninguna alteración'],1,'Sol mayor lleva un sostenido: Fa♯.'),
   TQ('El orden de los bemoles empieza…',['Fa, Do, Sol…','Si, Mi, La…','Mi, La, Re…','Do, Fa, Si…'],1,'Si, Mi, La, Re, Sol, Do, Fa.'),
@@ -1192,7 +1240,7 @@ const THEORY_LEVELS=[
  body:['Un <strong>acorde</strong> reúne notas que suenan juntas. La <strong>tríada</strong> se construye apilando terceras: raíz, tercera y quinta. Si la tercera es mayor (4 semitonos) el acorde es <strong>mayor</strong>: Do, Mi, Sol. Si es menor (3 semitonos), el acorde es <strong>menor</strong>: Do, Mi♭, Sol. La quinta suele ser justa (7 semitonos).',
  'Hay dos tríadas especiales: la <strong>disminuida</strong> (tercera menor y quinta disminuida: Si, Re, Fa) suena tensa, y la <strong>aumentada</strong> (tercera mayor y quinta aumentada) suena suspendida. En el Laboratorio de acordes puedes escucharlas todas y entrenar el reto de oído.'],
  points:['Tríada = raíz + tercera + quinta.','Tercera mayor → acorde mayor. Tercera menor → menor.','Do mayor: Do Mi Sol. Do menor: Do Mi♭ Sol.'],
- staff:[60,64,67],play:[60,64,67],
+ staff:[60,64,67],play:[60,64,67],visuals:['triadas'],
  quiz:[
   TQ('El acorde de Do mayor está formado por…',['Do, Mi♭, Sol','Do, Mi, Sol','Do, Fa, La','Do, Mi, Sol♯'],1,'Do, Mi, Sol: raíz, tercera mayor y quinta justa.',{staff:[60,64,67]}),
   TQ('Escucha el arpegio. El acorde es…',['Mayor','Menor','Disminuido','Aumentado'],1,'Do, Mi♭, Sol: tercera menor, acorde menor.',{play:[60,63,67]}),
@@ -1203,18 +1251,18 @@ const THEORY_LEVELS=[
  body:['Añadiendo una tercera más a la tríada nace la <strong>cuatriada</strong>: Do, Mi, Sol, Si es Do maj7, sonido abierto; Do, Mi, Sol, Si♭ es Do7, dominante que pide resolver. En adoración contemporánea abundan las cuatriadas menores y maj7.',
  'Cada acorde de la tonalidad tiene una <strong>función</strong>: el grado I es la <strong>tónica</strong> (reposo), el IV la <strong>subdominante</strong> (movimiento) y el V la <strong>dominante</strong> (tensión que resuelve en I). La progresión I–IV–V–I sostiene miles de canciones; la llegada V–I se llama <strong>cadencia</strong> y es el «punto final» musical.'],
  points:['Cuatriada = tríada + séptima.','I tónica · IV subdominante · V dominante.','La cadencia V–I cierra la frase.'],
- staff:[60,64,67,71],play:[60,64,67,71],
+ staff:[60,64,67,71],play:[60,64,67,71],visuals:['funciones'],
  quiz:[
   TQ('Do, Mi, Sol, Si forma el acorde…',['Do7 dominante','Do maj7','Do menor 7','Do disminuido'],1,'Séptima mayor (Si): Do maj7.',{staff:[60,64,67,71]}),
   TQ('En Do mayor, el acorde dominante (V) es…',['Fa mayor','Sol mayor','La menor','Do mayor'],1,'El grado V de Do mayor es Sol mayor.'),
-  TQ('Escucha la progresión de dos acordes. Es una cadencia…',['I–IV','V–I','IV–V','I–vi'],1,'Sol mayor resuelve en Do mayor: cadencia V–I.',{play:[67,71,74,72,76,79]}),
+  TQ('Escucha los dos acordes arpegiados, uno tras otro. Es una cadencia…',['I–IV','V–I','IV–V','I–vi'],1,'Suena Sol mayor (Sol, Si, Re) y resuelve en Do mayor (Do, Mi, Sol): cadencia V–I.',{play:[67,71,74,72,76,79]}),
   TQ('La función del grado IV es…',['Tónica','Dominante','Subdominante','Sensible'],2,'El IV es la subdominante: mueve la armonía sin tensión fuerte.')
  ]},
 {id:'n4l4',t:'Armonía coral y tu segunda voz',s:'Aplicar todo al canto en equipo',
  body:['En un coro <strong>SATB</strong> (soprano, contralto, tenor, bajo) cada cuerda canta una nota del acorde. La melodía suele ir en la soprano; las demás voces completan la armonía moviéndose lo menos posible: quedarse en la nota común o bajar un escalón suele ser la mejor segunda voz.',
  'Tres reglas prácticas: primero asegura la <strong>melodía</strong>; después <strong>escucha el acorde</strong> (piano o bajo), no al cantante de al lado; y canta <strong>más suave que la melodía</strong>, acompañando. Si sabes en qué acorde estás y qué nota te toca, tu línea encaja aunque la melodía se mueva. Eso es exactamente lo que entrenan el afinador, las escalas y el laboratorio de acordes de VocalEar.'],
  points:['SATB: cada cuerda, una nota del acorde.','Segunda voz: nota común o movimiento corto.','Melodía primero, escucha el acorde, acompaña suave.'],
- staff:[60,64,67,72],play:[60,64,67,72],
+ staff:[60,64,67,72],play:[60,64,67,72],visuals:['satb'],
  quiz:[
   TQ('En un coro SATB, cada cuerda canta…',['La misma melodía','Una nota del acorde','Solo la tónica','Lo que quiera'],1,'Cada cuerda aporta una nota del acorde: así nace la armonía.'),
   TQ('Escucha el arpegio Do, Mi, Sol, Do. Si la melodía canta Sol, una segunda voz natural sería…',['Fa','Mi','Re','Si'],1,'Mi es la tercera del acorde de Do: segunda voz clásica bajo el Sol.',{play:[60,64,67,72]}),
@@ -1243,31 +1291,42 @@ function theoryStats(){
 /* Pentagrama SVG exacto: clave de sol completa sobre la 2.ª línea (Sol),
    notas en su línea/espacio real, líneas adicionales y etiquetas. */
 const LETTER_IDX={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
-function staffSVG(midis,labels=true){
+function staffSVG(midis,labels=true,clef='treble'){
  const step=56,w=Math.max(190,96+midis.length*step),h=132;
  const bottomY=88,lineGap=14,half=lineGap/2;
  const diatonic=m=>{const name=NAMES_EN[((m%12)+12)%12].replace('♯','');const oct=Math.floor(m/12)-1;return oct*7+LETTER_IDX[name];};
- const E4=4*7+2;
+ const E4=clef==='bass'?2*7+4:4*7+2; /* línea inferior: Sol2 en clave de fa, Mi4 en clave de sol */
  const yOf=m=>bottomY-(diatonic(m)-E4)*half;
  let s='<svg class="staff" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+(labels?'Pentagrama: '+midis.map(midiName).join(', '):'Pentagrama de la pregunta')+'">';
  for(let i=0;i<5;i++){const y=bottomY-i*lineGap;s+='<line x1="14" y1="'+y+'" x2="'+(w-12)+'" y2="'+y+'" class="staffline"/>';}
  /* Clave de sol dibujada: espiral alrededor de la línea de Sol (2.ª línea)
     y trazo vertical completo que baja bajo el pentagrama. */
- const gy=bottomY-lineGap;
- s+='<g class="clef" fill="none" stroke-linecap="round">'
-  +'<path d="M46 '+(bottomY-78)+' C36 '+(bottomY-60)+' 36 '+(bottomY-44)+' 46 '+(bottomY-32)
-  +' C58 '+(bottomY-18)+' 56 '+(bottomY+2)+' 44 '+(bottomY+8)
-  +' C34 '+(bottomY+13)+' 28 '+(bottomY+4)+' 35 '+(bottomY-3)
-  +' C41 '+(bottomY-9)+' 50 '+(bottomY-6)+' 50 '+gy+'"/>'
-  +'<circle cx="44" cy="'+gy+'" r="11"/>'
-  +'<path d="M46 '+(bottomY-78)+' C48 '+(bottomY-46)+' 48 '+(bottomY-8)+' 42 '+(bottomY+18)
-  +' C40 '+(bottomY+25)+' 32 '+(bottomY+24)+' 33 '+(bottomY+16)+'"/></g>';
+ if(clef==='bass'){
+  /* Clave de fa: curva que nace en la 4.ª línea (Fa) y dos puntos que la abrazan. */
+  const fy=bottomY-3*lineGap;
+  s+='<g class="clef" fill="none" stroke-linecap="round">'
+   +'<circle cx="34" cy="'+fy+'" r="4.5" fill="var(--gold)"/>'
+   +'<path d="M34 '+fy+' C44 '+(fy-17)+' 66 '+(fy-15)+' 67 '+(fy+1)
+   +' C68 '+(fy+17)+' 52 '+(fy+27)+' 36 '+(fy+29)+'"/></g>'
+   +'<circle cx="76" cy="'+(fy-7)+'" r="3.4" fill="var(--gold)"/>'
+   +'<circle cx="76" cy="'+(fy+7)+'" r="3.4" fill="var(--gold)"/>';
+ }else{
+  const gy=bottomY-lineGap;
+  s+='<g class="clef" fill="none" stroke-linecap="round">'
+   +'<path d="M46 '+(bottomY-78)+' C36 '+(bottomY-60)+' 36 '+(bottomY-44)+' 46 '+(bottomY-32)
+   +' C58 '+(bottomY-18)+' 56 '+(bottomY+2)+' 44 '+(bottomY+8)
+   +' C34 '+(bottomY+13)+' 28 '+(bottomY+4)+' 35 '+(bottomY-3)
+   +' C41 '+(bottomY-9)+' 50 '+(bottomY-6)+' 50 '+gy+'"/>'
+   +'<circle cx="44" cy="'+gy+'" r="11"/>'
+   +'<path d="M46 '+(bottomY-78)+' C48 '+(bottomY-46)+' 48 '+(bottomY-8)+' 42 '+(bottomY+18)
+   +' C40 '+(bottomY+25)+' 32 '+(bottomY+24)+' 33 '+(bottomY+16)+'"/></g>';
+ }
  midis.forEach((m,i)=>{
   const x=104+i*step,y=yOf(m),d=diatonic(m);
-  for(let v=28;v>=d;v-=2){if(v<30)s+='<line x1="'+(x-15)+'" y1="'+(bottomY-(v-E4)*half)+'" x2="'+(x+15)+'" y2="'+(bottomY-(v-E4)*half)+'" class="staffline"/>';}
-  for(let v=40;v<=d;v+=2){s+='<line x1="'+(x-15)+'" y1="'+(bottomY-(v-E4)*half)+'" x2="'+(x+15)+'" y2="'+(bottomY-(v-E4)*half)+'" class="staffline"/>';}
+  for(let v=E4-2;v>=d;v-=2){s+='<line x1="'+(x-15)+'" y1="'+(bottomY-(v-E4)*half)+'" x2="'+(x+15)+'" y2="'+(bottomY-(v-E4)*half)+'" class="staffline"/>';}
+  for(let v=E4+10;v<=d;v+=2){s+='<line x1="'+(x-15)+'" y1="'+(bottomY-(v-E4)*half)+'" x2="'+(x+15)+'" y2="'+(bottomY-(v-E4)*half)+'" class="staffline"/>';}
   const acc=NAMES_EN[((m%12)+12)%12].includes('♯')?'<text x="'+(x-24)+'" y="'+(y+6)+'" class="accidental">♯</text>':'';
-  const stemDown=d>=34;
+  const stemDown=d>=E4+4;
   s+='<g class="staffnote" data-note-idx="'+i+'" data-midi="'+m+'" tabindex="0" role="button" aria-label="'+(labels?'Escuchar '+midiName(m):'Nota del pentagrama')+'"><rect x="'+(x-24)+'" y="2" width="48" height="'+(h-4)+'" fill="transparent"/>'+acc;
   s+='<line x1="'+(stemDown?x-9:x+9)+'" y1="'+y+'" x2="'+(stemDown?x-9:x+9)+'" y2="'+(stemDown?y+42:y-42)+'" class="stem"/>';
   s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" class="notehead"/>';
@@ -1307,6 +1366,227 @@ function bindStaffNotes(wrap,locked){
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play();}});
  });
 }
+
+/* ---------- Gráficos que acompañan la teoría ----------
+   Cada concepto visual tiene su representación: figuras y silencios,
+   compases con barras, clave de fa, respiración con torso, resonadores,
+   piano de tonos/semitonos, patrón mayor, tríadas, SATB, etc. */
+function figureGlyph(kind){
+ const head=(open,filled)=>'<ellipse cx="30" cy="60" rx="11" ry="8" transform="rotate(-16 30 60)" fill="'+(filled?'#f4f7fb':'none')+'" stroke="#f4f7fb" stroke-width="2.4"/>';
+ const stem='<line x1="40.5" y1="60" x2="40.5" y2="16" stroke="#f4f7fb" stroke-width="2.4"/>';
+ const flag=(y)=>'<path d="M40.5 '+y+' C52 '+(y+3)+' 55 '+(y+12)+' 47 '+(y+22)+' C52 '+(y+12)+' 47 '+(y+7)+' 40.5 '+(y+9)+' Z" fill="#ffe08a"/>';
+ const lines=[22,36,50,64,78].map(y=>'<line x1="4" y1="'+y+'" x2="58" y2="'+y+'" stroke="#33506b" stroke-width="1.2"/>').join('');
+ let g='';
+ if(kind==='redonda')g=head(true,false);
+ else if(kind==='blanca')g=head(true,false)+stem;
+ else if(kind==='negra')g=head(false,true)+stem;
+ else if(kind==='corchea')g=head(false,true)+stem+flag(16);
+ else if(kind==='semicorchea')g=head(false,true)+stem+flag(16)+flag(30);
+ else if(kind==='puntillo')g=head(true,false)+stem+'<circle cx="52" cy="54" r="3.4" fill="#ffe08a"/>';
+ else if(kind==='sil-redonda')g='<rect x="19" y="36" width="24" height="8" fill="#ffe08a"/>';
+ else if(kind==='sil-blanca')g='<rect x="19" y="42" width="24" height="8" fill="#ffe08a"/>';
+ else if(kind==='sil-negra')g='<path d="M38 18 C30 28 44 34 34 44 C28 50 38 54 34 64 C32 70 26 72 24 68 C30 62 24 58 30 50 C36 42 26 38 32 30 C35 25 34 20 38 18 Z" fill="#ffe08a"/>';
+ else if(kind==='sil-corchea')g='<circle cx="27" cy="34" r="5.5" fill="#ffe08a"/><path d="M40 18 L25 66" stroke="#ffe08a" stroke-width="3.4" stroke-linecap="round"/>';
+ else if(kind==='sil-semicorchea')g='<circle cx="24" cy="30" r="5" fill="#ffe08a"/><circle cx="29" cy="48" r="5" fill="#ffe08a"/><path d="M42 16 L26 68" stroke="#ffe08a" stroke-width="3.4" stroke-linecap="round"/>';
+ return '<svg width="62" height="92" viewBox="0 0 62 92" aria-hidden="true">'+lines+g+'</svg>';
+}
+const FIGURES=[
+ {k:'redonda',n:'Redonda',b:4,d:'4 tiempos'},
+ {k:'blanca',n:'Blanca',b:2,d:'2 tiempos'},
+ {k:'negra',n:'Negra',b:1,d:'1 tiempo'},
+ {k:'corchea',n:'Corchea',b:.5,d:'½ tiempo'},
+ {k:'semicorchea',n:'Semicorchea',b:.25,d:'¼ de tiempo'},
+ {k:'puntillo',n:'Blanca con puntillo',b:3,d:'3 tiempos (2 + 1)'}
+];
+const RESTS=[
+ {k:'sil-redonda',n:'Silencio de redonda',b:4,d:'4 tiempos de pausa'},
+ {k:'sil-blanca',n:'Silencio de blanca',b:2,d:'2 tiempos de pausa'},
+ {k:'sil-negra',n:'Silencio de negra',b:1,d:'1 tiempo de pausa'},
+ {k:'sil-corchea',n:'Silencio de corchea',b:.5,d:'½ tiempo de pausa'},
+ {k:'sil-semicorchea',n:'Silencio de semicorchea',b:.25,d:'¼ de tiempo de pausa'}
+];
+function figCards(list,rest){
+ return '<div class="figgrid">'+list.map(f=>
+  '<button class="figcard" data-fig="'+f.k+'" data-beats="'+f.b+'" data-rest="'+(rest?1:0)+'" aria-label="'+f.n+', '+f.d+'. Tocar para '+(rest?'contar el silencio':'escuchar su duración')+'">'
+  +figureGlyph(f.k)+'<strong>'+f.n+'</strong><small>'+f.d+'</small>'
+  +'<span class="figbar"><span></span></span></button>').join('')+'</div>';
+}
+function compasSVG(top,bottom,notes,label){
+ /* notes: [{b:tiempos,open:bool,accent:bool}] dentro de un compás */
+ const w=300,h=118,bottomY=82,lineGap=13;
+ let s='<svg class="staff" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Compás de '+top+'/'+bottom+': '+label+'">';
+ for(let i=0;i<5;i++){const y=bottomY-i*lineGap;s+='<line x1="10" y1="'+y+'" x2="'+(w-10)+'" y2="'+y+'" class="staffline"/>';}
+ s+='<text x="24" y="'+(bottomY-2.2*lineGap)+'" fill="#ffe08a" font-size="25" font-weight="850" text-anchor="middle">'+top+'</text>';
+ s+='<text x="24" y="'+(bottomY-0.1*lineGap)+'" fill="#ffe08a" font-size="25" font-weight="850" text-anchor="middle">'+bottom+'</text>';
+ const total=notes.reduce((a,n)=>a+n.b,0);let acc=0;
+ notes.forEach(n=>{
+  const x=58+(acc+n.b/2)/total*(w-86),y=bottomY-lineGap;
+  if(n.accent)s+='<text x="'+x+'" y="'+(y-46)+'" fill="#ffe08a" font-size="19" font-weight="900" text-anchor="middle">&gt;</text>';
+  s+='<line x1="'+(x+9)+'" y1="'+y+'" x2="'+(x+9)+'" y2="'+(y-38)+'" class="stem"/>';
+  if(n.flag)s+='<path d="M'+(x+9)+' '+(y-38)+' C'+(x+20)+' '+(y-35)+' '+(x+22)+' '+(y-27)+' '+(x+15)+' '+(y-19)+' C'+(x+19)+' '+(y-28)+' '+(x+15)+' '+(y-31)+' '+(x+9)+' '+(y-30)+' Z" fill="#ffe08a"/>';
+  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" fill="'+(n.open?'none':'#f4f7fb')+'" stroke="#f4f7fb" stroke-width="2.2"/>';
+  acc+=n.b;
+ });
+ s+='<line x1="'+(w-14)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-14)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="2.4"/>';
+ s+='<line x1="'+(w-9)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-9)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="5"/>';
+ return s+'</svg>';
+}
+function lessonVisualHTML(kind){
+ if(kind==='espacios')return '<div class="visualbox"><h4>Los espacios: Fa, La, Do, Mi</h4>'
+  +'<div class="staffwrap">'+staffSVG([65,69,72,76])+'</div>'
+  +'<p>Las notas del ejemplo principal son las <strong>líneas</strong> (Mi, Sol, Si, Re, Fa). Estas son las de los <strong>espacios</strong>. Tócalas y escúchalas.</p></div>';
+ if(kind==='figuras')return '<div class="visualbox"><h4>Las figuras, una por una</h4>'
+  +'<p>Cada figura se reconoce por su forma: cabeza hueca o rellena, plica (el palito) y corchetes (las banderitas). <strong>Toca cada tarjeta</strong> y escucha cuánto dura, contando la negra como 1 tiempo.</p>'
+  +figCards(FIGURES,false)
+  +'<h4>Y sus silencios</h4><p>El silencio de redonda <strong>cuelga</strong> de la línea; el de blanca se <strong>sienta</strong> sobre ella. Toca cada tarjeta y cuenta la pausa: la barra dorada marca el tiempo en silencio.</p>'
+  +figCards(RESTS,true)+'</div>';
+ if(kind==='compas')return '<div class="visualbox"><h4>El compás, en el pentagrama</h4>'
+  +'<p>La <strong>barra de compás</strong> separa un ciclo del siguiente. La <strong>cifra indicadora</strong> (2/4, 3/4, 4/4) va al inicio: arriba, cuántos tiempos hay por compás; abajo, qué figura vale un tiempo (el 4 = la negra). El signo <strong>&gt;</strong> marca el primer tiempo, el acentuado: ahí cae el «uno».</p>'
+  +'<div class="staffwrap">'+compasSVG(2,4,[{b:1,accent:true},{b:1}],'dos negras, como una marcha')+'</div><p><strong>2/4</strong> · dos tiempos de negra, como una marcha: <em>UNO</em>-dos, <em>UNO</em>-dos.</p>'
+  +'<div class="staffwrap">'+compasSVG(3,4,[{b:1,accent:true},{b:1},{b:1}],'tres negras, como un vals')+'</div><p><strong>3/4</strong> · tres tiempos, como un vals: <em>UNO</em>-dos-tres.</p>'
+  +'<div class="staffwrap">'+compasSVG(4,4,[{b:2,open:true,accent:true},{b:1},{b:1}],'una blanca y dos negras completan los cuatro tiempos')+'</div><p><strong>4/4</strong> · cuatro tiempos: aquí una blanca (2) más dos negras (1 + 1) completan el compás.</p>'
+  +'<div class="staffwrap">'+compasSVG(6,8,[{b:1,flag:true,accent:true},{b:1,flag:true},{b:1,flag:true},{b:1,flag:true,accent:true},{b:1,flag:true},{b:1,flag:true}],'seis corcheas en dos pulsos de tres')+'</div><p><strong>6/8</strong> · seis corcheas que se sienten en dos grandes pulsos de tres: <em>UNO</em>-dos-tres, <em>CUATRO</em>-cinco-seis.</p></div>';
+ if(kind==='respiracion')return '<div class="visualbox"><h4>Respira con el torso: mira el diafragma</h4>'
+  +'<p>Al <strong>tomar aire</strong>, los pulmones se llenan, las costillas bajas se expanden y el <strong>diafragma</strong> (la cúpula dorada) baja y se aplana. Al <strong>soltar el aire</strong>, el diafragma sube a su cúpula y dosifica la salida: ese control es el apoyo de tu voz.</p>'
+  +'<div class="breathstage" data-breath-stage><img src="respiracion-exhala.svg" alt="Torso con pulmones y diafragma en reposo"><img class="breath-full" src="respiracion-inhala.svg" alt=""><span class="breath-glow"></span></div>'
+  +'<div class="breathphase" data-breath-phase>Prepárate: hombros sueltos, abdomen libre</div>'
+  +'<div class="breathcount" data-breath-count></div>'
+  +'<div class="breathdots" data-breath-dots></div>'
+  +'<p data-breath-hint style="text-align:center">Toma aire en 4 · retenlo en 4 · suéltalo con la «s» en 8, pareja y sin empujar. Aquí no importa la afinación: importa el control del aire.</p>'
+  +'<div class="row" style="justify-content:center"><button class="btn goldbtn" data-breath-start>▶ Practica ahora</button></div></div>';
+ if(kind==='resonadores')return '<div class="visualbox"><h4>Los resonadores: dónde se colorea tu voz</h4>'
+  +'<p>Las cuerdas vocales producen un sonido básico, como un zumbido. Los <strong>resonadores</strong> son las cavidades que lo amplifican y le dan su color, igual que la caja de una guitarra. No empujes la voz hacia ellos: relaja y deja que el sonido los ocupe.</p>'
+  +'<div class="resonlist">'
+  +'<div class="resonitem"><span class="ric">👃</span><span><strong>Cavidad nasal y senos paranasales</strong><small>Dan brillo y «punta» al sonido. Se sienten vibrar en la cara, sobre todo en notas medias y agudas. Ojo: resonancia en la cara no es lo mismo que cantar nasal.</small></span></div>'
+  +'<div class="resonitem"><span class="ric">👄</span><span><strong>Boca</strong><small>El resonador que más controlas: su forma define las vocales. Vocales claras y boca abierta sin tensión = sonido libre y texto entendible.</small></span></div>'
+  +'<div class="resonitem"><span class="ric">🗣️</span><span><strong>Faringe (garganta)</strong><small>El tubo detrás de la boca. Si se aprieta, la voz se estrangula; si se mantiene abierta, como al bostezar suave, el sonido gana cuerpo.</small></span></div>'
+  +'<div class="resonitem"><span class="ric">🫁</span><span><strong>Pecho</strong><small>Aporta calidez en las notas graves; se siente vibrar la mano sobre el esternón. Es una sensación de resonancia, no un lugar donde «empujar» la voz.</small></span></div>'
+  +'</div><p>En resumen: <strong>aire</strong> que sale dosificado, <strong>cuerdas vocales</strong> que vibran y <strong>resonadores</strong> que colorean. Coordinar los tres sin esfuerzo es cantar bien.</p></div>';
+ if(kind==='clavefa')return '<div class="visualbox"><h4>Clave de fa: líneas y espacios</h4>'
+  +'<p>El ejemplo principal muestra las <strong>líneas</strong> en clave de fa: <strong>Sol, Si, Re, Fa, La</strong>. Fíjate en los dos puntos de la clave: abrazan la cuarta línea, que es <strong>Fa</strong>. Estas son las notas de los <strong>espacios</strong>: <strong>La, Do, Mi, Sol</strong>. Tócalas y escúchalas en su altura real, más grave que la clave de sol.</p>'
+  +'<div class="staffwrap">'+staffSVG([45,48,52,55],true,'bass')+'</div>'
+  +'<h4>El puente: el Do central en ambas claves</h4>'
+  +'<p>El <strong>Do4</strong> se escribe con una línea adicional <em>debajo</em> del pentagrama en clave de sol, y con una línea adicional <em>encima</em> en clave de fa. Es la misma nota: el puente entre las voces agudas y las graves.</p>'
+  +'<div class="staffwrap">'+staffSVG([60],true,'treble')+'</div>'
+  +'<div class="staffwrap">'+staffSVG([60],true,'bass')+'</div></div>';
+ if(kind==='ligadura')return '<div class="visualbox"><h4>Ligadura y síncopa, en el pentagrama</h4>'
+  +'<div class="staffwrap"><svg class="staff" viewBox="0 0 300 118" role="img" aria-label="Dos negras ligadas y una síncopa de corchea, negra y corchea">'
+  +[30,43,56,69,82].map(y=>'<line x1="10" y1="'+y+'" x2="290" y2="'+y+'" class="staffline"/>').join('')
+  +'<ellipse cx="70" cy="69" rx="10" ry="7" transform="rotate(-16 70 69)" fill="#f4f7fb"/><line x1="79" y1="69" x2="79" y2="31" class="stem"/>'
+  +'<ellipse cx="130" cy="69" rx="10" ry="7" transform="rotate(-16 130 69)" fill="#f4f7fb"/><line x1="139" y1="69" x2="139" y2="31" class="stem"/>'
+  +'<path d="M74 84 C92 94 108 94 126 84" fill="none" stroke="#ffe08a" stroke-width="2.6"/>'
+  +'<text x="100" y="110" fill="#ffe08a" font-size="13.5" font-weight="800" text-anchor="middle">ligadura: 1 + 1 = 2 tiempos</text>'
+  +'<ellipse cx="195" cy="69" rx="10" ry="7" transform="rotate(-16 195 69)" fill="#f4f7fb"/><line x1="204" y1="69" x2="204" y2="31" class="stem"/><path d="M204 31 C215 34 217 42 210 50 C214 41 210 38 204 39 Z" fill="#ffe08a"/>'
+  +'<ellipse cx="238" cy="69" rx="10" ry="7" transform="rotate(-16 238 69)" fill="#f4f7fb"/><line x1="247" y1="69" x2="247" y2="31" class="stem"/>'
+  +'<text x="238" y="20" fill="#ffe08a" font-size="17" font-weight="900" text-anchor="middle">&gt;</text>'
+  +'<ellipse cx="275" cy="69" rx="10" ry="7" transform="rotate(-16 275 69)" fill="#f4f7fb"/><line x1="284" y1="69" x2="284" y2="31" class="stem"/><path d="M284 31 C295 34 297 42 290 50 C294 41 290 38 284 39 Z" fill="#ffe08a"/>'
+  +'<text x="238" y="110" fill="#ffe08a" font-size="13.5" font-weight="800" text-anchor="middle">síncopa: el acento cae «entre» tiempos</text>'
+  +'</svg></div>'
+  +'<p>La <strong>ligadura</strong> (el arco dorado) une dos notas de la misma altura en una sola duración. En la <strong>síncopa</strong>, la negra del centro empieza en la segunda mitad del tiempo y cruza al siguiente: por eso el acento se siente desplazado.</p></div>';
+ if(kind==='piano'){
+  const whites=['Do','Re','Mi','Fa','Sol','La','Si','Do'];
+  const blacks=[0,1,3,4,5];
+  return '<div class="visualbox"><h4>En el piano: dónde están los semitonos</h4>'
+  +'<div class="pianorow">'+whites.map((n,i)=>'<span class="wk'+((n==='Mi'||n==='Fa'||n==='Si')?' hot':'')+'">'+n+'</span>').join('')
+  +blacks.map(i=>'<span class="bk" style="left:calc('+((i+1)*12.5)+'% - 4.5%)"></span>').join('')+'</div>'
+  +'<p>Entre <strong>Mi y Fa</strong> y entre <strong>Si y Do</strong> no hay tecla negra: ya están a un <strong>semitono</strong> (resaltadas en dorado). Entre las demás notas naturales hay una tecla negra en medio: están a un <strong>tono</strong>.</p></div>';
+ }
+ if(kind==='patron')return '<div class="visualbox"><h4>El patrón de la escala mayor</h4>'
+  +'<div class="chipsrow">'+['Do','Re','Mi','Fa','Sol','La','Si','Do'].map((n,i,arr)=>'<span class="stepchip">'+n+'</span>'+(i<arr.length-1?'<span class="stepchip '+([2,6].includes(i)?'semi':'')+'">'+([2,6].includes(i)?'semitono':'tono')+'</span>':'')).join('')+'</div>'
+  +'<p>Los semitonos caen entre el <strong>3.º y 4.º grado</strong> (Mi–Fa) y entre el <strong>7.º y 8.º</strong> (Si–Do). Ese patrón, <strong>T T S T T T S</strong>, es el mismo en cualquier tonalidad.</p></div>';
+ if(kind==='pentatonica')return '<div class="visualbox"><h4>La pentatónica mayor de Do</h4>'
+  +'<div class="staffwrap">'+staffSVG([60,62,64,67,69,72])+'</div>'
+  +'<p>Do, Re, Mi, Sol, La y de vuelta a Do: cinco notas sin semitonos que choquen. El ejemplo principal era la menor natural de La; compara el color tocando ambas.</p></div>';
+ if(kind==='intervalos')return '<div class="visualbox"><h4>Tercera mayor contra tercera menor</h4>'
+  +'<p><strong>Do–Mi</strong>: tercera mayor, 4 semitonos, el color del acorde mayor.</p>'
+  +'<div class="staffwrap">'+staffSVG([60,64])+'</div>'
+  +'<p><strong>Re–Fa</strong>: tercera menor, 3 semitonos, el color del acorde menor. Mismo número (tres letras), distinta calidad.</p>'
+  +'<div class="staffwrap">'+staffSVG([62,65])+'</div></div>';
+ if(kind==='armadura')return '<div class="visualbox"><h4>El orden que nunca cambia</h4>'
+  +'<p><strong>Sostenidos</strong>, en orden de aparición:</p><div class="chipsrow">'+['Fa♯','Do♯','Sol♯','Re♯','La♯','Mi♯','Si♯'].map(n=>'<span class="stepchip">'+n+'</span>').join('')+'</div>'
+  +'<p><strong>Bemoles</strong>, el orden inverso:</p><div class="chipsrow">'+['Si♭','Mi♭','La♭','Re♭','Sol♭','Do♭','Fa♭'].map(n=>'<span class="stepchip">'+n+'</span>').join('')+'</div>'
+  +'<p>El ejemplo principal es la escala de <strong>Sol mayor</strong>: su armadura lleva un solo sostenido, el Fa♯, que suena justo antes de volver a Sol.</p></div>';
+ if(kind==='triadas')return '<div class="visualbox"><h4>Las cuatro tríadas, para escuchar</h4>'
+  +'<p><strong>Do mayor</strong> (Do, Mi, Sol): tercera mayor.</p><div class="staffwrap">'+staffSVG([60,64,67])+'</div>'
+  +'<p><strong>La menor</strong> (La, Do, Mi): tercera menor.</p><div class="staffwrap">'+staffSVG([57,60,64])+'</div>'
+  +'<p><strong>Si disminuida</strong> (Si, Re, Fa): tercera menor y quinta disminuida, tensa.</p><div class="staffwrap">'+staffSVG([59,62,65])+'</div>'
+  +'<p><strong>Do aumentada</strong> (Do, Mi, Sol♯): tercera mayor y quinta aumentada, suspendida.</p><div class="staffwrap">'+staffSVG([60,64,68])+'</div></div>';
+ if(kind==='funciones')return '<div class="visualbox"><h4>La progresión que sostiene mil canciones</h4>'
+  +'<div class="chipsrow"><span class="stepchip">I · tónica (reposo)</span><span class="stepchip">→ IV · subdominante (movimiento)</span><span class="stepchip">→ V · dominante (tensión)</span><span class="stepchip semi">→ I · cadencia (cierre)</span></div>'
+  +'<p>En Do mayor sería Do → Fa → Sol → Do. El ejemplo principal es la cuatriada <strong>Do maj7</strong> (Do, Mi, Sol, Si): tríada más séptima mayor.</p></div>';
+ if(kind==='satb')return '<div class="visualbox"><h4>Las cuatro cuerdas y su zona</h4>'
+  +'<div class="voicebars">'
+  +'<div class="voicebar"><b>Soprano</b><span class="track"><span class="fill" style="left:58%;right:4%"></span></span><span>melodía</span></div>'
+  +'<div class="voicebar"><b>Contralto</b><span class="track"><span class="fill" style="left:42%;right:22%"></span></span><span>armonía</span></div>'
+  +'<div class="voicebar"><b>Tenor</b><span class="track"><span class="fill" style="left:26%;right:38%"></span></span><span>armonía</span></div>'
+  +'<div class="voicebar"><b>Bajo</b><span class="track"><span class="fill" style="left:8%;right:54%"></span></span><span>fundamento</span></div>'
+  +'</div><p>Cada cuerda vive en su zona y aporta una nota del acorde. El ejemplo principal (Do, Mi, Sol, Do) es justo eso: cuatro notas que juntas forman el acorde de Do mayor.</p></div>';
+ return '';
+}
+let breathTimer=null;
+function stopBreath(box){
+ if(breathTimer){clearInterval(breathTimer);breathTimer=null;}
+ const stage=box.querySelector('[data-breath-stage]');
+ if(stage)stage.className='breathstage';
+ const btn=box.querySelector('[data-breath-start]');
+ if(btn)btn.textContent='▶ Practica ahora';
+}
+function bindLessonVisuals(box,lesson){
+ box.querySelectorAll('[data-fig]').forEach(card=>{
+  card.addEventListener('click',()=>{
+   const beats=Number(card.dataset.beats),rest=card.dataset.rest==='1';
+   const dur=Math.max(.35,beats*.55);
+   box.querySelectorAll('[data-fig]').forEach(c=>{c.classList.remove('on');const b=c.querySelector('.figbar span');if(b){b.style.transition='none';b.style.width='0';}});
+   const bar=card.querySelector('.figbar span');
+   requestAnimationFrame(()=>{card.classList.add('on');if(bar){bar.style.transitionDuration=dur+'s';}});
+   if(!rest)playNote(72,0,dur+.25,.46);
+   setTimeout(()=>card.classList.remove('on'),dur*1000+60);
+  });
+ });
+ const breathBtn=box.querySelector('[data-breath-start]');
+ if(breathBtn)breathBtn.addEventListener('click',()=>{
+  if(breathTimer){stopBreath(box);
+   box.querySelector('[data-breath-phase]').textContent='Ejercicio detenido. Cuando quieras, otra vez.';
+   box.querySelector('[data-breath-count]').textContent='';return;}
+  const stage=box.querySelector('[data-breath-stage]'),
+        phaseEl=box.querySelector('[data-breath-phase]'),
+        countEl=box.querySelector('[data-breath-count]'),
+        dotsEl=box.querySelector('[data-breath-dots]'),
+        hintEl=box.querySelector('[data-breath-hint]');
+  const phases=[
+   {label:'🌬️ Toma aire',n:4,cls:'inhaling',hint:'Inhala expandiendo abdomen y costillas bajas. Mira bajar el diafragma dorado. Sin levantar los hombros.'},
+   {label:'✋ Retenlo',n:4,cls:'holding',hint:'Sostén el aire sin apretar la garganta. El diafragma se queda abajo, listo para apoyar.'},
+   {label:'🐍 Suelta con la «s»',n:8,cls:'exhaling',hint:'Exhala en una «s» larga y pareja, como una llanta que se desinfla despacio. Si la «s» tiembla o se corta, dosifica más suave.'}
+  ];
+  let pi=0,count=0;
+  breathBtn.textContent='⏹ Detener';
+  if(window.franvi&&franvi.express)franvi.express('escucha');
+  const step=()=>{
+   if(count===0){
+    const ph=phases[pi];
+    stage.className='breathstage '+ph.cls;
+    phaseEl.textContent=ph.label;
+    hintEl.textContent=ph.hint;
+    dotsEl.innerHTML=Array.from({length:ph.n},()=>'<span></span>').join('');
+   }
+   count++;
+   countEl.textContent=count;
+   [...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i<count));
+   if(count>=phases[pi].n){count=0;pi++;
+    if(pi>=phases.length){
+     stopBreath(box);
+     phaseEl.textContent='✅ ¡Muy bien! Ese control del aire es tu apoyo al cantar.';
+     countEl.textContent='';
+     hintEl.textContent='Repite el ciclo dos o tres veces. Con el tiempo, alarga la «s» a 12 o 16 tiempos sin empujar.';
+     if(window.franvi)franvi.answer(true);
+    }
+   }
+  };
+  step();
+  breathTimer=setInterval(step,1000);
+ });
+}
+
 let theoryView={kind:'list'};
 let quizRun=null;
 function levelDoneCount(level){const th=theoryState();return level.lessons.filter(l=>th.done[l.id]).length;}
@@ -1391,7 +1671,8 @@ function renderLesson(box){
   +'<div class="panel"><div class="eyebrow">'+level.title.toUpperCase()+'</div>'
   +'<h2 style="margin:8px 0 2px">'+lesson.t+'</h2><p class="small" style="margin:0 0 10px">'+lesson.s+'</p>'
   +lesson.body.map(p=>'<p class="muted">'+p+'</p>').join('')
-  +(lesson.staff?'<div class="staffwrap">'+staffSVG(lesson.staff)+'</div><p class="staffhint">🎹 Toca cualquier nota del pentagrama para escucharla en su afinación exacta; se ilumina al sonar.</p>':'')
+  +(lesson.visuals?lesson.visuals.map(lessonVisualHTML).join(''):'')
+  +(lesson.staff?'<div class="staffwrap mainstaff">'+staffSVG(lesson.staff,true,lesson.clef||'treble')+'</div><p class="staffhint">🎹 Toca cualquier nota del pentagrama para escucharla en su afinación exacta; se ilumina al sonar. El ejemplo completo suena solo cuando tú lo pides.</p>':'')
   +(lesson.play?'<div class="row" style="flex-wrap:wrap;margin:10px 0"><button class="btn primary" data-theory-play>🔊 Escuchar el ejemplo</button>'
      +'<span class="small">'+lesson.play.map(midiName).join(' · ')+'</span></div>':'')
   +'<div class="keypoints"><strong>Ideas clave</strong><ul>'+lesson.points.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>'
@@ -1400,10 +1681,11 @@ function renderLesson(box){
   +'<button class="btn goldbtn" data-theory-quiz>'+(rec?'↻ Repetir ejercicio':'▶ Hacer el ejercicio')+'</button></div></div>';
  box.querySelector('[data-theory-back]').addEventListener('click',()=>{theoryView={kind:'list'};renderTheory();});
  const playBtn=box.querySelector('[data-theory-play]');
- if(playBtn)playBtn.addEventListener('click',()=>playStaffExample(box.querySelector('.staffwrap'),lesson.play));
- bindStaffNotes(box.querySelector('.staffwrap'),false);
- /* Al abrir la lección, el ejemplo suena nota por nota iluminando el pentagrama. */
- if(lesson.play)setTimeout(()=>playStaffExample(box.querySelector('.staffwrap'),lesson.play),450);
+ if(playBtn)playBtn.addEventListener('click',()=>playStaffExample(box.querySelector('.mainstaff'),lesson.play));
+ box.querySelectorAll('.staffwrap').forEach(w=>bindStaffNotes(w,false));
+ bindLessonVisuals(box,lesson);
+ /* El ejemplo NO suena al entrar: solo al presionar «Escuchar el ejemplo»
+    o al tocar una nota. Primero se lee, después se escucha. */
  box.querySelector('[data-theory-quiz]').addEventListener('click',()=>{
   quizRun={mode:'lesson',li:theoryView.li,idx:theoryView.idx,title:'Ejercicio · '+lesson.t,
    questions:lesson.quiz.map(q=>Object.assign({},q)),pos:0,score:0,answered:false};
@@ -1430,7 +1712,7 @@ function renderQuiz(box){
   +'<div class="progressline"><span style="width:'+Math.round(100*quizRun.pos/quizRun.questions.length)+'%"></span></div>'
   +(q.from?'<p class="small" style="margin:0">De la lección: '+q.from+'</p>':'')
   +'<h3 style="margin:10px 0">'+q.q+'</h3>'
-  +(q.staff?'<div class="staffwrap">'+staffSVG(q.staff,false)+'</div><p class="staffhint">'+(q.play?'🎹 Toca las notas para escucharlas: el sonido es tu apoyo en esta pregunta.':'🔒 Primero identifica la nota con la vista; al responder, el pentagrama sonará nota por nota para comprobarlo.')+'</p>':'')
+  +(q.staff?'<div class="staffwrap">'+staffSVG(q.staff,false,q.clef||'treble')+'</div><p class="staffhint">'+(q.play?'🎹 Toca las notas para escucharlas: el sonido es tu apoyo en esta pregunta.':'🔒 Primero identifica la nota con la vista; al responder, el pentagrama sonará nota por nota para comprobarlo.')+'</p>':'')
   +(q.play?'<button class="btn primary" data-quiz-play style="margin:6px 0">🔊 Escuchar</button>':'')
   +'<div class="quizoptions">'+q.options.map((o,i)=>'<button class="btn quizopt" data-quiz-opt="'+i+'">'+o+'</button>').join('')+'</div>'
   +'<p class="small" data-quiz-feedback style="min-height:20px"></p>'
