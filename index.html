@@ -180,12 +180,24 @@ details.lesson .body{font-size:16px;line-height:1.65}
 .chipsrow{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
 .stepchip{border:1px solid #36536b;background:#102940;color:var(--text);border-radius:10px;padding:8px 11px;font-weight:800;font-size:14.5px}
 .stepchip.semi{border-color:var(--gold);color:var(--gold2)}
-.breathstage{position:relative;max-width:330px;margin:10px auto;border-radius:16px;overflow:hidden;border:1px solid #36536b;background:#061321}
-.breathstage img{display:block;width:100%;height:auto}
-.breathstage .breath-full{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
-.breathstage.inhaling .breath-full,.breathstage.holding .breath-full{opacity:1}
-.breathstage .breath-glow{position:absolute;left:18%;right:18%;top:44%;height:16%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,224,138,.0),rgba(255,224,138,0) 70%);transition:all .9s ease;pointer-events:none}
-.breathstage.inhaling .breath-glow,.breathstage.holding .breath-glow{background:radial-gradient(ellipse,rgba(255,224,138,.45),rgba(255,224,138,0) 70%)}
+.breathstage{position:relative;max-width:400px;margin:10px auto;border-radius:16px;overflow:hidden;border:1px solid #36536b;background:radial-gradient(ellipse at 50% 30%,#0d2a44,#061321 75%)}
+.breathstage svg{display:block;width:100%;height:auto}
+.breathstage .lung,.breathstage .ribs,.breathstage .diaphragm,.breathstage .abdomen{transform-box:fill-box;transform-origin:center;transition:transform 3.9s ease-in-out}
+.breathstage .lung{animation:idleBreath 4.6s ease-in-out infinite alternate}
+@keyframes idleBreath{from{transform:scale(1)}to{transform:scale(1.028,1.02)}}
+.breathstage.inhaling .lung,.breathstage.holding .lung,.breathstage.exhaling .lung{animation:none}
+.breathstage.inhaling .lung,.breathstage.holding .lung{transform:scale(1.14,1.09)}
+.breathstage.inhaling .ribs,.breathstage.holding .ribs{transform:scaleX(1.07)}
+.breathstage.inhaling .diaphragm,.breathstage.holding .diaphragm{transform:translateY(17px) scaleY(.5)}
+.breathstage.inhaling .abdomen,.breathstage.holding .abdomen{transform:translateY(5px) scale(1.06,1.03)}
+.breathstage.exhaling .lung,.breathstage.exhaling .ribs,.breathstage.exhaling .diaphragm,.breathstage.exhaling .abdomen{transform:none;transition-duration:7.8s}
+.exampleblock{margin:10px 0}
+.rhythmnote.on ellipse,.compasnote.on ellipse{fill:#ffe08a!important;stroke:#ffe08a}
+.resonzone{transition:all .4s ease}
+.resonzone.on{fill:#ffe08a!important;stroke:#fff;filter:drop-shadow(0 0 7px rgba(255,224,138,.95))}
+.tipbox{border:1px solid var(--gold);background:#241d0d;border-radius:14px;padding:13px 15px;margin:12px 0}
+.tipbox h4{margin:0 0 6px;color:var(--gold2);font-size:16px}
+.tipbox p{font-size:15.5px;line-height:1.6;color:var(--muted);margin:6px 0}
 .breathphase{text-align:center;font-size:21px;font-weight:850;color:var(--gold2);min-height:30px}
 .breathcount{text-align:center;font-size:44px;font-weight:900;line-height:1.1;min-height:52px}
 .breathdots{display:flex;gap:8px;justify-content:center;margin:8px 0}
@@ -205,7 +217,7 @@ details.lesson .body{font-size:16px;line-height:1.65}
 .pianorow .wk{flex:1;background:#f0f1ee;color:#102033;border-radius:0 0 7px 7px;height:92px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-weight:800;font-size:13px;position:relative}
 .pianorow .wk.hot{background:linear-gradient(180deg,var(--gold2),var(--gold))}
 .pianorow .bk{position:absolute;top:0;width:9%;height:56px;background:#1b2c3d;border:1px solid #36536b;border-radius:0 0 5px 5px;z-index:2}
-@media (prefers-reduced-motion:reduce){.breathstage .breath-full,.breathstage .breath-glow{transition:none}}
+@media (prefers-reduced-motion:reduce){.breathstage .lung{animation:none}.breathstage .lung,.breathstage .ribs,.breathstage .diaphragm,.breathstage .abdomen{transition:none}}
 </style>
 </head>
 <body>
@@ -1108,9 +1120,9 @@ const THEORY_LEVELS=[
 {id:'n1l3',t:'Figuras y silencios',s:'Cuánto dura cada sonido',
  body:['Además de la altura, cada nota tiene <strong>duración</strong>, y se escribe con figuras. Tomando la negra como un tiempo: la <strong>redonda</strong> dura 4 tiempos, la <strong>blanca</strong> 2, la <strong>negra</strong> 1, la <strong>corchea</strong> medio tiempo y la <strong>semicorchea</strong> un cuarto. Cada figura vale la mitad que la anterior.',
  'Los <strong>silencios</strong> son pausas con la misma duración que su figura: también se cuentan. En el coro, entrar después de un silencio exacto es tan importante como afinar la nota. Un <strong>puntillo</strong> junto a la figura añade la mitad de su valor: una blanca con puntillo dura 3 tiempos.',
- 'Esas duraciones se organizan en <strong>compases</strong>: ciclos regulares de tiempos separados por <strong>barras de compás</strong>. La <strong>cifra indicadora</strong> al inicio lo resume: en <strong>4/4</strong> hay cuatro tiempos de negra por compás; en <strong>3/4</strong>, tres, como un vals; en <strong>2/4</strong>, dos, como una marcha. El primer tiempo lleva el acento: ahí cae el «uno». Abajo verás cada compás dibujado, con sus barras y su acento.'],
+ 'Esas duraciones se organizan en <strong>compases</strong>: ciclos regulares de tiempos separados por <strong>barras de compás</strong>, con una <strong>cifra indicadora</strong> al inicio (por ejemplo 4/4: cuatro tiempos de negra) y el acento en el primer tiempo, el «uno». Quédate por ahora con esa idea esencial: el compás lo desarrollamos a profundidad en el Nivel 2, con cada cifra dibujada y audible.'],
  points:['Redonda 4 · blanca 2 · negra 1 · corchea ½ · semicorchea ¼.','Cada figura vale la mitad que la anterior.','Los silencios también se cuentan.','El puntillo suma la mitad del valor.','El compás agrupa los tiempos: 2/4, 3/4 y 4/4, con acento en el uno.'],
- visuals:['figuras','compas'],
+ visuals:['figuras','compasmini'],
  quiz:[
   TQ('Si la negra vale 1 tiempo, ¿cuánto dura una blanca?',['Medio tiempo','1 tiempo','2 tiempos','4 tiempos'],2,'La blanca dura 2 tiempos; la redonda, 4.'),
   TQ('¿Cuántas corcheas caben en una negra?',['Una','Dos','Tres','Cuatro'],1,'La corchea vale medio tiempo: dos corcheas = una negra.'),
@@ -1120,15 +1132,26 @@ const THEORY_LEVELS=[
 {id:'n1l4',t:'Tu voz: respiración y emisión',s:'Aplicar la teoría al instrumento que eres',
  body:['Tu instrumento tiene tres sistemas: el <strong>aire</strong> de los pulmones, la <strong>vibración</strong> de las cuerdas vocales en la laringe y la <strong>resonancia</strong> en garganta, boca y cavidades de la cabeza. Cantar bien no es empujar más aire: es coordinar los tres con el menor esfuerzo posible.',
  'La <strong>respiración diafragmática</strong> apoya ese trabajo: al inhalar se expanden abdomen y costillas bajas sin levantar los hombros; el <strong>diafragma</strong>, la cúpula muscular bajo los pulmones, baja y se aplana. Al cantar, el diafragma sube despacio y el aire sale dosificado: la nota se mantiene estable. Abajo puedes practicarlo mirando el torso: toma aire en 4, retenlo en 4 y suéltalo con la «s» en 8.',
- 'El tercer sistema son los <strong>resonadores</strong>: las cavidades que amplifican y colorean el zumbido básico de las cuerdas vocales, como la caja de una guitarra. Son la <strong>cavidad nasal y los senos paranasales</strong> (brillo en la cara), la <strong>boca</strong> (define las vocales), la <strong>faringe</strong> o garganta (cuerpo, si se mantiene abierta) y el <strong>pecho</strong> (calidez en los graves). No se empuja la voz hacia ellos: se relaja y el sonido los ocupa.'],
- points:['Aire + vibración + resonancia, coordinados.','Inhala expandiendo abdomen y costillas bajas; el diafragma baja.','El apoyo dosifica el aire: nota estable, sin empujar.','Resonadores: nariz y senos, boca, faringe y pecho colorean la voz.','Ejercicio: toma aire 4, retenlo 4, suelta con la «s» 8.'],
- visuals:['respiracion','resonadores'],
+ 'El tercer sistema, la <strong>resonancia</strong>, tiene su propio tema justo después de este: ahí verás dónde están los resonadores y cómo sentirlos vibrar.'],
+ points:['Aire + vibración + resonancia, coordinados.','Inhala expandiendo abdomen y costillas bajas; el diafragma baja.','El apoyo dosifica el aire: nota estable, sin empujar.','La resonancia se desarrolla en el siguiente tema.','Ejercicio: toma aire 4, retenlo 4, suelta con la «s» 8.'],
+ visuals:['respiracion'],
  quiz:[
   TQ('¿Qué tres sistemas producen tu voz?',['Aire, vibración de cuerdas vocales y resonancia','Garganta, lengua y dientes','Pulmones, corazón y diafragma','Boca, nariz y oídos'],0,'Aire de los pulmones, vibración en la laringe y resonancia en las cavidades.'),
   TQ('Al inhalar para cantar, lo correcto es…',['Levantar los hombros','Expandir abdomen y costillas bajas','Meter el abdomen con fuerza','Inhalar por la nariz muy rápido'],1,'La respiración diafragmática expande abdomen y costillas bajas, sin subir hombros.'),
-  TQ('¿Para qué sirven los resonadores (nariz y senos, boca, faringe y pecho)?',['Para producir el aire','Para amplificar y colorear el sonido de las cuerdas vocales','Para afinar la nota','Para respirar más rápido'],1,'Los resonadores amplifican y dan color al zumbido de las cuerdas vocales, como la caja de una guitarra.'),
+  TQ('La emisión sana de la voz se siente…',['Empujando mucho aire','Con el aire dosificado y la garganta libre','Apretando el cuello','Solo en las notas agudas'],1,'Emitir bien es coordinar aire, vibración y resonancia con el menor esfuerzo: aire dosificado, garganta libre.'),
   TQ('Al soltar el aire con la «s» en el ejercicio, lo correcto es…',['Soltarlo todo de golpe','Una «s» larga y pareja, dosificando el aire','Apretar la garganta','Levantar los hombros'],1,'La «s» pareja entrena el apoyo: el diafragma dosifica la salida del aire.'),
   TQ('Una nota «estable» en el afinador significa que…',['Suena muy fuerte','Se mantiene en su altura sin moverse','Dura más de 10 segundos','Se canta con vibrato amplio'],1,'Estabilidad es mantener la altura dentro de la zona afinada, sin derivar.')
+ ]},
+{id:'n1l5',t:'Los resonadores: dónde vibra tu voz',s:'Nariz y senos, boca, faringe y pecho',
+ body:['Las cuerdas vocales producen un sonido básico, como un zumbido. Los <strong>resonadores</strong> son las cavidades que lo amplifican y le dan su color, igual que la caja de una guitarra. Son cuatro zonas: la <strong>cavidad nasal y los senos paranasales</strong> (brillo en la cara), la <strong>boca</strong> (define las vocales), la <strong>faringe</strong> o garganta (cuerpo, si se mantiene abierta como en un bostezo suave) y el <strong>pecho</strong> (calidez en los graves).',
+ 'No se empuja la voz hacia ningún resonador: se relaja y el sonido los ocupa. La mejor manera de conocerlos es sentirlos: abajo tienes el mapa de ubicación y un ejercicio de vibración con <strong>«mmm»</strong> en distintas alturas. Canta el «mmm» con la nota de referencia, suave, y nota dónde sientes el cosquilleo: en los graves, el pecho; en el centro, la garganta y la boca; al subir, la cara y la nariz.'],
+ points:['Resonadores: amplifican y colorean el zumbido de las cuerdas vocales.','Nasales/senos: brillo en la cara. Boca: define las vocales.','Faringe abierta: cuerpo. Pecho: calidez en los graves.','No empujes la voz: relaja y deja que el sonido ocupe las cavidades.','Ejercicio: «mmm» en varias alturas y siente dónde vibra.'],
+ visuals:['resonadores'],
+ quiz:[
+  TQ('¿Para qué sirven los resonadores?',['Para producir el aire','Para amplificar y colorear el sonido de las cuerdas vocales','Para afinar la nota','Para respirar más rápido'],1,'Amplifican y dan color al zumbido de las cuerdas vocales, como la caja de una guitarra.'),
+  TQ('Al cantar un «mmm» grave y suave, la vibración se siente sobre todo en…',['La frente','El pecho','Los dientes','La nuca'],1,'En los graves la sensación de resonancia está en el pecho; al subir se desplaza a la cara.'),
+  TQ('El resonador que más controlas y que define las vocales es…',['El pecho','La boca','Los senos paranasales','La faringe'],1,'La forma de la boca define las vocales: vocales claras, sonido libre.'),
+  TQ('Para que la faringe aporte cuerpo al sonido debe estar…',['Apretada','Abierta, como en un bostezo suave','Cerrada al tragar','Muy tensa en los agudos'],1,'Faringe abierta y libre da cuerpo; apretada estrangula la voz.')
  ]}
 ]},
 {id:'n2',title:'Nivel 2 · Lectura y ritmo',sub:'Clave de fa, compases, pulso y solfeo',lessons:[
@@ -1148,29 +1171,41 @@ const THEORY_LEVELS=[
  body:['El <strong>compás</strong> agrupa los tiempos en ciclos regulares, separados por barras. La cifra de compás lo resume: el número de arriba dice cuántos tiempos hay por compás y el de abajo, qué figura vale un tiempo. En <strong>4/4</strong> hay cuatro tiempos de negra; en <strong>3/4</strong>, tres, como un vals; en <strong>2/4</strong>, dos, como una marcha.',
  'El primer tiempo de cada compás es el <strong>acentuado</strong>: sentir dónde cae el «uno» es lo que mantiene unido a un coro. El <strong>6/8</strong> es especial: seis corcheas que se sienten en dos grandes pulsos de tres, muy común en baladas de adoración.'],
  points:['Arriba: tiempos por compás. Abajo: figura que vale un tiempo.','4/4 cuatro negras · 3/4 vals · 2/4 marcha.','El primer tiempo lleva el acento.','6/8 se siente en dos pulsos de tres corcheas.'],
- staff:[67,67,67,67],play:[67,67,67,67],visuals:['compas'],
+ visuals:['compasfull'],
  quiz:[
   TQ('En un compás de 3/4 caben…',['Tres redondas','Tres negras','Cuatro negras','Tres corcheas'],1,'3/4 = tres tiempos de negra por compás.'),
   TQ('¿Qué tiempo del compás lleva el acento principal?',['El último','El segundo','El primero','Ninguno'],2,'El primer tiempo es el acentuado: ahí cae el «uno».'),
   TQ('Un compás de 6/8 se siente normalmente en…',['Seis pulsos iguales','Dos pulsos de tres corcheas','Tres pulsos de dos negras','Un solo pulso'],1,'El 6/8 agrupa las corcheas en dos grandes pulsos de tres.'),
   TQ('En 4/4, una blanca con puntillo (3 tiempos) más una negra suman…',['3 tiempos','4 tiempos: el compás completo','5 tiempos','2 tiempos'],1,'3 + 1 = 4 tiempos: justo un compás de 4/4.')
  ]},
-{id:'n2l3',t:'Pulso, subdivisión y síncopa',s:'El ritmo por dentro',
+{id:'n2l3',t:'Pulso, subdivisión y ligadura',s:'El ritmo por dentro y el arco que une',
  body:['El <strong>pulso</strong> es el latido regular de la música, lo que marcas con el pie. <strong>Subdividir</strong> es partir cada tiempo en mitades (corcheas) o cuartos (semicorcheas) para ubicar con precisión las entradas entre tiempo y tiempo. Los coros que subdividen mentalmente entran juntos.',
- 'La <strong>ligadura</strong> une dos notas en una sola duración que cruza tiempos o compases. La <strong>síncopa</strong> acentúa donde no se espera, por ejemplo empezando en la segunda mitad del tiempo y ligando al siguiente: es el motor rítmico de mucha música de alabanza contemporánea.'],
- points:['Pulso: latido regular. Subdividir: partir el tiempo.','La ligadura suma duraciones.','La síncopa desplaza el acento.','Subdividir ayuda a entrar juntos.'],
- staff:[64,64,67,67],play:[64,64,67,67],visuals:['ligadura'],
+ 'La <strong>ligadura</strong> es el arco que une notas. Su uso principal es la <strong>ligadura de prolongación</strong>: une dos notas de la misma altura en una sola duración, dentro del compás o cruzando la barra al compás siguiente; la segunda nota no se vuelve a atacar. Pero hay otros arcos: la <strong>ligadura de fraseo o expresión</strong> abarca notas distintas e indica cantarlas en una sola frase, ligadas y con un solo impulso de aire. Y en el canto aparece el <strong>portamento o glissando</strong>: deslizar la voz de una nota a otra sin escalones, que se escribe con una línea entre ambas. Abajo escuchas cada tipo con su cifra indicadora.'],
+ points:['Pulso: latido regular. Subdividir: partir el tiempo.','Ligadura de prolongación: misma altura, duraciones sumadas, sin reatacar.','Puede cruzar la barra de compás.','Ligadura de fraseo: notas distintas en una sola frase.','Portamento/glissando: deslizar la voz entre notas.'],
+ visuals:['ligadura'],
  quiz:[
   TQ('Subdividir el pulso significa…',['Cantar más rápido','Partir cada tiempo en mitades o cuartos','Saltarse tiempos','Acentuar el primer tiempo'],1,'Subdividir es dividir el tiempo en partes iguales para ubicar las entradas.'),
   TQ('La ligadura sirve para…',['Unir dos notas en una sola duración','Separar frases','Subir el volumen','Indicar repetición'],0,'La ligadura suma la duración de dos notas de la misma altura.'),
-  TQ('La síncopa es…',['Un silencio largo','Acentuar fuera del tiempo esperado','Cantar en octavas','Un cambio de tonalidad'],1,'La síncopa desplaza el acento a un punto débil del compás.'),
-  TQ('Escucha: dos notas iguales y dos iguales más agudas, en pulso parejo. Son…',['Mi, Mi, Sol, Sol','Do, Do, Mi, Mi','Sol, Sol, Mi, Mi','Fa, Fa, La, La'],0,'Suena Mi, Mi, Sol, Sol.',{play:[64,64,67,67]})
+  TQ('Una ligadura de prolongación que cruza la barra de compás significa que…',['Se canta la nota dos veces','La nota se sostiene sin volver a atacarla en el compás siguiente','Hay un silencio','Sube la altura'],1,'La ligadura suma duraciones a través de la barra: un solo sonido sostenido.'),
+  TQ('La ligadura de fraseo (arco sobre notas distintas) indica…',['Sumar duraciones de la misma nota','Cantar las notas en una sola frase, ligadas','Hacer un silencio','Acentuar cada nota'],1,'El arco de fraseo agrupa notas distintas en una frase con un solo impulso.'),
+  TQ('El portamento o glissando al cantar es…',['Saltar de nota en nota','Deslizar la voz de una nota a otra sin escalones','Cantar muy suave','Repetir la nota'],1,'Portamento: la voz se desliza entre alturas, como una sirena corta y controlada.')
+ ]},
+{id:'n2l6',t:'La síncopa: el acento desplazado',s:'El motor rítmico de la alabanza contemporánea',
+ body:['La <strong>síncopa</strong> acentúa donde no se espera: la nota empieza en una parte débil del tiempo —por ejemplo en la segunda mitad— y se sostiene cruzando al tiempo fuerte siguiente, de modo que el acento se siente desplazado, «entre» tiempos. Es el motor rítmico de mucha música de alabanza contemporánea: esas entradas anticipadas que empujan la frase.',
+ 'Se escribe de varias formas: corchea–negra–corchea dentro del tiempo, una nota ligada que cruza la mitad del compás, o la anticipación que entra en la última corchea del compás y se sostiene en el «uno» siguiente. La clave para cantarla bien es subdividir: si sientes las corcheas por dentro, la síncopa cae en su sitio sin arrastrar al coro. Abajo escuchas las tres formas, cada una con su cifra indicadora y el acento marcado.'],
+ points:['Síncopa: acento en parte débil que cruza al tiempo fuerte.','Formas: corchea-negra-corchea, ligadura que cruza la mitad, anticipación.','Subdividir en corcheas la mantiene en su sitio.'],
+ visuals:['sincopa'],
+ quiz:[
+  TQ('La síncopa es…',['Un silencio largo','Acentuar fuera del tiempo esperado, cruzando al tiempo fuerte','Cantar en octavas','Un cambio de tonalidad'],1,'La síncopa desplaza el acento a un punto débil y se sostiene sobre el tiempo fuerte.'),
+  TQ('En la forma corchea–negra–corchea, el acento desplazado cae en…',['La primera corchea','La negra del centro, que empieza en la segunda mitad del tiempo','La última corchea','Ninguna nota'],1,'La negra central nace en la parte débil y cruza al siguiente tiempo: ahí está la síncopa.'),
+  TQ('La anticipación sincopada consiste en…',['Entrar tarde a propósito','Entrar en la última corchea del compás y sostenerse en el «uno» siguiente','Cantar el doble de rápido','Saltarse el primer tiempo'],1,'Anticipar: la nota entra antes del «uno» y se sostiene sobre él.'),
+  TQ('Para cantar síncopas sin perderte conviene…',['Dejar de marcar el pulso','Subdividir mentalmente en corcheas','Cantar más fuerte','Seguir al de al lado'],1,'Sentir la subdivisión ubica cada entrada sincopada con precisión.')
  ]},
 {id:'n2l4',t:'Lectura musical y solfeo',s:'Escuchar con los ojos',
  body:['<strong>Solfeo</strong> es cantar lo que lees nombrando las notas. La meta es la <strong>audiación</strong>: escuchar la melodía en tu mente antes de abrir la boca. Se entrena por pasos: primero reconoce las notas sin contar (líneas y espacios), luego ubica la primera nota con una referencia, y después lee por <strong>distancias</strong>: «sube un escalón», «baja dos», en vez de nota por nota.',
  'Mira la melodía de ejemplo: Do, Mi, Sol, Mi. Antes de escucharla, cántala por dentro. Luego comprueba con el audio. Ese hábito, unos minutos al día, es lo que convierte a un corista que sigue al de al lado en uno que sostiene su línea.'],
  points:['Solfeo: cantar nombrando las notas.','Audiación: oír la melodía antes de cantarla.','Lee por distancias, no solo nota a nota.','Practica: mira, imagina, canta, comprueba.'],
- staff:[60,64,67,64],play:[60,64,67,64],
+ staff:[60,64,67,64],play:[60,64,67,64],visuals:['audiacion'],
  quiz:[
   TQ('¿Qué melodía está escrita aquí?',['Do, Mi, Sol, Mi','Mi, Sol, Do, Sol','Do, Re, Mi, Fa','Sol, Mi, Do, Mi'],0,'Do (línea adicional), Mi (primera línea), Sol (segunda línea), Mi.',{staff:[60,64,67,64]}),
   TQ('La audiación es…',['Escuchar grabaciones','Oír la música en tu mente antes de cantarla','Cantar muy afinado','Leer rápido'],1,'Audiación: escuchar internamente lo que está escrito.'),
@@ -1399,8 +1434,8 @@ const FIGURES=[
  {k:'puntillo',n:'Blanca con puntillo',b:3,d:'3 tiempos (2 + 1)'}
 ];
 const RESTS=[
- {k:'sil-redonda',n:'Silencio de redonda',b:4,d:'4 tiempos de pausa'},
- {k:'sil-blanca',n:'Silencio de blanca',b:2,d:'2 tiempos de pausa'},
+ {k:'sil-redonda',n:'Silencio de redonda',b:4,d:'4 tiempos · cuelga de la 4.ª línea'},
+ {k:'sil-blanca',n:'Silencio de blanca',b:2,d:'2 tiempos · se sienta sobre la 3.ª línea'},
  {k:'sil-negra',n:'Silencio de negra',b:1,d:'1 tiempo de pausa'},
  {k:'sil-corchea',n:'Silencio de corchea',b:.5,d:'½ tiempo de pausa'},
  {k:'sil-semicorchea',n:'Silencio de semicorchea',b:.25,d:'¼ de tiempo de pausa'}
@@ -1431,58 +1466,196 @@ function compasSVG(top,bottom,notes,label){
  s+='<line x1="'+(w-9)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-9)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="5"/>';
  return s+'</svg>';
 }
+
+/* Ejemplo de pentagrama con su botón: todo gráfico de notas tiene audio. */
+function staffExampleHTML(midis,clef,label){
+ return '<div class="exampleblock"><div class="staffwrap">'+staffSVG(midis,true,clef||'treble')+'</div>'
+  +'<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-example="'+midis.join(',')+'">🔊 Escucha el ejemplo</button>'
+  +'<span class="small">'+(label||midis.map(midiName).join(' · '))+'</span></div></div>';
+}
+/* Ejemplos rítmicos: compases, ligaduras y síncopas con cifra indicadora,
+   gráfico sincronizado y audio coherente con lo escrito. */
+const RHYTHM_EXAMPLES={
+ compas24:{top:2,bottom:4,bars:2,beat:.62,events:[{s:0,d:1,m:67,a:1},{s:1,d:1,m:67},{s:2,d:1,m:67,a:1},{s:3,d:1,m:67}]},
+ compas34:{top:3,bottom:4,bars:2,beat:.62,events:[{s:0,d:1,m:67,a:1},{s:1,d:1,m:64},{s:2,d:1,m:64},{s:3,d:1,m:67,a:1},{s:4,d:1,m:64},{s:5,d:1,m:64}]},
+ compas44:{top:4,bottom:4,bars:1,beat:.62,events:[{s:0,d:2,m:67,a:1,open:1},{s:2,d:1,m:64},{s:3,d:1,m:62}]},
+ compas68:{top:6,bottom:8,bars:1,beat:.4,events:[{s:0,d:1,m:67,a:1,flag:1},{s:1,d:1,m:64,flag:1},{s:2,d:1,m:64,flag:1},{s:3,d:1,m:69,a:1,flag:1},{s:4,d:1,m:67,flag:1},{s:5,d:1,m:64,flag:1}]},
+ lig1:{top:4,bottom:4,bars:1,beat:.62,events:[{s:0,d:1,m:67,a:1,tie:1},{s:1,d:1,m:67,tied:1},{s:2,d:2,m:64,open:1}]},
+ lig2:{top:4,bottom:4,bars:2,beat:.55,events:[{s:0,d:2,m:64,a:1,open:1},{s:2,d:1,m:62},{s:3,d:1,m:67,tie:1},{s:4,d:2,m:67,tied:1,open:1},{s:6,d:2,m:64,open:1}]},
+ lig3:{top:4,bottom:4,bars:1,beat:.62,phrase:[0,3],events:[{s:0,d:1,m:60,a:1},{s:1,d:1,m:64},{s:2,d:1,m:67},{s:3,d:1,m:64}]},
+ lig4:{top:4,bottom:4,bars:1,beat:.62,events:[{s:0,d:2,m:60,a:1,open:1,glide:67},{s:2,d:2,m:67,open:1}]},
+ sin1:{top:4,bottom:4,bars:1,beat:.62,events:[{s:0,d:.5,m:64,flag:1},{s:.5,d:1,m:67,a:1},{s:1.5,d:.5,m:64,flag:1},{s:2,d:1,m:62},{s:3,d:1,m:60}]},
+ sin2:{top:4,bottom:4,bars:1,beat:.62,events:[{s:0,d:1,m:64,a:1},{s:1,d:.5,m:67,flag:1,tie:1},{s:1.5,d:1.5,m:67,tied:1,a:1},{s:3,d:1,m:64}]},
+ sin3:{top:4,bottom:4,bars:2,beat:.55,events:[{s:0,d:1,m:64,a:1},{s:1,d:1,m:62},{s:2,d:1,m:60},{s:3.5,d:.5,m:67,flag:1,tie:1,a:1},{s:4,d:2,m:67,tied:1,open:1},{s:6,d:2,m:64,open:1}]}
+};
+function rhythmSVG(ex,label){
+ const w=340,h=122,bottomY=88,lineGap=13,half=lineGap/2;
+ const beatsPerBar=ex.bottom===8?ex.top:ex.top,total=beatsPerBar*ex.bars;
+ const x0=54,x1=w-18,xOf=b=>x0+(b/total)*(x1-x0);
+ const diatonic=m=>{const name=NAMES_EN[((m%12)+12)%12].replace('♯','');return (Math.floor(m/12)-1)*7+LETTER_IDX[name];};
+ const E4=4*7+2,yOf=m=>bottomY-(diatonic(m)-E4)*half;
+ let s='<svg class="staff" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">';
+ for(let i=0;i<5;i++){const y=bottomY-i*lineGap;s+='<line x1="10" y1="'+y+'" x2="'+(w-10)+'" y2="'+y+'" class="staffline"/>';}
+ s+='<text x="26" y="'+(bottomY-2.15*lineGap)+'" fill="#ffe08a" font-size="24" font-weight="850" text-anchor="middle">'+ex.top+'</text>';
+ s+='<text x="26" y="'+(bottomY-0.05*lineGap)+'" fill="#ffe08a" font-size="24" font-weight="850" text-anchor="middle">'+ex.bottom+'</text>';
+ for(let b=1;b<ex.bars;b++){const x=xOf(b*beatsPerBar);s+='<line x1="'+x+'" y1="'+(bottomY-4*lineGap)+'" x2="'+x+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="2.2"/>';}
+ s+='<line x1="'+(w-15)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-15)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="2.2"/>';
+ s+='<line x1="'+(w-10)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-10)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="4.6"/>';
+ const pos=ex.events.map(ev=>({x:xOf(ev.s+Math.min(ev.d,1)/2),y:yOf(ev.m)}));
+ ex.events.forEach((ev,i)=>{
+  const x=pos[i].x,y=pos[i].y,stemDown=diatonic(ev.m)>=E4+4,sx=stemDown?x-9:x+9,sy=stemDown?y+38:y-38;
+  s+='<g class="rhythmnote" data-rhythm-idx="'+i+'">';
+  if(ev.a)s+='<text x="'+x+'" y="'+(Math.min(y,bottomY-4*lineGap)-12)+'" fill="#ffe08a" font-size="17" font-weight="900" text-anchor="middle">&gt;</text>';
+  s+='<line x1="'+sx+'" y1="'+y+'" x2="'+sx+'" y2="'+sy+'" class="stem"/>';
+  if(ev.flag)s+='<path d="M'+sx+' '+sy+' C'+(sx+11)+' '+(sy+3)+' '+(sx+13)+' '+(sy+11)+' '+(sx+6)+' '+(sy+19)+' C'+(sx+10)+' '+(sy+10)+' '+(sx+6)+' '+(sy+7)+' '+sx+' '+(sy+9)+' Z" fill="#ffe08a"/>';
+  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" fill="'+(ev.open?'none':'#f4f7fb')+'" stroke="#f4f7fb" stroke-width="2.2"/>';
+  s+='<text x="'+x+'" y="'+(h-5)+'" class="notelabel">'+NAMES_ES[((ev.m%12)+12)%12]+'</text></g>';
+  if(ev.tie&&pos[i+1]){const nx=pos[i+1].x,ny=pos[i+1].y;s+='<path d="M'+(x+6)+' '+(y+13)+' C'+((x+nx)/2)+' '+(Math.max(y,ny)+24)+' '+((x+nx)/2)+' '+(Math.max(y,ny)+24)+' '+(nx-6)+' '+(ny+13)+'" fill="none" stroke="#ffe08a" stroke-width="2.6"/>';}
+  if(ev.glide&&pos[i+1]){s+='<line x1="'+(x+11)+'" y1="'+y+'" x2="'+(pos[i+1].x-11)+'" y2="'+pos[i+1].y+'" stroke="#ffe08a" stroke-width="2.4" stroke-dasharray="5 4"/>';}
+ });
+ if(ex.phrase){const a=pos[ex.phrase[0]],b=pos[ex.phrase[1]];
+  s+='<path d="M'+a.x+' '+(a.y-30)+' C'+((a.x+b.x)/2)+' '+(Math.min(a.y,b.y)-58)+' '+((a.x+b.x)/2)+' '+(Math.min(a.y,b.y)-58)+' '+b.x+' '+(b.y-30)+'" fill="none" stroke="#ffe08a" stroke-width="2.6"/>';}
+ return s+'</svg>';
+}
+function rhythmExampleHTML(key,title,text){
+ const ex=RHYTHM_EXAMPLES[key];
+ return '<div class="exampleblock"><p><strong>'+title+'</strong> '+text+'</p>'
+  +'<div class="staffwrap">'+rhythmSVG(ex,title)+'</div>'
+  +'<div class="row" style="flex-wrap:wrap"><button class="btn primary" data-rhythm="'+key+'">🔊 Escucha el ejemplo</button>'
+  +'<span class="small">Cifra indicadora '+ex.top+'/'+ex.bottom+' · el signo &gt; marca el acento</span></div></div>';
+}
+function playGlide(m1,m2,when,dur){
+ const ctx=ensureAudio(),t=ctx.currentTime+when;
+ const gain=ctx.createGain();gain.connect(masterOut||ctx.destination);
+ gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.42,t+.03);
+ gain.gain.setValueAtTime(.42,t+dur-.15);gain.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ [[1,1,'triangle'],[2,.3,'sine']].forEach(([mult,amp,type])=>{
+  const o=ctx.createOscillator();o.type=type;
+  o.frequency.setValueAtTime(midiFreq(m1)*mult,t);
+  o.frequency.exponentialRampToValueAtTime(midiFreq(m2)*mult,t+dur*.8);
+  const g=ctx.createGain();g.gain.value=amp;o.connect(g);g.connect(gain);
+  o.start(t);o.stop(t+dur+.05);
+ });
+}
+function playRhythm(block,key){
+ const ex=RHYTHM_EXAMPLES[key];if(!ex)return;
+ const groups=block?[...block.querySelectorAll('.rhythmnote')]:[];
+ ex.events.forEach((ev,i)=>{
+  setTimeout(()=>groups.forEach((g,j)=>g.classList.toggle('on',j===i)),ev.s*ex.beat*1000);
+  if(ev.tied)return; /* nota ligada: no se vuelve a atacar */
+  let dur=ev.d;for(let j=i+1;ex.events[j]&&ex.events[j].tied;j++)dur+=ex.events[j].d;
+  if(ev.glide)playGlide(ev.m,ev.glide,ev.s*ex.beat,dur*ex.beat+.3);
+  else playNote(ev.m,ev.s*ex.beat,dur*ex.beat+.35,ev.a?.55:.42);
+ });
+ const total=ex.events.reduce((a,e)=>Math.max(a,e.s+e.d),0);
+ setTimeout(()=>groups.forEach(g=>g.classList.remove('on')),total*ex.beat*1000+250);
+}
+/* Torso animado propio (estética azul noche/dorado de los videos de
+   referencia): pulmones que se expanden, costillas que se abren y
+   diafragma que baja y se aplana, suave y continuo. */
+function torsoSVG(){
+ const ribs=[0,1,2,3].map(i=>{
+  const y=150+i*24;
+  return '<path d="M170 '+y+' C130 '+(y-6)+' 96 '+(y+4)+' 82 '+(y+24)+'" fill="none" stroke="#7fa6c4" stroke-width="3" stroke-linecap="round"/>'
+       + '<path d="M170 '+y+' C210 '+(y-6)+' 244 '+(y+4)+' 258 '+(y+24)+'" fill="none" stroke="#7fa6c4" stroke-width="3" stroke-linecap="round"/>';
+ }).join('');
+ return '<svg viewBox="0 0 340 380" role="img" aria-label="Torso con pulmones, costillas y diafragma respirando">'
+ +'<circle cx="170" cy="46" r="30" fill="#12314d" stroke="#c7972c" stroke-width="2.4"/>'
+ +'<path d="M150 70 L150 92 C110 100 84 118 76 150 L86 300 C88 330 110 344 170 344 C230 344 252 330 254 300 L264 150 C256 118 230 100 190 92 L190 70" fill="#0d2740" stroke="#36536b" stroke-width="2.4"/>'
+ +'<path d="M170 62 L170 128 M170 128 C150 140 138 150 132 164 M170 128 C190 140 202 150 208 164" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round"/>'
+ +'<g class="lung"><path d="M158 128 C120 122 96 150 94 196 C92 238 112 258 138 258 C156 258 164 244 164 220 L164 150 C164 136 164 130 158 128 Z" fill="rgba(96,165,220,.5)" stroke="#8fc3ea" stroke-width="2.4"/></g>'
+ +'<g class="lung"><path d="M182 128 C220 122 244 150 246 196 C248 238 228 258 202 258 C184 258 176 244 176 220 L176 150 C176 136 176 130 182 128 Z" fill="rgba(96,165,220,.5)" stroke="#8fc3ea" stroke-width="2.4"/></g>'
+ +'<g class="ribs">'+ribs+'</g>'
+ +'<g class="abdomen"><ellipse cx="170" cy="302" rx="62" ry="34" fill="rgba(199,151,44,.16)" stroke="#36536b" stroke-width="1.6"/></g>'
+ +'<g class="diaphragm"><path d="M92 272 C126 238 214 238 248 272 C214 288 126 288 92 272 Z" fill="rgba(255,224,138,.85)" stroke="#c7972c" stroke-width="2.2"/></g>'
+ +'<text x="52" y="196" fill="#cfe6f7" font-size="13" font-weight="800">Pulmones</text>'
+ +'<text x="256" y="196" fill="#cfe6f7" font-size="13" font-weight="800">Costillas</text>'
+ +'<text x="170" y="366" fill="#ffe08a" font-size="13.5" font-weight="850" text-anchor="middle">Diafragma: baja al inhalar, sube al exhalar</text>'
+ +'</svg>';
+}
+/* Mapa de resonadores en el cuerpo, con zonas que se iluminan. */
+function resonadoresSVG(){
+ const zone=(id,cx,cy,r)=>'<circle class="resonzone" data-zone="'+id+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="rgba(255,224,138,.35)" stroke="#c7972c" stroke-width="2"/>';
+ const lab=(x,y,t)=>'<text x="'+x+'" y="'+y+'" fill="#cfe6f7" font-size="13.5" font-weight="800">'+t+'</text>';
+ return '<svg viewBox="0 0 340 360" role="img" aria-label="Ubicación de los resonadores: senos, cavidad nasal, boca, faringe y pecho" style="display:block;width:100%;height:auto">'
+ +'<path d="M128 30 C92 30 66 58 66 94 C66 118 76 132 74 150 L70 176 C69 190 80 196 94 194 L104 192 L108 226 C90 234 76 248 72 272 L76 340 L250 340 L244 262 C240 238 224 224 196 216 L168 208 C158 204 154 196 155 186 L156 150 C170 128 176 104 172 76 C168 48 152 30 128 30 Z" fill="#0d2740" stroke="#36536b" stroke-width="2.4"/>'
+ +zone('senos',104,78,15)+zone('nasal',82,108,13)+zone('boca',88,142,14)+zone('faringe',138,158,16)+zone('pecho',150,282,30)
+ +lab(196,74,'Senos paranasales')+lab(196,110,'Cavidad nasal')+lab(196,146,'Boca')+lab(196,182,'Faringe')+lab(196,286,'Pecho')
+ +'<path d="M120 78 L192 74 M96 108 L192 110 M104 142 L192 146 M154 160 L192 180 M182 282 L192 284" stroke="#36536b" stroke-width="1.6"/>'
+ +'</svg>';
+}
+
 function lessonVisualHTML(kind){
  if(kind==='espacios')return '<div class="visualbox"><h4>Los espacios: Fa, La, Do, Mi</h4>'
-  +'<div class="staffwrap">'+staffSVG([65,69,72,76])+'</div>'
-  +'<p>Las notas del ejemplo principal son las <strong>líneas</strong> (Mi, Sol, Si, Re, Fa). Estas son las de los <strong>espacios</strong>. Tócalas y escúchalas.</p></div>';
+  +'<p>Las notas del ejemplo principal son las <strong>líneas</strong> (Mi, Sol, Si, Re, Fa). Estas son las de los <strong>espacios</strong>, también con su audio: escucha el ejemplo completo o toca cada nota y mírala iluminarse.</p>'
+  +staffExampleHTML([65,69,72,76],'treble','Fa · La · Do · Mi, los cuatro espacios subiendo')+'</div>';
  if(kind==='figuras')return '<div class="visualbox"><h4>Las figuras, una por una</h4>'
   +'<p>Cada figura se reconoce por su forma: cabeza hueca o rellena, plica (el palito) y corchetes (las banderitas). <strong>Toca cada tarjeta</strong> y escucha cuánto dura, contando la negra como 1 tiempo.</p>'
   +figCards(FIGURES,false)
-  +'<h4>Y sus silencios</h4><p>El silencio de redonda <strong>cuelga</strong> de la línea; el de blanca se <strong>sienta</strong> sobre ella. Toca cada tarjeta y cuenta la pausa: la barra dorada marca el tiempo en silencio.</p>'
+  +'<h4>Y sus silencios</h4><p>Ojo con la ubicación: el silencio de redonda <strong>cuelga de la 4.ª línea</strong> (el rectángulo va debajo de la línea) y el de blanca <strong>se sienta sobre la 3.ª línea</strong> (el rectángulo va encima). En las tarjetas las líneas están dibujadas para que lo veas. Toca cada tarjeta y cuenta la pausa: la barra dorada marca el tiempo en silencio.</p>'
   +figCards(RESTS,true)+'</div>';
- if(kind==='compas')return '<div class="visualbox"><h4>El compás, en el pentagrama</h4>'
-  +'<p>La <strong>barra de compás</strong> separa un ciclo del siguiente. La <strong>cifra indicadora</strong> (2/4, 3/4, 4/4) va al inicio: arriba, cuántos tiempos hay por compás; abajo, qué figura vale un tiempo (el 4 = la negra). El signo <strong>&gt;</strong> marca el primer tiempo, el acentuado: ahí cae el «uno».</p>'
-  +'<div class="staffwrap">'+compasSVG(2,4,[{b:1,accent:true},{b:1}],'dos negras, como una marcha')+'</div><p><strong>2/4</strong> · dos tiempos de negra, como una marcha: <em>UNO</em>-dos, <em>UNO</em>-dos.</p>'
-  +'<div class="staffwrap">'+compasSVG(3,4,[{b:1,accent:true},{b:1},{b:1}],'tres negras, como un vals')+'</div><p><strong>3/4</strong> · tres tiempos, como un vals: <em>UNO</em>-dos-tres.</p>'
-  +'<div class="staffwrap">'+compasSVG(4,4,[{b:2,open:true,accent:true},{b:1},{b:1}],'una blanca y dos negras completan los cuatro tiempos')+'</div><p><strong>4/4</strong> · cuatro tiempos: aquí una blanca (2) más dos negras (1 + 1) completan el compás.</p>'
-  +'<div class="staffwrap">'+compasSVG(6,8,[{b:1,flag:true,accent:true},{b:1,flag:true},{b:1,flag:true},{b:1,flag:true,accent:true},{b:1,flag:true},{b:1,flag:true}],'seis corcheas en dos pulsos de tres')+'</div><p><strong>6/8</strong> · seis corcheas que se sienten en dos grandes pulsos de tres: <em>UNO</em>-dos-tres, <em>CUATRO</em>-cinco-seis.</p></div>';
+ if(kind==='compasmini')return '<div class="visualbox"><h4>El compás, solo la idea esencial</h4>'
+  +'<p>Las figuras se agrupan en <strong>compases</strong>: ciclos de tiempos separados por <strong>barras de compás</strong>, con la <strong>cifra indicadora</strong> al inicio y el acento en el primer tiempo. Por ejemplo, en <strong>4/4</strong> caben cuatro negras por compás.</p>'
+  +rhythmExampleHTML('compas44','Un compás de 4/4:','una blanca (2) más dos negras (1 + 1) completan los cuatro tiempos; el acento cae en el «uno».')
+  +'<p>En el <strong>Nivel 2</strong> desarrollamos el compás a profundidad: 2/4, 3/4, 4/4 y 6/8, cada uno dibujado con su cifra y audible.</p></div>';
+ if(kind==='compasfull')return '<div class="visualbox"><h4>Los compases, uno por uno: míralos y escúchalos</h4>'
+  +'<p>La <strong>barra de compás</strong> separa un ciclo del siguiente. La <strong>cifra indicadora</strong> va al inicio del pentagrama: arriba, cuántos tiempos hay por compás; abajo, qué figura vale un tiempo (el 4 = la negra, el 8 = la corchea). El signo <strong>&gt;</strong> marca el tiempo acentuado: ahí cae el «uno» y suena más fuerte.</p>'
+  +rhythmExampleHTML('compas24','2/4 · dos tiempos, como una marcha:','<em>UNO</em>-dos, <em>UNO</em>-dos. Dos compases seguidos para sentir el ciclo.')
+  +rhythmExampleHTML('compas34','3/4 · tres tiempos, como un vals:','<em>UNO</em>-dos-tres, <em>UNO</em>-dos-tres. El acento vuelve cada tres negras.')
+  +rhythmExampleHTML('compas44','4/4 · cuatro tiempos:','una blanca (2) más dos negras (1 + 1) completan el compás.')
+  +rhythmExampleHTML('compas68','6/8 · seis corcheas en dos pulsos de tres:','<em>UNO</em>-dos-tres, <em>CUATRO</em>-cinco-seis, muy común en baladas de adoración.')
+  +'</div>';
  if(kind==='respiracion')return '<div class="visualbox"><h4>Respira con el torso: mira el diafragma</h4>'
-  +'<p>Al <strong>tomar aire</strong>, los pulmones se llenan, las costillas bajas se expanden y el <strong>diafragma</strong> (la cúpula dorada) baja y se aplana. Al <strong>soltar el aire</strong>, el diafragma sube a su cúpula y dosifica la salida: ese control es el apoyo de tu voz.</p>'
-  +'<div class="breathstage" data-breath-stage><img src="respiracion-exhala.svg" alt="Torso con pulmones y diafragma en reposo"><img class="breath-full" src="respiracion-inhala.svg" alt=""><span class="breath-glow"></span></div>'
+  +'<p>Mira el movimiento con calma: al <strong>tomar aire</strong>, los <strong>pulmones</strong> se expanden suavemente, las <strong>costillas</strong> se abren y el <strong>diafragma</strong> (la cúpula dorada) baja y se aplana. Al <strong>soltar el aire</strong>, todo se contrae lentamente y el diafragma vuelve a su cúpula dosificando la salida: ese control es el apoyo de tu voz.</p>'
+  +'<div class="breathstage" data-breath-stage>'+torsoSVG()+'</div>'
   +'<div class="breathphase" data-breath-phase>Prepárate: hombros sueltos, abdomen libre</div>'
   +'<div class="breathcount" data-breath-count></div>'
   +'<div class="breathdots" data-breath-dots></div>'
   +'<p data-breath-hint style="text-align:center">Toma aire en 4 · retenlo en 4 · suéltalo con la «s» en 8, pareja y sin empujar. Aquí no importa la afinación: importa el control del aire.</p>'
   +'<div class="row" style="justify-content:center"><button class="btn goldbtn" data-breath-start>▶ Practica ahora</button></div></div>';
- if(kind==='resonadores')return '<div class="visualbox"><h4>Los resonadores: dónde se colorea tu voz</h4>'
-  +'<p>Las cuerdas vocales producen un sonido básico, como un zumbido. Los <strong>resonadores</strong> son las cavidades que lo amplifican y le dan su color, igual que la caja de una guitarra. No empujes la voz hacia ellos: relaja y deja que el sonido los ocupe.</p>'
+ if(kind==='resonadores'){
+  const center=state.voiceProfile?state.voiceProfile.center:60;
+  const mmm=(zone,off,label,feel)=>'<button class="btn" data-mmm="'+zone+'" data-midi="'+Math.max(45,Math.min(79,center+off))+'" data-feel="'+feel+'">🎵 «mmm» '+label+' · '+midiName(Math.max(45,Math.min(79,center+off)))+'</button>';
+  return '<div class="visualbox"><h4>El mapa: dónde está cada resonador</h4>'
+  +'<p>Las cuerdas vocales producen un zumbido básico; los <strong>resonadores</strong> lo amplifican y le dan color, como la caja de una guitarra. Ubícalos en el cuerpo:</p>'
+  +'<div class="breathstage" style="max-width:360px">'+resonadoresSVG()+'</div>'
   +'<div class="resonlist">'
   +'<div class="resonitem"><span class="ric">👃</span><span><strong>Cavidad nasal y senos paranasales</strong><small>Dan brillo y «punta» al sonido. Se sienten vibrar en la cara, sobre todo en notas medias y agudas. Ojo: resonancia en la cara no es lo mismo que cantar nasal.</small></span></div>'
   +'<div class="resonitem"><span class="ric">👄</span><span><strong>Boca</strong><small>El resonador que más controlas: su forma define las vocales. Vocales claras y boca abierta sin tensión = sonido libre y texto entendible.</small></span></div>'
   +'<div class="resonitem"><span class="ric">🗣️</span><span><strong>Faringe (garganta)</strong><small>El tubo detrás de la boca. Si se aprieta, la voz se estrangula; si se mantiene abierta, como al bostezar suave, el sonido gana cuerpo.</small></span></div>'
   +'<div class="resonitem"><span class="ric">🫁</span><span><strong>Pecho</strong><small>Aporta calidez en las notas graves; se siente vibrar la mano sobre el esternón. Es una sensación de resonancia, no un lugar donde «empujar» la voz.</small></span></div>'
-  +'</div><p>En resumen: <strong>aire</strong> que sale dosificado, <strong>cuerdas vocales</strong> que vibran y <strong>resonadores</strong> que colorean. Coordinar los tres sin esfuerzo es cantar bien.</p></div>';
+  +'</div>'
+  +'<h4>Ejercicio de vibración: «mmm» en distintas alturas</h4>'
+  +'<p>Escucha cada nota de referencia'+(state.voiceProfile?' (adaptadas a tu registro de '+VOICE_TYPES[state.voiceProfile.type].name+')':' (crea tu perfil en «Mi voz» y se adaptarán a tu registro)')+', cántala con un «mmm» suave, labios cerrados y sin empujar, y siente dónde vibra. La zona se ilumina en el mapa.</p>'
+  +'<div class="row" style="flex-wrap:wrap;gap:8px">'
+  +mmm('pecho',-7,'grave','en el pecho: pon la mano sobre el esternón y siente la vibración')
+  +mmm('faringe',-2,'media-grave','en la garganta abierta: cuerpo sin apretar')
+  +mmm('boca',2,'media','en la boca y los labios: el «mmm» cosquillea en los labios')
+  +mmm('nasal',7,'aguda','en la cara y la nariz: ahí está el brillo')
+  +'</div><p data-mmm-status style="text-align:center">Toca una altura para empezar.</p>'
+  +'<p>En resumen: <strong>aire</strong> dosificado, <strong>cuerdas vocales</strong> que vibran y <strong>resonadores</strong> que colorean. Coordinar los tres sin esfuerzo es cantar bien.</p></div>';
+ }
  if(kind==='clavefa')return '<div class="visualbox"><h4>Clave de fa: líneas y espacios</h4>'
   +'<p>El ejemplo principal muestra las <strong>líneas</strong> en clave de fa: <strong>Sol, Si, Re, Fa, La</strong>. Fíjate en los dos puntos de la clave: abrazan la cuarta línea, que es <strong>Fa</strong>. Estas son las notas de los <strong>espacios</strong>: <strong>La, Do, Mi, Sol</strong>. Tócalas y escúchalas en su altura real, más grave que la clave de sol.</p>'
-  +'<div class="staffwrap">'+staffSVG([45,48,52,55],true,'bass')+'</div>'
+  +staffExampleHTML([45,48,52,55],'bass','La · Do · Mi · Sol, los espacios en clave de fa')
   +'<h4>El puente: el Do central en ambas claves</h4>'
   +'<p>El <strong>Do4</strong> se escribe con una línea adicional <em>debajo</em> del pentagrama en clave de sol, y con una línea adicional <em>encima</em> en clave de fa. Es la misma nota: el puente entre las voces agudas y las graves.</p>'
   +'<div class="staffwrap">'+staffSVG([60],true,'treble')+'</div>'
   +'<div class="staffwrap">'+staffSVG([60],true,'bass')+'</div></div>';
- if(kind==='ligadura')return '<div class="visualbox"><h4>Ligadura y síncopa, en el pentagrama</h4>'
-  +'<div class="staffwrap"><svg class="staff" viewBox="0 0 300 118" role="img" aria-label="Dos negras ligadas y una síncopa de corchea, negra y corchea">'
-  +[30,43,56,69,82].map(y=>'<line x1="10" y1="'+y+'" x2="290" y2="'+y+'" class="staffline"/>').join('')
-  +'<ellipse cx="70" cy="69" rx="10" ry="7" transform="rotate(-16 70 69)" fill="#f4f7fb"/><line x1="79" y1="69" x2="79" y2="31" class="stem"/>'
-  +'<ellipse cx="130" cy="69" rx="10" ry="7" transform="rotate(-16 130 69)" fill="#f4f7fb"/><line x1="139" y1="69" x2="139" y2="31" class="stem"/>'
-  +'<path d="M74 84 C92 94 108 94 126 84" fill="none" stroke="#ffe08a" stroke-width="2.6"/>'
-  +'<text x="100" y="110" fill="#ffe08a" font-size="13.5" font-weight="800" text-anchor="middle">ligadura: 1 + 1 = 2 tiempos</text>'
-  +'<ellipse cx="195" cy="69" rx="10" ry="7" transform="rotate(-16 195 69)" fill="#f4f7fb"/><line x1="204" y1="69" x2="204" y2="31" class="stem"/><path d="M204 31 C215 34 217 42 210 50 C214 41 210 38 204 39 Z" fill="#ffe08a"/>'
-  +'<ellipse cx="238" cy="69" rx="10" ry="7" transform="rotate(-16 238 69)" fill="#f4f7fb"/><line x1="247" y1="69" x2="247" y2="31" class="stem"/>'
-  +'<text x="238" y="20" fill="#ffe08a" font-size="17" font-weight="900" text-anchor="middle">&gt;</text>'
-  +'<ellipse cx="275" cy="69" rx="10" ry="7" transform="rotate(-16 275 69)" fill="#f4f7fb"/><line x1="284" y1="69" x2="284" y2="31" class="stem"/><path d="M284 31 C295 34 297 42 290 50 C294 41 290 38 284 39 Z" fill="#ffe08a"/>'
-  +'<text x="238" y="110" fill="#ffe08a" font-size="13.5" font-weight="800" text-anchor="middle">síncopa: el acento cae «entre» tiempos</text>'
-  +'</svg></div>'
-  +'<p>La <strong>ligadura</strong> (el arco dorado) une dos notas de la misma altura en una sola duración. En la <strong>síncopa</strong>, la negra del centro empieza en la segunda mitad del tiempo y cruza al siguiente: por eso el acento se siente desplazado.</p></div>';
+ if(kind==='ligadura')return '<div class="visualbox"><h4>Los tipos de ligadura, para escuchar</h4>'
+  +rhythmExampleHTML('lig1','1 · Prolongación dentro del compás:','dos negras de Sol ligadas suenan como una blanca: 1 + 1 = 2 tiempos, sin volver a atacar la segunda nota.')
+  +rhythmExampleHTML('lig2','2 · Prolongación cruzando la barra:','el Sol del final del primer compás se liga con la blanca del siguiente: un solo sonido que cruza la barra.')
+  +rhythmExampleHTML('lig3','3 · Fraseo o expresión:','el arco abarca notas distintas (Do, Mi, Sol, Mi): no suma duraciones, pide cantarlas en una sola frase, ligadas y con un solo impulso de aire.')
+  +rhythmExampleHTML('lig4','4 · Portamento o glissando:','la línea punteada indica deslizar la voz de Do a Sol sin escalones, como una sirena corta y controlada. Úsalo con intención, no por descuido.')
+  +'</div>';
+ if(kind==='sincopa')return '<div class="visualbox"><h4>Las formas de la síncopa, para escuchar</h4>'
+  +rhythmExampleHTML('sin1','1 · Corchea–negra–corchea:','la negra del centro empieza en la segunda mitad del tiempo y cruza al siguiente: el acento cae «entre» tiempos.')
+  +rhythmExampleHTML('sin2','2 · Ligada cruzando la mitad del compás:','la corchea del tiempo 2 se liga y se sostiene sobre la mitad del compás: el «tres» llega sin ataque nuevo.')
+  +rhythmExampleHTML('sin3','3 · Anticipación:','la nota entra en la última corchea del compás y se sostiene en el «uno» siguiente: empuja la frase, típico en alabanza contemporánea.')
+  +'<p>En los tres ejemplos el acento desplazado va marcado con <strong>&gt;</strong> y suena más fuerte. Subdivide en corcheas por dentro y cada entrada caerá en su sitio.</p></div>';
+ if(kind==='audiacion')return '<div class="tipbox"><h4>💡 ¿Sabías que? Audiación no es audición</h4>'
+  +'<p>La <strong>audición</strong> es oír sonidos reales con los oídos. La <strong>audiación</strong> es otra cosa: escuchar la música <em>por dentro</em>, en tu mente, sin que suene nada fuera, como cuando «oyes» una canción conocida solo de pensarla.</p>'
+  +'<p>Al leer una partitura, la meta es audiación: miras las notas y tu mente ya escucha la melodía antes de cantarla. Se entrena mirando, imaginando el sonido y recién entonces cantando y comprobando.</p></div>';
  if(kind==='piano'){
   const whites=['Do','Re','Mi','Fa','Sol','La','Si','Do'];
   const blacks=[0,1,3,4,5];
@@ -1532,6 +1705,29 @@ function stopBreath(box){
  if(btn)btn.textContent='▶ Practica ahora';
 }
 function bindLessonVisuals(box,lesson){
+ box.querySelectorAll('[data-example]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const midis=btn.dataset.example.split(',').map(Number);
+   const block=btn.closest('.exampleblock');
+   playStaffExample(block?block.querySelector('.staffwrap'):null,midis);
+  });
+ });
+ box.querySelectorAll('[data-rhythm]').forEach(btn=>{
+  btn.addEventListener('click',()=>playRhythm(btn.closest('.exampleblock'),btn.dataset.rhythm));
+ });
+ box.querySelectorAll('[data-mmm]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const midi=Number(btn.dataset.midi);
+   playNote(midi,0,2.4,.5);
+   const visual=btn.closest('.visualbox');
+   if(visual){
+    visual.querySelectorAll('.resonzone').forEach(z=>z.classList.toggle('on',z.dataset.zone===btn.dataset.mmm));
+    const st=visual.querySelector('[data-mmm-status]');
+    if(st)st.innerHTML='🎵 Canta «mmm» en <strong>'+midiName(midi)+'</strong>, suave y sin empujar. Siente la vibración '+btn.dataset.feel+'.';
+   }
+   if(window.franvi&&franvi.express)franvi.express('oreja');
+  });
+ });
  box.querySelectorAll('[data-fig]').forEach(card=>{
   card.addEventListener('click',()=>{
    const beats=Number(card.dataset.beats),rest=card.dataset.rest==='1';
@@ -1603,6 +1799,24 @@ function lessonUnlocked(li,idx){
  if(idx<=0)return true;
  const th=theoryState(),level=THEORY_LEVELS[li];
  return !!(th.done[level.lessons[idx].id]||th.done[level.lessons[idx-1].id]);
+}
+/* Siguiente tema en orden, respetando el desbloqueo progresivo. */
+function sequentialNext(li,idx){
+ const level=THEORY_LEVELS[li];
+ if(idx+1<level.lessons.length)return {li,idx:idx+1,level,lesson:level.lessons[idx+1],locked:!lessonUnlocked(li,idx+1),reason:'Completa esta lección para desbloquear el siguiente tema.'};
+ const next=THEORY_LEVELS[li+1];
+ if(!next)return null;
+ return {li:li+1,idx:0,level:next,lesson:next.lessons[0],locked:!levelUnlocked(li+1),reason:'Aprueba la evaluación de este nivel (70 %) para desbloquear el siguiente.'};
+}
+function nextButtonHTML(li,idx){
+ const nxt=sequentialNext(li,idx);
+ if(!nxt)return '';
+ if(nxt.locked)return '<button class="btn" disabled title="'+nxt.reason+'">🔒 Siguiente: '+nxt.lesson.t+'</button>';
+ return '<button class="btn goldbtn" data-seq-next="'+nxt.li+':'+nxt.idx+'">Siguiente: '+nxt.lesson.t+' →</button>';
+}
+function bindSeqNext(box){
+ const b=box.querySelector('[data-seq-next]');
+ if(b)b.addEventListener('click',()=>{const [li,idx]=b.dataset.seqNext.split(':').map(Number);quizRun=null;openLesson(li,idx);});
 }
 function nextLesson(){
  const th=theoryState();
@@ -1678,8 +1892,12 @@ function renderLesson(box){
   +'<div class="keypoints"><strong>Ideas clave</strong><ul>'+lesson.points.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>'
   +'<div class="row between" style="flex-wrap:wrap;margin-top:14px">'
   +'<span class="small">'+(rec?'✓ Ejercicio completado · mejor puntaje '+rec.best+'/'+rec.total:'Al terminar, responde el ejercicio corto de '+lesson.quiz.length+' preguntas.')+'</span>'
-  +'<button class="btn goldbtn" data-theory-quiz>'+(rec?'↻ Repetir ejercicio':'▶ Hacer el ejercicio')+'</button></div></div>';
+  +'<button class="btn goldbtn" data-theory-quiz>'+(rec?'↻ Repetir ejercicio':'▶ Hacer el ejercicio')+'</button></div>'
+  +'<div class="row" style="flex-wrap:wrap;margin-top:12px"><button class="btn" data-theory-list2>Ver niveles</button>'+nextButtonHTML(theoryView.li,theoryView.idx)+'</div></div>';
  box.querySelector('[data-theory-back]').addEventListener('click',()=>{theoryView={kind:'list'};renderTheory();});
+ const list2=box.querySelector('[data-theory-list2]');
+ if(list2)list2.addEventListener('click',()=>{theoryView={kind:'list'};renderTheory();});
+ bindSeqNext(box);
  const playBtn=box.querySelector('[data-theory-play]');
  if(playBtn)playBtn.addEventListener('click',()=>playStaffExample(box.querySelector('.mainstaff'),lesson.play));
  box.querySelectorAll('.staffwrap').forEach(w=>bindStaffNotes(w,false));
@@ -1699,7 +1917,16 @@ function startExam(li){
  const pool=[];
  level.lessons.forEach(lesson=>lesson.quiz.forEach(q=>pool.push(Object.assign({},q,{from:lesson.t}))));
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
- quizRun={mode:'exam',li,title:'Evaluación · '+level.title,questions:pool.slice(0,10),pos:0,score:0,answered:false};
+ let questions=pool.slice(0,10);
+ if(level.id==='n2'){
+  /* La última pregunta de la evaluación es de ligaduras o síncopas. */
+  const ligSin=pool.filter(q=>q.from==='Pulso, subdivisión y ligadura'||q.from==='La síncopa: el acento desplazado');
+  if(ligSin.length){
+   const last=ligSin[Math.floor(Math.random()*ligSin.length)];
+   questions=pool.filter(q=>q!==last).slice(0,9).concat([last]);
+  }
+ }
+ quizRun={mode:'exam',li,title:'Evaluación · '+level.title,questions,pos:0,score:0,answered:false};
  theoryView={kind:'quiz'};renderTheory();window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderQuiz(box){
@@ -1757,9 +1984,7 @@ function renderQuizResult(box){
   detail='Obtuviste '+score+' de '+total+' en «'+lesson.t+'». La lección quedó marcada como completada'
    +(levelDoneCount(THEORY_LEVELS[quizRun.li])===THEORY_LEVELS[quizRun.li].lessons.length
      ?' y ya desbloqueaste la evaluación de este nivel. 🏅':'.');
-  const nxt=nextLesson();
-  actions=(nxt?'<button class="btn goldbtn" data-result-next>▶ Siguiente lección: '+nxt.lesson.t+'</button>':'')
-   +'<button class="btn" data-result-list>Ver niveles</button>';
+  actions='<button class="btn" data-result-list>Ver niveles</button>'+nextButtonHTML(quizRun.li,quizRun.idx);
  }else{
   const level=THEORY_LEVELS[quizRun.li];
   const passed=score>=Math.ceil(total*0.7);
@@ -1768,7 +1993,8 @@ function renderQuizResult(box){
   headline=passed?'🏅 ¡Nivel aprobado!':'📚 Casi: sigue practicando';
   detail='Obtuviste '+score+' de '+total+' en la evaluación de '+level.title+'. '
    +(passed?'Superaste el 70 % requerido. ¡Felicidades!'+(THEORY_LEVELS[quizRun.li+1]?' Se desbloqueó '+THEORY_LEVELS[quizRun.li+1].title+'. 🔓':' Completaste el último nivel. 🏆'):'Necesitas al menos '+Math.ceil(total*0.7)+' aciertos (70 %). Repasa las lecciones y vuelve a intentarlo: las preguntas se mezclan en cada intento.');
-  actions='<button class="btn goldbtn" data-result-retry>↻ Repetir evaluación</button><button class="btn" data-result-list>Ver niveles</button>';
+  actions='<button class="btn goldbtn" data-result-retry>↻ Repetir evaluación</button><button class="btn" data-result-list>Ver niveles</button>'
+   +(THEORY_LEVELS[quizRun.li+1]?nextButtonHTML(quizRun.li,THEORY_LEVELS[quizRun.li].lessons.length-1):'');
  }
  saveState();renderProgress();if(window.franvi){if(quizRun.mode==='lesson')franvi.lesson();else franvi.exam(score>=Math.ceil(total*0.7));}
  box.innerHTML='<div class="panel" style="text-align:center"><div class="metric" style="font-size:44px">'+score+'/'+total+'</div>'
@@ -1778,8 +2004,7 @@ function renderQuizResult(box){
  if(listBtn)listBtn.addEventListener('click',()=>{quizRun=null;theoryView={kind:'list'};renderTheory();});
  const retryBtn=box.querySelector('[data-result-retry]');
  if(retryBtn)retryBtn.addEventListener('click',()=>startExam(quizRun.li));
- const nextBtn=box.querySelector('[data-result-next]');
- if(nextBtn)nextBtn.addEventListener('click',()=>{const nxt=nextLesson();quizRun=null;if(nxt)openLesson(THEORY_LEVELS.indexOf(nxt.level),nxt.level.lessons.indexOf(nxt.lesson));else{theoryView={kind:'list'};renderTheory();}});
+ bindSeqNext(box);
 }
 
 

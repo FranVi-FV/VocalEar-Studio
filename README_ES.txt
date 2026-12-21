@@ -26,7 +26,7 @@ QUÉ HACE HOY
     (±25 cents) durante 3 segundos completa el ejercicio.
   · Ejercicio guiado: la app elige una nota de tu registro, la escuchas y debes afinarla;
     lleva aciertos/total.
-- Teoría musical: módulo completo por niveles (16 lecciones, 64 preguntas).
+- Teoría musical: módulo completo por niveles (18 lecciones, 75 preguntas).
   · Nivel 1 Fundamentos: sonido y notas, pentagrama y clave de sol, figuras y
     silencios, respiración y emisión.
   · Nivel 2 Lectura y ritmo: clave de fa y líneas adicionales, compases,
@@ -187,3 +187,29 @@ Correcciones del módulo teórico (2026-12-21):
 - Redacción de preguntas coherente con el audio (serie de líneas, cadencia arpegiada, pentagrama visible donde se menciona).
 - Clave de fa con pentagrama real: líneas Sol-Si-Re-Fa-La, espacios La-Do-Mi-Sol y Do central en ambas claves.
 - Auditoría de las 16 lecciones: gráfico para cada concepto visual (espacios, ligadura/síncopa, piano de semitonos, patrón mayor, pentatónica, terceras, orden de armaduras, cuatro tríadas, funciones I-IV-V-I y zonas SATB).
+
+Correcciones de teoría, segunda revisión de FRANCIS (2026-12-21):
+- Nivel 1: espacios en clave de sol con botón «Escucha el ejemplo» y notas
+  tocables iluminadas; silencio de redonda cuelga de la 4.ª línea y el de
+  blanca se sienta sobre la 3.ª línea, señalado en tarjetas y texto.
+- Compás sin saturar figuras/silencios: mención esencial con un ejemplo
+  4/4 en Nivel 1 y desarrollo a profundidad en Nivel 2 (2/4, 3/4, 4/4 y
+  6/8, cada uno con cifra indicadora al inicio, acento audible y gráfico
+  sincronizado).
+- Respiración: torso animado propio azul noche/dorado (pulmones que se
+  expanden, costillas que se abren, diafragma que baja/se aplana y vuelve
+  lentamente), tamaño mayor, sincronizado 4-4-8 sin cambios bruscos.
+- Resonadores en lección propia del Nivel 1 (18 lecciones, 75 preguntas en
+  total): mapa de ubicación en el cuerpo y ejercicio «mmm» en alturas
+  grave/media/aguda adaptadas al perfil vocal, con zona iluminada.
+- Nivel 2: espacios en clave de fa con audio; ligadura en su tema con
+  tipos (prolongación en el compás, cruzando la barra, fraseo y
+  portamento/glissando) y síncopa en tema aparte (corchea-negra-corchea,
+  ligada cruzando la mitad, anticipación), ejemplos auditivos variados con
+  cifra indicadora y pies de imagen sin sobreposición. Fuera el ejemplo
+  Mi-Mi-Sol-Sol. La última pregunta de la evaluación del Nivel 2 es
+  siempre de ligaduras o síncopas.
+- Solfeo: tip «¿Sabías que?» que distingue audiación de audición.
+- Botón «Siguiente» junto a «Ver niveles» al terminar lección/evaluación y
+  en la lección, respetando el desbloqueo progresivo.
+Caché del service worker: vocalear-fv-v12.
