@@ -213,3 +213,54 @@ Correcciones de teoría, segunda revisión de FRANCIS (2026-12-21):
 - Botón «Siguiente» junto a «Ver niveles» al terminar lección/evaluación y
   en la lección, respetando el desbloqueo progresivo.
 Caché del service worker: vocalear-fv-v12.
+
+Auditoría proactiva de teoría, niveles 3 y 4 (2026-12-21, SIN publicar;
+espera el sí de FRANCIS):
+- Nivel 3: piano tocable tecla por tecla (blancas y negras con nombre,
+  Mi-Fa y Si-Do resaltados completos) y alteraciones en pentagrama
+  (Fa-Fa♯-Sol, Si-Si♭-La con Si♭ en su línea); grados con nombre
+  (tónica, subdominante, dominante, sensible) tocables y escala de Sol
+  mayor con su Fa♯; menor armónica, melódica (sube alterada, baja
+  natural) y pentatónicas mayor y menor, cada una con «Escucha el
+  ejemplo»; intervalos completos (segunda, terceras, cuarta, quinta,
+  sexta, séptima, octava; justos vs mayores/menores; melódico vs
+  armónico) con audio arpegiado y junto.
+- Nivel 4: armadura dibujada tras la clave (Sol mayor 1♯, Re mayor 2♯,
+  Fa mayor 1♭) sin repetir la alteración junto a la nota; orden de
+  sostenidos/bemoles tocable con nota enarmónica (Mi♯=Fa, Si♯=Do);
+  relativa menor como sexto grado; tríadas con botón de acorde junto e
+  inversión; cuatriadas Do maj7 / Do7 / Do menor 7 con bemoles en su
+  línea y progresión I-IV-V-I arpegiada audible; segunda voz Mi bajo
+  melodía Sol audible arpegiada y junta.
+- Última pregunta de evaluación: nivel 3 siempre de intervalos, nivel 4
+  siempre de armonía coral (como ligaduras/síncopas en el nivel 2).
+- Etiquetas de notas graves sin sobreposición (altura del pentagrama
+  según la nota más grave). 18 lecciones, 75 preguntas, progreso y
+  desbloqueo intactos.
+Caché del service worker: vocalear-fv-v13 (local, pendiente de publicar).
+
+Correcciones Nivel 3 de FRANCIS + auditoría niveles 3-4 (2026-12-21,
+publicadas juntas):
+- Semitonos: Mi, Fa, Si y Do resaltados en dorado en el piano (ambos
+  pares completos).
+- Patrón de la escala mayor como la imagen de FRANCIS: pentagrama en
+  clave de sol con cifra 4/4, negras ascendentes, nombre bajo cada nota
+  y T/T/st/T/T/T/st entre nota y nota, barra final, notas tocables
+  iluminadas y «Escucha el ejemplo». Ejemplo visual y auditivo de Sol
+  mayor con Fa♯ en la armadura y el mismo patrón señalado.
+- «Los grados de la escala» como tema aparte del Nivel 3: grados 1-8,
+  nombres y funciones (tónica, supertónica, mediante, subdominante,
+  dominante, submediante, sensible), pentagrama y tabla.
+- Menor melódica: explicado que al bajar, baja natural, sin
+  alteraciones; ejemplos visuales y auditivos de todas las menores
+  (natural, armónica, melódica subida y bajada) y pentatónicas mayor
+  de Do y menor de La con botón de ejemplo y notas tocables.
+- Intervalos: tabla gráfica de distancias por grado (mayores, menores
+  y justos, semitonos), ejemplo auditivo de todos los intervalos del
+  tema (segundas a octava, melódicos y armónicos), e intervalos
+  descendentes explicados con ejemplos (misma medida, otra dirección;
+  inversión quinta/cuarta). Corregido: Sol a Do bajando es quinta justa
+  descendente (7 semitonos), no cuarta.
+- Módulo: 19 lecciones, 81 preguntas; progreso previo conservado,
+  botón Siguiente funcionando, sin autoplay.
+Caché del service worker: vocalear-fv-v14.
