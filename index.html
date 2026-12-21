@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#061321">
 <meta name="description" content="VocalEar Studio, de FV | Canto coral, formación y adoración. Entrenamiento auditivo y vocal: afinador en vivo, escalas, acordes y progreso. Voces que se unen, adoración que transforma.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="logo-fv.svg" type="image/jpeg">
+<link rel="icon" href="logo-fv.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo-fv.svg">
 <title>VocalEar Studio · FV</title>
 <style>
@@ -51,6 +51,34 @@ audio{width:100%;margin-top:10px}
 @media(min-width:600px){main{padding-top:26px}.hero{padding:30px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---------- FranVi mini (coach) ---------- */
+[hidden]{display:none!important}
+.lessonrow.locked{opacity:.55;cursor:not-allowed}
+.lessonrow.locked .lock{font-size:16px}
+.staffnote{transition:opacity .15s}
+.staffnote.on .notehead{fill:var(--gold2);filter:drop-shadow(0 0 6px #ffe08a)}
+.staffnote.on .stem{stroke:var(--gold2)}
+.staffnote.on .notelabel{fill:#fff;font-size:16px}
+.staffnote.on .accidental{fill:#fff}
+.criteria{background:#0b2034;border:1px solid #8b7138;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.criteria strong{color:var(--gold2)}
+#exerciseStatus{font-weight:800;color:var(--gold2)}
+#franviCoach{perspective:600px}
+#franviBtn{transform-style:preserve-3d;box-shadow:0 16px 32px #000c,inset 0 3px 8px #ffffff33,inset 0 -10px 18px #000a}
+#franviBtn svg{filter:drop-shadow(0 6px 8px #000a)}
+#franviShow{box-shadow:0 12px 26px #000c,inset 0 2px 6px #ffffff33}
+.fv-eyes{transform-origin:50px 43px;animation:fvBlink 4.6s infinite}
+@keyframes fvBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.fv-head{transform-origin:50px 60px;animation:fvSway 5s ease-in-out infinite}
+@keyframes fvSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg) translateY(-1px)}}
+.fv-arm{transform-origin:66px 78px}
+#franviCoach.gesture .fv-arm{animation:fvWave .55s ease-in-out 3}
+@keyframes fvWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+#franviCoach.talking .fv-mouth{animation:fvTalk .28s ease-in-out 6}
+@keyframes fvTalk{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(1.2px) scaleY(1.5)}}
+.fv-mouth{transform-origin:50px 55px}
+#franviCoach.celebrate #franviBtn{animation:fvTilt .55s ease 2}
+@keyframes fvTilt{0%,100%{transform:rotateY(0)}40%{transform:rotateY(-16deg) rotateX(6deg)}70%{transform:rotateY(14deg)}}
+
 #franviCoach{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:flex-end;gap:8px;max-width:min(92vw,340px);animation:fvIn .5s ease both}
 @keyframes fvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #franviBubble{background:#0d2742;border:1.5px solid var(--gold);color:var(--text);border-radius:16px 16px 4px 16px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 10px 30px #0008;max-width:230px}
@@ -76,7 +104,7 @@ audio{width:100%;margin-top:10px}
 #franviCoach.celebrate .fv-eyes{display:none}
 #franviCoach.thinking .fv-brow-think{display:block}
 #franviCoach.thinking .fv-think-dot{display:block}
-@media (prefers-reduced-motion:reduce){#franviCoach,#franviBubble.pop,#franviBtn svg,#franviCoach.celebrate #franviBtn svg,#franviCoach.encourage #franviBtn svg{animation:none}}
+@media (prefers-reduced-motion:reduce){#franviCoach,#franviBubble.pop,#franviBtn svg,#franviCoach.celebrate #franviBtn svg,#franviCoach.encourage #franviBtn svg,.fv-eyes,.fv-head,#franviCoach.gesture .fv-arm,#franviCoach.talking .fv-mouth,#franviCoach.celebrate #franviBtn{animation:none}}
 </style>
 </head>
 <body>
@@ -124,12 +152,15 @@ audio{width:100%;margin-top:10px}
   <h3 style="margin:8px 0">Adivina y afina la nota</h3>
   <p class="muted">La app elige una nota de tu registro, la escuchas y debes cantarla afinada y estable. Suma aciertos seguidos.</p>
   <div class="row between" style="flex-wrap:wrap"><button class="btn goldbtn" id="exerciseBtn">▶ Nuevo ejercicio</button><strong id="exerciseScore" style="color:var(--gold2)">Aciertos: 0 / 0</strong></div>
+  <div class="criteria" id="exerciseCriteria"><strong>Cómo se cuenta el acierto:</strong> la app elige una nota objetivo y la suena. Aciertas si cantas <strong>esa misma nota</strong> con una desviación máxima de <strong>±25 cents</strong> (la zona verde del medidor) y la <strong>mantienes estable 3 segundos</strong>. La barra siguiente se llena solo mientras estás dentro de la zona; si sales, baja. Al completar los 3 segundos suma 1 acierto; cada ejercicio iniciado suma 1 intento.</div>
+  <p class="small" id="exerciseStatus">Sin ejercicio activo. Pulsa «Nuevo ejercicio».</p>
+  <div class="holdbar"><span id="exerciseHoldBar"></span></div>
   <p class="small" id="exerciseMsg">Pulsa «Nuevo ejercicio» para empezar. Necesitas el micrófono activo para cantar tu respuesta.</p>
  </div>
  <div class="panel"><h3>Consejo vocal</h3><p class="muted">Evita empujar la voz. Mantén una postura cómoda y deja que la respiración apoye la emisión. Canta con una vocal abierta («a» o «u») a volumen cómodo.</p></div>
 </section>
 
-<section id="theory" class="screen"><div class="eyebrow">COMPRENDER LA MÚSICA</div><h1>Teoría musical</h1><p class="muted">Cuatro niveles progresivos: fundamentos, lectura y ritmo, escalas e intervalos, acordes y armonía. Cada lección trae ejemplo en pentagrama, audio y un ejercicio corto; cada nivel cierra con su evaluación. Puedes leer todo en el orden que quieras: la evaluación se desbloquea al completar las lecciones del nivel.</p><div id="theoryApp"></div></section>
+<section id="theory" class="screen"><div class="eyebrow">COMPRENDER LA MÚSICA</div><h1>Teoría musical</h1><p class="muted">Cuatro niveles progresivos: fundamentos, lectura y ritmo, escalas e intervalos, acordes y armonía. Cada lección trae ejemplo en pentagrama, audio y un ejercicio corto. Las lecciones se desbloquean en orden y cada nivel se abre al aprobar la evaluación del nivel anterior (70 %).</p><div id="theoryApp"></div></section>
 
 <section id="ear" class="screen"><div class="eyebrow">EDUCAR EL OÍDO</div><h1>Entrenamiento auditivo</h1><p class="muted">Sesiones cortas de 10 preguntas por nivel: iguales o diferentes, comparación de alturas, notas, intervalos, escalas, memoria melódica, progresiones armónicas y escuchar-y-cantar. Todo con piano en afinación exacta y retroalimentación inmediata.</p><div id="earApp"></div></section>
 
@@ -192,7 +223,7 @@ audio{width:100%;margin-top:10px}
   <audio id="localAudio" controls hidden></audio>
  </div>
 </section>
-<footer><img src="logo-fv.svg" alt="Logo FV" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);object-fit:cover"><br>VocalEar Studio · FV | Canto coral, formación y adoración<br>Voces que se unen, adoración que transforma.<br>Contacto FV: <a href="mailto:francisvieramaonline@gmail.com" style="color:var(--gold2);text-decoration:none">francisvieramaonline@gmail.com</a></footer>
+<footer><img src="logo-fv-completo.svg" alt="Logo FV" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);object-fit:cover"><br>VocalEar Studio · FV | Canto coral, formación y adoración<br>Voces que se unen, adoración que transforma.<br>Contacto FV: <a href="mailto:francisvieramaonline@gmail.com" style="color:var(--gold2);text-decoration:none">francisvieramaonline@gmail.com</a></footer>
 </main>
 <nav>
  <button class="active" data-go="home"><span>⌂</span>Inicio</button>
@@ -203,12 +234,12 @@ audio{width:100%;margin-top:10px}
 </nav>
 <div id="franviCoach">
  <div id="franviBubble" role="status" aria-live="polite"><strong>FRANVI</strong><span id="franviText">¡Hola! Soy FranVi.</span></div>
- <button id="franviBtn" type="button" aria-label="FranVi: tocar para un consejo"><svg viewBox="0 0 100 100" role="img" aria-label="FranVi, tu profesora de música">
-<path d="M50 6 C28 6 20 24 21 44 C22 62 18 78 14 92 L86 92 C82 78 78 62 79 44 C80 24 72 6 50 6Z" fill="#2a1a12"/>
-<path d="M34 92 C36 76 42 68 50 68 C58 68 64 76 66 92Z" fill="#0e2c4c"/>
+ <button id="franviBtn" type="button" aria-label="FranVi: tocar para un consejo"><svg viewBox="0 0 100 100" role="img" aria-label="FranVi, tu profesora de música"><defs><radialGradient id="fvSkin" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#ffe3c2"/><stop offset="55%" stop-color="#f2c49b"/><stop offset="100%" stop-color="#cf8f63"/></radialGradient><linearGradient id="fvHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5a3a22"/><stop offset="45%" stop-color="#2a1a12"/><stop offset="100%" stop-color="#120a06"/></linearGradient><linearGradient id="fvDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d4e79"/><stop offset="100%" stop-color="#07182c"/></linearGradient><radialGradient id="fvMic" cx="35%" cy="30%" r="85%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#b8862e"/><stop offset="100%" stop-color="#5e430f"/></radialGradient><radialGradient id="fvBg" cx="50%" cy="28%" r="85%"><stop offset="0%" stop-color="#1d4e79"/><stop offset="100%" stop-color="#050f1c"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="url(#fvBg)"/><ellipse cx="50" cy="94" rx="30" ry="5" fill="#000" opacity=".45"/><g class="fv-head">
+<path d="M50 6 C28 6 20 24 21 44 C22 62 18 78 14 92 L86 92 C82 78 78 62 79 44 C80 24 72 6 50 6Z" fill="url(#fvHair)"/>
+<path d="M34 92 C36 76 42 68 50 68 C58 68 64 76 66 92Z" fill="url(#fvDress)"/>
 <path d="M42 70 L50 80 L58 70 L54 68 L50 73 L46 68Z" fill="#dfb84f"/>
-<ellipse cx="50" cy="42" rx="19" ry="21" fill="#f2c49b"/>
-<path d="M31 40 C30 22 40 13 50 13 C60 13 70 22 69 40 C66 28 60 24 50 24 C40 24 34 28 31 40Z" fill="#2a1a12"/>
+<path d="M28 30 C24 48 26 66 20 84" stroke="#8a5a30" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M72 30 C76 48 74 66 80 84" stroke="#8a5a30" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><ellipse cx="50" cy="42" rx="19" ry="21" fill="url(#fvSkin)"/><ellipse cx="43" cy="32" rx="7" ry="10" fill="#fff" opacity=".18"/>
+<path d="M31 40 C30 22 40 13 50 13 C60 13 70 22 69 40 C66 28 60 24 50 24 C40 24 34 28 31 40Z" fill="url(#fvHair)"/>
 <circle cx="30" cy="52" r="2.6" fill="#ffe08a"/><circle cx="70" cy="52" r="2.6" fill="#ffe08a"/>
 <g class="fv-eyes"><circle cx="43" cy="43" r="2.4" fill="#241610"/><circle cx="57" cy="43" r="2.4" fill="#241610"/><circle cx="43.8" cy="42.2" r=".8" fill="#fff"/><circle cx="57.8" cy="42.2" r=".8" fill="#fff"/></g>
 <g class="fv-eyes-happy" stroke="#241610" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M39 44 Q43 39 47 44"/><path d="M53 44 Q57 39 61 44"/></g>
@@ -217,13 +248,13 @@ audio{width:100%;margin-top:10px}
 <ellipse cx="38" cy="51" rx="3.4" ry="2.2" fill="#f0a58a" opacity=".65"/><ellipse cx="62" cy="51" rx="3.4" ry="2.2" fill="#f0a58a" opacity=".65"/>
 <path class="fv-mouth" d="M44 54 Q50 59 56 54" stroke="#a34a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 <path class="fv-mouth-big" d="M43 53 Q50 63 57 53 Q50 57 43 53Z" fill="#8c3b2e"/>
-<g transform="rotate(-18 74 74)"><rect x="72" y="70" width="4" height="16" rx="2" fill="#3a4a5a"/><circle cx="74" cy="66" r="6" fill="#1b2c3d" stroke="#dfb84f" stroke-width="1.6"/></g>
+<g class="fv-arm"><g transform="rotate(-18 74 74)"><rect x="72" y="70" width="4" height="16" rx="2" fill="#3a4a5a"/><circle cx="74" cy="66" r="6" fill="url(#fvMic)" stroke="#ffe08a" stroke-width="1.6"/><ellipse cx="71.5" cy="63.5" rx="2" ry="1.4" fill="#fff" opacity=".75"/></g></g>
 <text x="13" y="30" font-size="15" fill="#ffe08a">♪</text>
 <g class="fv-spark" fill="#ffe08a"><path d="M16 52 l1.8 4 4 1.8 -4 1.8 L16 64 l-1.8-4.4 -4-1.8 4-1.8Z"/><path d="M84 34 l1.5 3.4 3.4 1.5 -3.4 1.5 L84 44 l-1.5-3.6 -3.4-1.5 3.4-1.5Z"/><circle cx="24" cy="20" r="1.8"/><circle cx="78" cy="16" r="1.6"/></g>
-<g class="fv-think-dot" fill="#ffe08a"><circle cx="82" cy="26" r="2"/><circle cx="87" cy="19" r="2.8"/></g>
+<g class="fv-think-dot" fill="#ffe08a"><circle cx="82" cy="26" r="2"/><circle cx="87" cy="19" r="2.8"/></g></g>
 </svg><span id="franviHide" role="button" aria-label="Ocultar a FranVi" title="Ocultar">×</span></button>
 </div>
-<button id="franviShow" type="button" aria-label="Mostrar a FranVi" title="Mostrar a FranVi" hidden><svg viewBox="0 0 100 100" role="img" aria-label="FranVi, tu profesora de música">
+<button id="franviShow" type="button" aria-label="Mostrar a FranVi" title="Mostrar a FranVi" hidden><svg viewBox="0 0 100 100" role="img" aria-label="FranVi, tu profesora de música"><circle cx="50" cy="50" r="49" fill="#0a2238"/><g class="fv-head">
 <path d="M50 6 C28 6 20 24 21 44 C22 62 18 78 14 92 L86 92 C82 78 78 62 79 44 C80 24 72 6 50 6Z" fill="#2a1a12"/>
 <path d="M34 92 C36 76 42 68 50 68 C58 68 64 76 66 92Z" fill="#0e2c4c"/>
 <path d="M42 70 L50 80 L58 70 L54 68 L50 73 L46 68Z" fill="#dfb84f"/>
@@ -240,7 +271,7 @@ audio{width:100%;margin-top:10px}
 <g transform="rotate(-18 74 74)"><rect x="72" y="70" width="4" height="16" rx="2" fill="#3a4a5a"/><circle cx="74" cy="66" r="6" fill="#1b2c3d" stroke="#dfb84f" stroke-width="1.6"/></g>
 <text x="13" y="30" font-size="15" fill="#ffe08a">♪</text>
 <g class="fv-spark" fill="#ffe08a"><path d="M16 52 l1.8 4 4 1.8 -4 1.8 L16 64 l-1.8-4.4 -4-1.8 4-1.8Z"/><path d="M84 34 l1.5 3.4 3.4 1.5 -3.4 1.5 L84 44 l-1.5-3.6 -3.4-1.5 3.4-1.5Z"/><circle cx="24" cy="20" r="1.8"/><circle cx="78" cy="16" r="1.6"/></g>
-<g class="fv-think-dot" fill="#ffe08a"><circle cx="82" cy="26" r="2"/><circle cx="87" cy="19" r="2.8"/></g>
+<g class="fv-think-dot" fill="#ffe08a"><circle cx="82" cy="26" r="2"/><circle cx="87" cy="19" r="2.8"/></g></g>
 </svg></button>
 
 
@@ -263,6 +294,8 @@ var PHRASES={
  examRetry:['Casi lo logras. Repasa las lecciones y vuelve: tú puedes.','No te rindas: la evaluación se repite y las preguntas cambian.'],
  note:['¡Nota lograda y estable! Qué bonita afinación.','¡Eso! Voz firme y afinada.','¡Muy bien! Mantuviste el tono como un profesional.'],
  scale:['¡Escala completa cantada! Tu voz ya conoce el camino.','¡Bravo! Escala entera, nota a nota.'],
+ lessonOpen:['¡Nueva lección! Lee con calma; yo te acompaño.','Observa el pentagrama y escucha el ejemplo: ojo y oído juntos.','Vamos paso a paso. Al final hay un ejercicio corto para ti.'],
+ lessonNext:['¡Sigue así! La siguiente pregunta es tuya.','Respira, piensa en lo que leíste y responde.','Vas bien. Confía en tu oído.'],
  sessionGood:['¡Qué buena sesión! Tu oído está en forma.','¡Excelente trabajo hoy!'],
  sessionOk:['Buen trabajo. La constancia es la clave del coro.','Sesión completa: cada práctica suma.'],
  tip:['Tip: inhala expandiendo abdomen y costillas bajas, sin subir los hombros.','Tip: antes de cantar una nota, escúchala en tu mente. Eso es oído interno.','Tip: en la segunda voz, escucha el acorde, no al cantante de al lado.','Tip: las líneas del pentagrama son MI-SOL-SI-RE-FA. Repítelas en ritmo.','Tip: canta más suave que la melodía cuando armonices: acompaña, no compitas.','Tip: una nota afinada se sostiene con aire constante, no con fuerza.','Tip: lee la nota, imagina su sonido y recién entonces cántala.','Tip: practica 5 minutos diarios; la racha vale más que una sesión larga.','Tip: si te pierdes en el coro, vuelve a la melodía y reengancha en la frase siguiente.','Tip: unifica las vocales con tu cuerda: el empaste nace de la pronunciación.']
@@ -272,7 +305,8 @@ function pick(kind){var arr=PHRASES[kind]||PHRASES.tip;var i;do{i=Math.floor(Mat
 function say(kind,mood,ms){
  if(coach.hidden)return;
  text.textContent=pick(kind);
- coach.className=mood||'';
+ coach.className=((mood||'')+' talking gesture').trim();
+ setTimeout(function(){coach.classList.remove('gesture');},1800);
  bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');
  clearTimeout(timer);
  timer=setTimeout(function(){coach.className='';},ms||4200);
@@ -290,6 +324,8 @@ window.franvi={
  start:function(){say('start','encourage');},
  answer:function(ok,streak){if(ok&&streak>=3)say('streak','celebrate');else if(ok)say('correct','celebrate');else say('wrong','encourage');},
  lesson:function(){say('lesson','celebrate',6000);},
+ lessonOpen:function(){say('lessonOpen','thinking',6500);},
+ lessonNext:function(){say('lessonNext','encourage',3800);},
  exam:function(passed){say(passed?'examPass':'examRetry',passed?'celebrate':'encourage',7000);},
  note:function(){say('note','celebrate');},
  scale:function(){say('scale','celebrate',6000);},
@@ -354,16 +390,25 @@ $('resetProgress').addEventListener('click',()=>{
 });
 
 /* ---------- Audio: reproducción ---------- */
-let audioCtx=null;
+let audioCtx=null,masterOut=null;
 function ensureAudio(){
- if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(!audioCtx){
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  /* Salida maestra: ganancia alta para que la referencia se oiga clara
+     en el altavoz del teléfono + compresor para no distorsionar. */
+  const comp=audioCtx.createDynamicsCompressor();
+  comp.threshold.value=-18;comp.knee.value=18;comp.ratio.value=6;
+  comp.attack.value=0.003;comp.release.value=0.18;
+  masterOut=audioCtx.createGain();masterOut.gain.value=1.7;
+  masterOut.connect(comp);comp.connect(audioCtx.destination);
+ }
  if(audioCtx.state==='suspended')audioCtx.resume();
  return audioCtx;
 }
 /* Tono tipo piano suave: fundamental + armónicos con envolvente. */
-function playNote(midi,when=0,dur=1.4,vol=0.22){
+function playNote(midi,when=0,dur=1.4,vol=0.34){
  const ctx=ensureAudio();const t=ctx.currentTime+when;const f=midiFreq(midi);
- const gain=ctx.createGain();gain.connect(ctx.destination);
+ const gain=ctx.createGain();gain.connect(masterOut||ctx.destination);
  gain.gain.setValueAtTime(0,t);
  gain.gain.linearRampToValueAtTime(vol,t+0.02);
  gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
@@ -404,7 +449,7 @@ $('rangeChips').addEventListener('click',e=>{
  $('hint').textContent='Registro '+(currentRange==='grave'?'grave':currentRange==='aguda'?'agudo':'medio')+' seleccionado: el ejercicio guiado usará notas entre '+midiName(lo)+' y '+midiName(hi)+'.';
 });
 $('refBtn').addEventListener('click',()=>{
- playNote(targetMidi(),0,1.8,0.25);
+ playNote(targetMidi(),0,1.8,0.5);
  $('hint').textContent='Escuchas '+midiName(targetMidi())+' ('+midiFreq(targetMidi()).toFixed(1)+' Hz). Ahora cántala tú, sostenida y sin empujar.';
 });
 
@@ -442,7 +487,14 @@ let scalePractice=null; /* {notes:[...],index:n} cuando se canta una escala */
 let earSing=null; /* {midi,hold,done,readyAt} en «Escuchar y cantar» del módulo B */
 let exerciseActive=false;
 
-function resetHold(){holdTime=0;holdDone=false;$('holdBar').style.width='0%';}
+function resetHold(){holdTime=0;holdDone=false;$('holdBar').style.width='0%';const eb=$('exerciseHoldBar');if(eb)eb.style.width='0%';}
+function exerciseFeedback(cents){
+ const st=$('exerciseStatus');if(!st)return;
+ if(!exerciseActive){return;}
+ const abs=Math.abs(cents);
+ st.textContent='Objetivo: '+midiName(targetMidi())+' · Tu desviación: '+(cents>0?'+':'')+cents+' cents · '+(abs<=25?'✅ Dentro de la zona (±25): mantén… '+holdTime.toFixed(1)+' / '+HOLD_TARGET+' s':(cents<0?'⬇ Estás baja: sube un poco hasta entrar en ±25 cents.':'⬆ Estás alta: baja un poco hasta entrar en ±25 cents.'));
+ const eb=$('exerciseHoldBar');if(eb)eb.style.width=Math.min(100,100*holdTime/HOLD_TARGET)+'%';
+}
 function setPitch(freq,dt){
  pitchHistory.push(freq);if(pitchHistory.length>5)pitchHistory.shift();
  const sorted=[...pitchHistory].sort((a,b)=>a-b);
@@ -482,6 +534,7 @@ function setPitch(freq,dt){
   holdTime=Math.max(0,holdTime-dt*1.5);
   $('holdBar').style.width=Math.min(100,100*holdTime/HOLD_TARGET)+'%';
  }
+ exerciseFeedback(centsTarget);
 }
 function onNoteHeld(){
  holdDone=true;touchStreak();
@@ -498,13 +551,13 @@ function onNoteHeld(){
    const next=scalePractice.notes[scalePractice.index];
    targetSel.value=next;refreshTarget();
    $('hint').textContent='✓ Bien. Siguiente nota de la escala: '+midiName(next)+' ('+(scalePractice.index+1)+' de '+scalePractice.notes.length+'). Escúchala si la necesitas y cántala.';
-   playNote(next,0.15,1.2,0.2);
+   playNote(next,0.15,1.2,0.42);
   }
   return;
  }
  if(exerciseActive){
   exerciseActive=false;state.exerciseOk++;saveState();renderProgress();
-  if(window.franvi)franvi.note();$('exerciseMsg').textContent='🎉 ¡Correcto! Afinaste '+midiName(targetMidi())+' y la mantuviste estable. Pulsa «Nuevo ejercicio» para otra nota.';
+  if(window.franvi)franvi.note();$('exerciseMsg').textContent='🎉 ¡Acierto! Cantaste '+midiName(targetMidi())+' dentro de ±25 cents y la mantuviste '+HOLD_TARGET+' segundos. Pulsa «Nuevo ejercicio» para otra nota.';$('exerciseStatus').textContent='✅ Ejercicio logrado: '+midiName(targetMidi())+' estable '+HOLD_TARGET+' s dentro de ±25 cents.';
   $('hint').textContent='🎉 Ejercicio logrado. Tu progreso quedó guardado.';
   return;
  }
@@ -577,8 +630,8 @@ $('exerciseBtn').addEventListener('click',()=>{
  targetSel.value=m;refreshTarget();
  exerciseActive=true;scalePractice=null;
  state.exerciseTotal++;saveState();renderProgress();
- playNote(m,0.1,1.8,0.25);
- $('exerciseMsg').textContent='Escucha la nota y cántala afinada y estable durante '+HOLD_TARGET+' segundos. '+(micStream?'':'Primero activa el micrófono. ')+'Si necesitas oírla otra vez, pulsa «Escuchar '+midiName(m)+'».';
+ playNote(m,0.1,1.8,0.5);
+ $('exerciseMsg').textContent='Nota objetivo: '+midiName(m)+' ('+midiFreq(m).toFixed(1)+' Hz). Escúchala y cántala dentro de ±25 cents, estable durante '+HOLD_TARGET+' segundos. '+(micStream?'':'Primero activa el micrófono. ')+'Si necesitas oírla otra vez, pulsa «Escuchar '+midiName(m)+'».';
  go('tuner');
 });
 </script>
@@ -818,21 +871,49 @@ function staffSVG(midis,labels=true){
   const x=104+i*step,y=yOf(m),d=diatonic(m);
   for(let v=28;v>=d;v-=2){if(v<30)s+='<line x1="'+(x-15)+'" y1="'+(bottomY-(v-E4)*half)+'" x2="'+(x+15)+'" y2="'+(bottomY-(v-E4)*half)+'" class="staffline"/>';}
   for(let v=40;v<=d;v+=2){s+='<line x1="'+(x-15)+'" y1="'+(bottomY-(v-E4)*half)+'" x2="'+(x+15)+'" y2="'+(bottomY-(v-E4)*half)+'" class="staffline"/>';}
-  if(NAMES_EN[((m%12)+12)%12].includes('♯'))s+='<text x="'+(x-24)+'" y="'+(y+6)+'" class="accidental">♯</text>';
+  const acc=NAMES_EN[((m%12)+12)%12].includes('♯')?'<text x="'+(x-24)+'" y="'+(y+6)+'" class="accidental">♯</text>':'';
   const stemDown=d>=34;
+  s+='<g class="staffnote" data-note-idx="'+i+'">'+acc;
   s+='<line x1="'+(stemDown?x-9:x+9)+'" y1="'+y+'" x2="'+(stemDown?x-9:x+9)+'" y2="'+(stemDown?y+42:y-42)+'" class="stem"/>';
   s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" class="notehead"/>';
   if(labels)s+='<text x="'+x+'" y="'+(h-6)+'" class="notelabel">'+NAMES_ES[((m%12)+12)%12]+'</text>';
+  s+='</g>';
  });
  return s+'</svg>';
 }
 
+function playStaffExample(wrap,midis){
+ if(!wrap){playSequence(midis,0.55,1.2);return;}
+ const groups=wrap.querySelectorAll('.staffnote');
+ playSequence(midis,0.55,1.2,(m,i)=>{
+  groups.forEach((g,j)=>g.classList.toggle('on',m!==null&&j===i));
+ });
+}
 let theoryView={kind:'list'};
 let quizRun=null;
 function levelDoneCount(level){const th=theoryState();return level.lessons.filter(l=>th.done[l.id]).length;}
+function levelUnlocked(li){
+ if(li<=0)return true;
+ const th=theoryState(),prev=THEORY_LEVELS[li-1],cur=THEORY_LEVELS[li];
+ if(th.exams[prev.id]&&th.exams[prev.id].passed)return true;
+ /* No quitar acceso a quien ya avanzó antes de esta regla. */
+ if(th.exams[cur.id])return true;
+ return cur.lessons.some(l=>th.done[l.id]);
+}
+function lessonUnlocked(li,idx){
+ if(!levelUnlocked(li))return false;
+ if(idx<=0)return true;
+ const th=theoryState(),level=THEORY_LEVELS[li];
+ return !!(th.done[level.lessons[idx].id]||th.done[level.lessons[idx-1].id]);
+}
 function nextLesson(){
  const th=theoryState();
- for(const level of THEORY_LEVELS)for(const lesson of level.lessons)if(!th.done[lesson.id])return {level,lesson};
+ for(let li=0;li<THEORY_LEVELS.length;li++){
+  if(!levelUnlocked(li))continue;
+  const level=THEORY_LEVELS[li];
+  for(let idx=0;idx<level.lessons.length;idx++)
+   if(!th.done[level.lessons[idx].id]&&lessonUnlocked(li,idx))return {level,lesson:level.lessons[idx]};
+ }
  return null;
 }
 function renderTheory(){
@@ -851,20 +932,24 @@ function renderTheory(){
   +'</div>';
  THEORY_LEVELS.forEach((level,li)=>{
   const done=levelDoneCount(level),exam=th.exams[level.id];
-  const examReady=done===level.lessons.length;
+  const unlocked=levelUnlocked(li);
+  const examReady=unlocked&&done===level.lessons.length;
   html+='<div class="panel"><div class="eyebrow">'+level.title.toUpperCase()+'</div>'
    +'<p class="muted" style="margin:6px 0">'+level.sub+'</p>'
    +'<div class="progressline"><span style="width:'+Math.round(100*done/level.lessons.length)+'%"></span></div>'
+   +(!unlocked?'<p class="small" style="margin:4px 0 8px">🔒 Nivel bloqueado: aprueba la evaluación de '+THEORY_LEVELS[li-1].title+' (70 %) para desbloquearlo.</p>':'')
    +level.lessons.map((lesson,idx)=>{
      const rec=th.done[lesson.id];
-     return '<button class="lessonrow" data-theory-lesson="'+li+':'+idx+'">'
-      +'<span class="dot" style="background:'+(rec?'var(--green)':'var(--gold)')+'"></span>'
-      +'<span class="lessonrow-main"><strong>'+lesson.t+'</strong><small>'+lesson.s+'</small></span>'
-      +'<span class="small">'+(rec?'✓ '+rec.best+'/'+rec.total:'›')+'</span></button>';
+     const open=lessonUnlocked(li,idx);
+     const why=!unlocked?'Bloqueada · aprueba el nivel anterior':(!open?'Bloqueada · completa la lección anterior':'');
+     return '<button class="lessonrow'+(open?'':' locked')+'" data-theory-lesson="'+li+':'+idx+'" '+(open?'':'disabled aria-disabled="true"')+'>'
+      +'<span class="dot" style="background:'+(rec?'var(--green)':open?'var(--gold)':'#5a6b7a')+'"></span>'
+      +'<span class="lessonrow-main"><strong>'+lesson.t+'</strong><small>'+(open?lesson.s:why)+'</small></span>'
+      +'<span class="small">'+(rec?'✓ '+rec.best+'/'+rec.total:open?'›':'<span class="lock">🔒</span>')+'</span></button>';
     }).join('')
    +'<div class="row between" style="flex-wrap:wrap;margin-top:12px">'
    +'<span class="small">'+(exam?(exam.passed?'🏅 Nivel aprobado · mejor: '+exam.best+'/'+exam.total:'Evaluación: mejor '+exam.best+'/'+exam.total+' · aún sin aprobar')
-        :(examReady?'Ya puedes presentar la evaluación del nivel.':'Completa las '+level.lessons.length+' lecciones para desbloquear la evaluación.'))+'</span>'
+        :(examReady?'Ya puedes presentar la evaluación del nivel.':(!unlocked?'🔒 Aprueba el nivel anterior para desbloquear este nivel.':'Completa las '+level.lessons.length+' lecciones para desbloquear la evaluación.')))+'</span>'
    +'<button class="btn '+(examReady?'goldbtn':'')+'" data-theory-exam="'+li+'" '+(examReady?'':'disabled')+'>📝 Evaluación del nivel</button>'
    +'</div></div>';
  });
@@ -876,7 +961,11 @@ function renderTheory(){
  }));
  box.querySelectorAll('[data-theory-exam]').forEach(b=>b.addEventListener('click',()=>startExam(Number(b.dataset.theoryExam))));
 }
-function openLesson(li,idx){if(window.franvi)franvi.start();theoryView={kind:'lesson',li,idx};renderTheory();window.scrollTo({top:0,behavior:'smooth'});}
+function openLesson(li,idx){
+ if(!lessonUnlocked(li,idx)){if(window.franvi)franvi.say('wrong','encourage',5000);return;}
+ if(window.franvi&&franvi.lessonOpen)franvi.lessonOpen();else if(window.franvi)franvi.start();
+ theoryView={kind:'lesson',li,idx};renderTheory();window.scrollTo({top:0,behavior:'smooth'});
+}
 function renderLesson(box){
  const level=THEORY_LEVELS[theoryView.li],lesson=level.lessons[theoryView.idx];
  const rec=theoryState().done[lesson.id];
@@ -893,7 +982,7 @@ function renderLesson(box){
   +'<button class="btn goldbtn" data-theory-quiz>'+(rec?'↻ Repetir ejercicio':'▶ Hacer el ejercicio')+'</button></div></div>';
  box.querySelector('[data-theory-back]').addEventListener('click',()=>{theoryView={kind:'list'};renderTheory();});
  const playBtn=box.querySelector('[data-theory-play]');
- if(playBtn)playBtn.addEventListener('click',()=>playSequence(lesson.play,0.55,1.2));
+ if(playBtn)playBtn.addEventListener('click',()=>playStaffExample(box.querySelector('.staffwrap'),lesson.play));
  box.querySelector('[data-theory-quiz]').addEventListener('click',()=>{
   quizRun={mode:'lesson',li:theoryView.li,idx:theoryView.idx,title:'Ejercicio · '+lesson.t,
    questions:lesson.quiz.map(q=>Object.assign({},q)),pos:0,score:0,answered:false};
@@ -901,6 +990,7 @@ function renderLesson(box){
  });
 }
 function startExam(li){
+ if(!levelUnlocked(li))return;
  if(window.franvi)franvi.start();
  const level=THEORY_LEVELS[li];
  const pool=[];
@@ -926,7 +1016,7 @@ function renderQuiz(box){
   +'<button class="btn goldbtn" data-quiz-next hidden>'+(quizRun.pos+1>=quizRun.questions.length?'Ver resultado →':'Siguiente →')+'</button>'
   +'</div>';
  const playBtn=box.querySelector('[data-quiz-play]');
- if(playBtn)playBtn.addEventListener('click',()=>playSequence(q.play,0.55,1.2));
+ if(playBtn)playBtn.addEventListener('click',()=>playStaffExample(box.querySelector('.staffwrap'),q.play));
  box.querySelectorAll('[data-quiz-opt]').forEach(btn=>btn.addEventListener('click',()=>{
   if(quizRun.answered)return;
   quizRun.answered=true;
@@ -944,6 +1034,7 @@ function renderQuiz(box){
  }));
  box.querySelector('[data-quiz-next]').addEventListener('click',()=>{
   quizRun.pos++;quizRun.answered=false;renderTheory();window.scrollTo({top:0,behavior:'smooth'});
+  if(window.franvi&&franvi.lessonNext&&quizRun.pos<quizRun.questions.length)franvi.lessonNext();
  });
 }
 function renderQuizResult(box){
@@ -968,7 +1059,7 @@ function renderQuizResult(box){
   th.exams[level.id]={score,total,passed:passed||(prev&&prev.passed),best:Math.max(score,prev?prev.best:0)};
   headline=passed?'🏅 ¡Nivel aprobado!':'📚 Casi: sigue practicando';
   detail='Obtuviste '+score+' de '+total+' en la evaluación de '+level.title+'. '
-   +(passed?'Superaste el 70 % requerido. ¡Felicidades!':'Necesitas al menos '+Math.ceil(total*0.7)+' aciertos (70 %). Repasa las lecciones y vuelve a intentarlo: las preguntas se mezclan en cada intento.');
+   +(passed?'Superaste el 70 % requerido. ¡Felicidades!'+(THEORY_LEVELS[quizRun.li+1]?' Se desbloqueó '+THEORY_LEVELS[quizRun.li+1].title+'. 🔓':' Completaste el último nivel. 🏆'):'Necesitas al menos '+Math.ceil(total*0.7)+' aciertos (70 %). Repasa las lecciones y vuelve a intentarlo: las preguntas se mezclan en cada intento.');
   actions='<button class="btn goldbtn" data-result-retry>↻ Repetir evaluación</button><button class="btn" data-result-list>Ver niveles</button>';
  }
  saveState();renderProgress();if(window.franvi){if(quizRun.mode==='lesson')franvi.lesson();else franvi.exam(score>=Math.ceil(total*0.7));}
@@ -1021,7 +1112,7 @@ $('scaleSing').addEventListener('click',()=>{
  scalePractice={notes,index:0};exerciseActive=false;
  targetSel.value=notes[0];refreshTarget();
  go('tuner');
- playNote(notes[0],0.1,1.4,0.22);
+ playNote(notes[0],0.1,1.4,0.42);
  $('hint').textContent='🎼 Cantando la escala nota a nota: empieza con '+midiName(notes[0])+' (1 de '+notes.length+'). '+(micStream?'Cántala afinada y estable.':'Activa el micrófono y cántala afinada y estable.');
  $('scaleMsg').textContent='Práctica en curso en la pantalla de Práctica.';
 });
@@ -1051,7 +1142,7 @@ $('chordArp').addEventListener('click',()=>{
 });
 $('chordPlay').addEventListener('click',()=>{
  const notes=chordNotes($('chordType').value,Number(chordRootSel.value));
- notes.forEach(m=>playNote(m,0,2.2,0.16));
+ notes.forEach(m=>playNote(m,0,2.2,0.24));
  notes.forEach(m=>{const k=$('chordKeys').querySelector('[data-key="'+m+'"]');if(k)k.classList.add('on');});
  setTimeout(()=>highlightKey($('chordKeys'),null),2200);
 });
@@ -1062,7 +1153,7 @@ $('quizBtn').addEventListener('click',()=>{
  quizAnswer=types[Math.floor(Math.random()*types.length)];
  const root=55+Math.floor(Math.random()*10);
  quizAnswered=false;
- chordNotes(quizAnswer,root).forEach((m,i)=>playNote(m,i*0.28,2.0,0.16));
+ chordNotes(quizAnswer,root).forEach((m,i)=>playNote(m,i*0.28,2.0,0.24));
  $('quizMsg').textContent='Escucha… ¿qué tipo de acorde es?';
  $('quizOptions').innerHTML=types.map(t=>'<button class="chip" data-quiz="'+t+'">'+CHORDS[t].name+'</button>').join('');
 });
@@ -1178,7 +1269,7 @@ function earOptions(rng,correct,distractors){
  const options=earShuffle(rng,[correct,...uniq.slice(0,3)]);
  return {options,answer:options.indexOf(correct)};
 }
-function earEv(midi,at,dur,vol){return {midi,at,dur:dur||1.3,vol:vol||0.22};}
+function earEv(midi,at,dur,vol){return {midi,at,dur:dur||1.3,vol:vol||0.36};}
 function makeEarQuestion(type,level,rng,range){
  rng=rng||Math.random;range=range||[55,69];
  const q={type,level,title:EAR_TYPES[type].name,prompt:'',options:[],answer:-1,explain:'',events:[]};
@@ -1456,7 +1547,7 @@ function renderEarQuestion(box){
   box.querySelectorAll('[data-ear-key]').forEach(k=>k.addEventListener('click',()=>{
    if(earAnswered)return;
    const m=Number(k.dataset.earKey);
-   playNote(m,0,1.1,0.22);
+   playNote(m,0,1.1,0.38);
    k.classList.add('on');setTimeout(()=>k.classList.remove('on'),350);
    earPianoInput.push(m);showInput();
    if(earPianoInput.length>=q.sequence.length){

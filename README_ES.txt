@@ -111,3 +111,27 @@ HUECOS CONOCIDOS / IDEAS PARA SEGUIR (a decisión de FRANCIS)
 CONTACTO OFICIAL
 Correo oficial de VocalEar Studio FV: francisvieramaonline@gmail.com
 (visible en el pie de página de la app, con enlace mailto).
+
+CORRECCIONES 2026-12-20 (tras prueba de FRANCIS)
+1. Logotipo oficial FV real (cantante dorada con micrófono) en encabezado,
+   favicon e icono PWA (logo-fv.svg) y logo completo con texto en el pie
+   (logo-fv-completo.svg). Son SVG con la imagen optimizada incrustada,
+   porque el push por conector solo admite texto UTF-8.
+2. Mini FranVi con aspecto 3D animado: gradientes, sombras, brillos,
+   parpadeo, balanceo de cabeza, gesto con el brazo/micrófono y boca que
+   se mueve al hablar.
+3. Teoría con desbloqueo progresivo: lecciones en orden dentro del nivel y
+   cada nivel se abre al aprobar la evaluación del anterior (70 %). El
+   progreso previo se conserva.
+4. Corregido minimizar/mostrar a FranVi (el display:flex pisaba el atributo
+   hidden) y gesticulación durante las lecciones (al abrir, responder y
+   avanzar de pregunta).
+5. Ejemplos auditivos con pentagrama: la nota que suena se ilumina en
+   dorado, sincronizada (lecciones y preguntas con pentagrama).
+6. Volumen de la nota de referencia del afinador mucho más alto: salida
+   maestra con ganancia 1.7 + compresor anti-distorsión; referencia y
+   ejercicio guiado a vol 0.5 (antes 0.25).
+7. Ejercicio guiado con criterio explícito en pantalla: nota objetivo,
+   tolerancia ±25 cents, mantener 3 s, barra de estabilidad propia y
+   estado en vivo (desviación, dentro/fuera de zona, tiempo acumulado).
+Caché del service worker: vocalear-fv-v7.
