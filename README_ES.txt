@@ -4,6 +4,19 @@ Extensión del canal FV | Canto coral, formación y adoración.
 «Voces que se unen, adoración que transforma.»
 
 QUÉ HACE HOY
+- Mi voz: perfil vocal adaptativo (Fase 1). Elige uno de seis registros
+  (soprano, mezzosoprano, contralto, tenor, barítono, bajo) o detecta tu rango
+  real cantando tu nota grave cómoda y tu nota aguda cómoda con el micrófono.
+  El perfil se guarda en el dispositivo y adapta afinador (nota central),
+  ejercicio guiado, escalas (tónica que cabe en tu tesitura), intervalos,
+  melodías, progresiones y escuchar-y-cantar a tu zona cómoda, sin impedir
+  explorar fuera. Cada módulo indica «Adaptado a tu registro».
+- Análisis de interpretación en Mi progreso: precisión de afinación
+  (desviación media en cents), estabilidad (variación y tiempo en zona verde),
+  reconocimiento de notas (oído, teoría y acordes), evolución por día en
+  gráfica SVG propia, racha y recomendación automática de FranVi sobre qué
+  trabajar (zona grave/aguda, estabilidad, reconocimiento o precisión) con
+  enlace al ejercicio sugerido. Datos locales, sin borrar progreso previo.
 - Inicio con ruta de aprendizaje real (según tu práctica), racha de días y reto del día que rota.
 - Práctica / afinador en vivo con micrófono real:
   · Nota objetivo seleccionable (Do3–Sol5) con botones anterior/siguiente y registro vocal (grave/medio/agudo).
