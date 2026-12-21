@@ -105,6 +105,25 @@ audio{width:100%;margin-top:10px}
 #franviCoach.thinking .fv-brow-think{display:block}
 #franviCoach.thinking .fv-think-dot{display:block}
 @media (prefers-reduced-motion:reduce){#franviCoach,#franviBubble.pop,#franviBtn svg,#franviCoach.celebrate #franviBtn svg,#franviCoach.encourage #franviBtn svg,.fv-eyes,.fv-head,#franviCoach.gesture .fv-arm,#franviCoach.talking .fv-mouth,#franviCoach.celebrate #franviBtn{animation:none}}
+
+/* Mini FranVi cómic (opción 2 de FRANCIS): personaje recortado, animado por CSS */
+#franviBtn{width:88px;height:132px;border-radius:18px;border:0;background:transparent;padding:0;box-shadow:none;overflow:visible}
+#franviBtn .franvi-img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 14px #000b);animation:fvFloat 3.2s ease-in-out infinite;transform-origin:50% 92%}
+#franviShow{width:56px;height:84px;border-radius:14px;border:0;background:transparent;padding:0;box-shadow:none}
+#franviShow .franvi-img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 10px #000b)}
+.fv-sparkles{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#franviCoach.celebrate .fv-sparkles{opacity:1;animation:fvSpark 1s ease infinite}
+@keyframes fvSpark{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-50%) translateY(-5px) scale(1.18)}}
+#franviCoach.celebrate #franviBtn .franvi-img{animation:fvJump .55s ease 2}
+#franviCoach.encourage #franviBtn .franvi-img{animation:fvNod .5s ease 2}
+#franviCoach.thinking #franviBtn .franvi-img{animation:fvThink 1.6s ease-in-out infinite}
+@keyframes fvThink{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-2px)}}
+#franviCoach.gesture #franviBtn .franvi-img{animation:fvGesture .55s ease-in-out 3}
+@keyframes fvGesture{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-3px)}}
+#franviCoach.talking #franviBtn .franvi-img{animation:fvBob .3s ease-in-out 6}
+@keyframes fvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px) scale(1.015)}}
+#franviHide{top:-4px;right:-2px;z-index:2}
+@media (prefers-reduced-motion:reduce){#franviBtn .franvi-img,#franviCoach.celebrate .fv-sparkles{animation:none}}
 </style>
 </head>
 <body>
@@ -234,45 +253,9 @@ audio{width:100%;margin-top:10px}
 </nav>
 <div id="franviCoach">
  <div id="franviBubble" role="status" aria-live="polite"><strong>FRANVI</strong><span id="franviText">¡Hola! Soy FranVi.</span></div>
- <button id="franviBtn" type="button" aria-label="FranVi: tocar para un consejo"><svg viewBox="0 0 100 100" role="img" aria-label="FranVi, tu profesora de música"><defs><radialGradient id="fvSkin" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#ffe3c2"/><stop offset="55%" stop-color="#f2c49b"/><stop offset="100%" stop-color="#cf8f63"/></radialGradient><linearGradient id="fvHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5a3a22"/><stop offset="45%" stop-color="#2a1a12"/><stop offset="100%" stop-color="#120a06"/></linearGradient><linearGradient id="fvDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d4e79"/><stop offset="100%" stop-color="#07182c"/></linearGradient><radialGradient id="fvMic" cx="35%" cy="30%" r="85%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#b8862e"/><stop offset="100%" stop-color="#5e430f"/></radialGradient><radialGradient id="fvBg" cx="50%" cy="28%" r="85%"><stop offset="0%" stop-color="#1d4e79"/><stop offset="100%" stop-color="#050f1c"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="url(#fvBg)"/><ellipse cx="50" cy="94" rx="30" ry="5" fill="#000" opacity=".45"/><g class="fv-head">
-<path d="M50 6 C28 6 20 24 21 44 C22 62 18 78 14 92 L86 92 C82 78 78 62 79 44 C80 24 72 6 50 6Z" fill="url(#fvHair)"/>
-<path d="M34 92 C36 76 42 68 50 68 C58 68 64 76 66 92Z" fill="url(#fvDress)"/>
-<path d="M42 70 L50 80 L58 70 L54 68 L50 73 L46 68Z" fill="#dfb84f"/>
-<path d="M28 30 C24 48 26 66 20 84" stroke="#8a5a30" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M72 30 C76 48 74 66 80 84" stroke="#8a5a30" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><ellipse cx="50" cy="42" rx="19" ry="21" fill="url(#fvSkin)"/><ellipse cx="43" cy="32" rx="7" ry="10" fill="#fff" opacity=".18"/>
-<path d="M31 40 C30 22 40 13 50 13 C60 13 70 22 69 40 C66 28 60 24 50 24 C40 24 34 28 31 40Z" fill="url(#fvHair)"/>
-<circle cx="30" cy="52" r="2.6" fill="#ffe08a"/><circle cx="70" cy="52" r="2.6" fill="#ffe08a"/>
-<g class="fv-eyes"><circle cx="43" cy="43" r="2.4" fill="#241610"/><circle cx="57" cy="43" r="2.4" fill="#241610"/><circle cx="43.8" cy="42.2" r=".8" fill="#fff"/><circle cx="57.8" cy="42.2" r=".8" fill="#fff"/></g>
-<g class="fv-eyes-happy" stroke="#241610" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M39 44 Q43 39 47 44"/><path d="M53 44 Q57 39 61 44"/></g>
-<path d="M39 37 Q43 35 47 37" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-<path class="fv-brow-think" d="M53 35 Q57 33 61 36" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-<ellipse cx="38" cy="51" rx="3.4" ry="2.2" fill="#f0a58a" opacity=".65"/><ellipse cx="62" cy="51" rx="3.4" ry="2.2" fill="#f0a58a" opacity=".65"/>
-<path class="fv-mouth" d="M44 54 Q50 59 56 54" stroke="#a34a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-<path class="fv-mouth-big" d="M43 53 Q50 63 57 53 Q50 57 43 53Z" fill="#8c3b2e"/>
-<g class="fv-arm"><g transform="rotate(-18 74 74)"><rect x="72" y="70" width="4" height="16" rx="2" fill="#3a4a5a"/><circle cx="74" cy="66" r="6" fill="url(#fvMic)" stroke="#ffe08a" stroke-width="1.6"/><ellipse cx="71.5" cy="63.5" rx="2" ry="1.4" fill="#fff" opacity=".75"/></g></g>
-<text x="13" y="30" font-size="15" fill="#ffe08a">♪</text>
-<g class="fv-spark" fill="#ffe08a"><path d="M16 52 l1.8 4 4 1.8 -4 1.8 L16 64 l-1.8-4.4 -4-1.8 4-1.8Z"/><path d="M84 34 l1.5 3.4 3.4 1.5 -3.4 1.5 L84 44 l-1.5-3.6 -3.4-1.5 3.4-1.5Z"/><circle cx="24" cy="20" r="1.8"/><circle cx="78" cy="16" r="1.6"/></g>
-<g class="fv-think-dot" fill="#ffe08a"><circle cx="82" cy="26" r="2"/><circle cx="87" cy="19" r="2.8"/></g></g>
-</svg><span id="franviHide" role="button" aria-label="Ocultar a FranVi" title="Ocultar">×</span></button>
+ <button id="franviBtn" type="button" aria-label="FranVi: tocar para un consejo"><img class="franvi-img" src="franvi-mini.svg" alt="FranVi, tu profesora de música"><span class="fv-sparkles" aria-hidden="true">✨🎵✨</span><span id="franviHide" role="button" aria-label="Ocultar a FranVi" title="Ocultar">×</span></button>
 </div>
-<button id="franviShow" type="button" aria-label="Mostrar a FranVi" title="Mostrar a FranVi" hidden><svg viewBox="0 0 100 100" role="img" aria-label="FranVi, tu profesora de música"><circle cx="50" cy="50" r="49" fill="#0a2238"/><g class="fv-head">
-<path d="M50 6 C28 6 20 24 21 44 C22 62 18 78 14 92 L86 92 C82 78 78 62 79 44 C80 24 72 6 50 6Z" fill="#2a1a12"/>
-<path d="M34 92 C36 76 42 68 50 68 C58 68 64 76 66 92Z" fill="#0e2c4c"/>
-<path d="M42 70 L50 80 L58 70 L54 68 L50 73 L46 68Z" fill="#dfb84f"/>
-<ellipse cx="50" cy="42" rx="19" ry="21" fill="#f2c49b"/>
-<path d="M31 40 C30 22 40 13 50 13 C60 13 70 22 69 40 C66 28 60 24 50 24 C40 24 34 28 31 40Z" fill="#2a1a12"/>
-<circle cx="30" cy="52" r="2.6" fill="#ffe08a"/><circle cx="70" cy="52" r="2.6" fill="#ffe08a"/>
-<g class="fv-eyes"><circle cx="43" cy="43" r="2.4" fill="#241610"/><circle cx="57" cy="43" r="2.4" fill="#241610"/><circle cx="43.8" cy="42.2" r=".8" fill="#fff"/><circle cx="57.8" cy="42.2" r=".8" fill="#fff"/></g>
-<g class="fv-eyes-happy" stroke="#241610" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M39 44 Q43 39 47 44"/><path d="M53 44 Q57 39 61 44"/></g>
-<path d="M39 37 Q43 35 47 37" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-<path class="fv-brow-think" d="M53 35 Q57 33 61 36" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-<ellipse cx="38" cy="51" rx="3.4" ry="2.2" fill="#f0a58a" opacity=".65"/><ellipse cx="62" cy="51" rx="3.4" ry="2.2" fill="#f0a58a" opacity=".65"/>
-<path class="fv-mouth" d="M44 54 Q50 59 56 54" stroke="#a34a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-<path class="fv-mouth-big" d="M43 53 Q50 63 57 53 Q50 57 43 53Z" fill="#8c3b2e"/>
-<g transform="rotate(-18 74 74)"><rect x="72" y="70" width="4" height="16" rx="2" fill="#3a4a5a"/><circle cx="74" cy="66" r="6" fill="#1b2c3d" stroke="#dfb84f" stroke-width="1.6"/></g>
-<text x="13" y="30" font-size="15" fill="#ffe08a">♪</text>
-<g class="fv-spark" fill="#ffe08a"><path d="M16 52 l1.8 4 4 1.8 -4 1.8 L16 64 l-1.8-4.4 -4-1.8 4-1.8Z"/><path d="M84 34 l1.5 3.4 3.4 1.5 -3.4 1.5 L84 44 l-1.5-3.6 -3.4-1.5 3.4-1.5Z"/><circle cx="24" cy="20" r="1.8"/><circle cx="78" cy="16" r="1.6"/></g>
-<g class="fv-think-dot" fill="#ffe08a"><circle cx="82" cy="26" r="2"/><circle cx="87" cy="19" r="2.8"/></g></g>
-</svg></button>
+<button id="franviShow" type="button" aria-label="Mostrar a FranVi" title="Mostrar a FranVi" hidden><img class="franvi-img" src="franvi-mini.svg" alt="FranVi, tu profesora de música"></button>
 
 
 <script>

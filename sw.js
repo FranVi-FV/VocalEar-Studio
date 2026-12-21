@@ -1,8 +1,8 @@
 /* VocalEar Studio · FV — service worker
    Estrategia: red primero para el HTML (para recibir actualizaciones),
    caché como respaldo sin conexión. Sube la versión al publicar cambios. */
-const CACHE = 'vocalear-fv-v7';
-const ASSETS = ['./', './index.html', './manifest.json', './logo-fv.svg','./logo-fv-completo.svg'];
+const CACHE = 'vocalear-fv-v8';
+const ASSETS = ['./', './index.html', './manifest.json', './logo-fv.svg','./logo-fv-completo.svg','./franvi-mini.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(

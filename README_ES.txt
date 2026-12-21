@@ -135,3 +135,9 @@ CORRECCIONES 2026-12-20 (tras prueba de FRANCIS)
    tolerancia ±25 cents, mantener 3 s, barra de estabilidad propia y
    estado en vivo (desviación, dentro/fuera de zona, tiempo acumulado).
 Caché del service worker: vocalear-fv-v7.
+Mini FranVi definitiva (elección de FRANCIS): personaje cómic 3D de pie
+(chaqueta negra, blusa verde esmeralda, libro azul con clave de sol dorada,
+mano extendida), recortado con fondo transparente y optimizado a 480 px de
+alto en franvi-mini.svg (WebP incrustado, ~31 KB). Animaciones CSS:
+flotación, saltito y destellos al celebrar, asentimiento al animar,
+balanceo al pensar/dar tips y rebote al hablar. Caché SW vocalear-fv-v8.
