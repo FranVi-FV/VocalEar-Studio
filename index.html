@@ -125,6 +125,23 @@ audio{width:100%;margin-top:10px}
 #franviHide{top:-4px;right:-2px;z-index:2}
 @media (prefers-reduced-motion:reduce){#franviBtn .franvi-img,#franviCoach.celebrate .fv-sparkles{animation:none}}
 
+
+/* Mini FranVi viva: spritesheets de 4 frames + parpadeo/boca sincronizados */
+#franviBtn .franvi-sprite{position:absolute;inset:0;background-repeat:no-repeat;background-size:400% 100%;background-position:0% 50%;filter:drop-shadow(0 10px 14px #000b);transform-origin:50% 92%}
+#franviShow .franvi-sprite{position:absolute;inset:0;background-repeat:no-repeat;background-size:400% 100%;background-position:0% 50%;filter:drop-shadow(0 8px 10px #000b)}
+#franviShow{position:fixed}
+.fv-eyelid{position:absolute;width:11%;height:3.2%;border-radius:50%;background:#f2b98c;opacity:0;transform:translate(-50%,-50%) scaleY(.25);pointer-events:none;z-index:3;transition:opacity .05s,transform .07s}
+.fv-eyelid.left{left:calc(var(--face-x,50%) - 6.2%)}.fv-eyelid.right{left:calc(var(--face-x,50%) + 6.2%)}
+.fv-eyelid{top:var(--eye-y,18.5%)}
+#franviBtn.blinking .fv-eyelid{opacity:.96;transform:translate(-50%,-50%) scaleY(1)}
+.fv-mouth-live{position:absolute;left:var(--face-x,50%);top:var(--mouth-y,24.5%);width:10%;height:3.6%;border-radius:50%;background:radial-gradient(ellipse at center,#7c1d2b 0 45%,#c94f5e 72%,transparent 76%);opacity:0;transform:translate(-50%,-50%) scale(.55,.35);pointer-events:none;z-index:3;transition:transform .09s ease,opacity .09s}
+#franviBtn.mouth-open .fv-mouth-live{opacity:.92;transform:translate(-50%,-50%) scale(1,1.25)}
+#franviBtn.mouth-half .fv-mouth-live{opacity:.75;transform:translate(-50%,-50%) scale(.8,.65)}
+#franviCoach.pointing #franviBtn{animation:fvPoint .5s ease-in-out 3}
+@keyframes fvPoint{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateX(-4px)}}
+#franviCoach.singing .fv-sparkles{opacity:1;animation:fvSpark 1s ease infinite}
+@media (prefers-reduced-motion:reduce){#franviCoach.pointing #franviBtn,#franviCoach.singing .fv-sparkles{animation:none}.fv-eyelid,.fv-mouth-live{display:none}}
+
 /* ---------- Ronda 2: lectura móvil, pentagrama tocable, escalas y acordes ---------- */
 body{font-size:16px}
 .hero p,.muted{font-size:16px;line-height:1.65}
@@ -395,9 +412,9 @@ button.stepchip{cursor:pointer;font:inherit}button.stepchip.on,.pianorow .wk.on,
 </nav>
 <div id="franviCoach">
  <div id="franviBubble" role="status" aria-live="polite"><strong>FRANVI</strong><span id="franviText">¡Hola! Soy FranVi.</span></div>
- <button id="franviBtn" type="button" aria-label="FranVi: tocar para un consejo"><img class="franvi-img" id="franviImg" src="franvi-saluda.svg" alt="FranVi, tu profesora de música"><span class="fv-sparkles" aria-hidden="true">✨🎵✨</span><span id="franviHide" role="button" aria-label="Ocultar a FranVi" title="Ocultar">×</span></button>
+ <button id="franviBtn" type="button" aria-label="FranVi: tocar para saludar y recibir un consejo"><span class="franvi-sprite" id="franviImg" role="img" aria-label="FranVi, tu profesora de música"></span><span class="fv-eyelid left" aria-hidden="true"></span><span class="fv-eyelid right" aria-hidden="true"></span><span class="fv-mouth-live" aria-hidden="true"></span><span class="fv-sparkles" aria-hidden="true">✨🎵✨</span><span id="franviHide" role="button" aria-label="Ocultar a FranVi" title="Ocultar">×</span></button>
 </div>
-<button id="franviShow" type="button" aria-label="Mostrar a FranVi" title="Mostrar a FranVi" hidden><img class="franvi-img" src="franvi-saluda.svg" alt="FranVi, tu profesora de música"></button>
+<button id="franviShow" type="button" aria-label="Mostrar a FranVi" title="Mostrar a FranVi" hidden><span class="franvi-sprite" role="img" aria-label="FranVi, tu profesora de música" style="background-image:url(franvi-anim-saluda.svg)"></span></button>
 
 
 <script>
@@ -430,36 +447,118 @@ var PHRASES={
 };
 var lastIdx={},timer=null,tipIdx=Math.floor(Math.random()*PHRASES.tip.length);
 /* Expresiones reales de FranVi (lámina cómic de FRANCIS): una pose por contexto. */
-var EXPR={presenta:'franvi-presenta.svg',idea:'franvi-idea.svg',escucha:'franvi-escucha.svg',ok:'franvi-ok.svg',celebra:'franvi-celebra.svg',recuerda:'franvi-recuerda.svg',oreja:'franvi-oreja.svg',piensa:'franvi-piensa.svg',error:'franvi-error.svg',estrella:'franvi-estrella.svg',animo:'franvi-animo.svg',saluda:'franvi-saluda.svg'};
-var KIND_EXPR={voice:'saluda',voiceListen:'escucha',voiceDone:'celebra',welcome:'saluda',start:'animo',correct:'ok',streak:'celebra',wrong:'error',lesson:'estrella',examPass:'estrella',examRetry:'animo',note:'celebra',scale:'estrella',lessonOpen:'recuerda',lessonNext:'piensa',sessionGood:'estrella',sessionOk:'ok',tip:'idea'};
-var franviImg=document.getElementById('franviImg'),currentExpr='saluda';
+var EXPR={presenta:'franvi-anim-presenta.svg',idea:'franvi-anim-idea.svg',escucha:'franvi-anim-escucha.svg',ok:'franvi-anim-ok.svg',celebra:'franvi-anim-celebra.svg',recuerda:'franvi-anim-recuerda.svg',oreja:'franvi-anim-oreja.svg',piensa:'franvi-anim-piensa.svg',error:'franvi-anim-error.svg',estrella:'franvi-anim-ok.svg',animo:'franvi-anim-animo.svg',saluda:'franvi-anim-saluda.svg',canta:'franvi-anim-canta.svg'};
+var KIND_EXPR={voice:'saluda',voiceListen:'escucha',voiceDone:'celebra',welcome:'saluda',start:'animo',correct:'ok',streak:'celebra',wrong:'error',lesson:'estrella',examPass:'estrella',examRetry:'animo',note:'celebra',scale:'estrella',lessonOpen:'presenta',lessonNext:'piensa',sessionGood:'estrella',sessionOk:'ok',tip:'idea'};
+var FACE={presenta:[49,18,24],celebra:[50,19,25],piensa:[50,18,24],idea:[49,18,24],ok:[50,18,24],canta:[50,19,25],recuerda:[50,19,25],saluda:[50,18,24],error:[50,19,25],oreja:[50,18,24],animo:[50,18,24],escucha:[57,20,26],estrella:[50,18,24]};
+var EYES_CLOSED={celebra:1,canta:1};
+var franviImg=document.getElementById('franviImg'),franviBtn=document.getElementById('franviBtn'),currentExpr='';
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var animState='idle',frame=0,frameDir=1,frameTimer=null,blinkTimer=null,mouthTimer=null,stateTimer=null,singUntil=0,clickCount=0;
+function visible(){return !coach.hidden&&!document.hidden;}
+function setFrame(i){frame=i;if(franviImg)franviImg.style.backgroundPosition=(i*100/3)+'% 50%';}
+function frameStep(){
+ if(!visible()||reduced){setFrame(0);return;}
+ frame+=frameDir;if(frame>=3){frame=3;frameDir=-1;}if(frame<=0){frame=0;frameDir=1;}setFrame(frame);
+}
+function frameRate(){return animState==='celebrate'?150:animState==='wave'?170:animState==='talking'?150:animState==='singing'?220:animState==='pointing'?190:340;}
+function startFrames(){clearInterval(frameTimer);if(reduced){setFrame(0);return;}frameTimer=setInterval(frameStep,frameRate());}
+function setState(st,ms){
+ animState=st;startFrames();
+ coach.classList.toggle('singing',st==='singing');
+ coach.classList.toggle('pointing',st==='pointing');
+ clearTimeout(stateTimer);
+ if(ms)stateTimer=setTimeout(function(){if(animState===st){animState='idle';coach.classList.remove('singing','pointing');franviBtn.classList.remove('mouth-open','mouth-half');startFrames();}},ms);
+}
 function express(name){
- if(!EXPR[name]||name===currentExpr)return;
- currentExpr=name;
- if(franviImg){franviImg.src=EXPR[name];franviImg.classList.remove('swap');void franviImg.offsetWidth;franviImg.classList.add('swap');}
+ if(!EXPR[name])name='presenta';
+ var changed=name!==currentExpr;currentExpr=name;
+ if(franviImg){franviImg.style.backgroundImage='url('+EXPR[name]+')';}
+ var f=FACE[name]||FACE.presenta;
+ franviBtn.style.setProperty('--face-x',f[0]+'%');franviBtn.style.setProperty('--eye-y',f[1]+'%');franviBtn.style.setProperty('--mouth-y',f[2]+'%');
+ if(changed&&!reduced){franviImg.classList.remove('swap');void franviImg.offsetWidth;franviImg.classList.add('swap');}
+}
+function blinkOnce(){
+ if(!visible()||reduced||EYES_CLOSED[currentExpr])return;
+ franviBtn.classList.add('blinking');
+ setTimeout(function(){franviBtn.classList.remove('blinking');},150);
+}
+function scheduleBlink(){
+ clearTimeout(blinkTimer);
+ blinkTimer=setTimeout(function(){
+  blinkOnce();
+  if(Math.random()<0.22)setTimeout(blinkOnce,320); /* doble parpadeo ocasional, ritmo humano */
+  scheduleBlink();
+ },2400+Math.random()*3000);
+}
+function mouthPulse(ms,strong){
+ if(reduced||!visible())return;
+ franviBtn.classList.remove('mouth-half');franviBtn.classList.add(strong?'mouth-open':'mouth-half');
+ clearTimeout(mouthTimer);
+ mouthTimer=setTimeout(function(){franviBtn.classList.remove('mouth-open','mouth-half');},Math.max(90,ms||180));
+}
+function talkMouth(duration){
+ if(reduced)return;
+ var end=Date.now()+duration;
+ (function step(){
+  if(Date.now()>=end||!visible()){franviBtn.classList.remove('mouth-open','mouth-half');return;}
+  mouthPulse(110+Math.random()*90,Math.random()<0.55);
+  setTimeout(step,130+Math.random()*130);
+ })();
 }
 if('requestIdleCallback' in window)requestIdleCallback(function(){Object.keys(EXPR).forEach(function(k){var i=new Image();i.src=EXPR[k];});});
 function pick(kind){var arr=PHRASES[kind]||PHRASES.tip;var i;do{i=Math.floor(Math.random()*arr.length);}while(arr.length>1&&i===lastIdx[kind]);lastIdx[kind]=i;return arr[i];}
 function say(kind,mood,ms){
  if(coach.hidden)return;
- express(KIND_EXPR[kind]||'presenta');
- text.textContent=pick(kind);
+ var msg=pick(kind);text.textContent=msg;
+ var celebrating=(mood==='celebrate');
+ express(celebrating&&KIND_EXPR[kind]==='ok'?'ok':(KIND_EXPR[kind]||'presenta'));
  coach.className=((mood||'')+' talking gesture').trim();
- setTimeout(function(){coach.classList.remove('gesture');},1800);
+ var talkMs=Math.min(4200,Math.max(1500,msg.length*42));
+ setState(celebrating?'celebrate':(kind==='welcome'?'wave':'talking'),Math.max(talkMs,celebrating?2200:0));
+ talkMouth(talkMs);
  bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');
  clearTimeout(timer);
- timer=setTimeout(function(){coach.className='';},ms||4200);
+ timer=setTimeout(function(){coach.className='';},ms||Math.max(4200,talkMs+900));
+}
+function wave(ms){
+ if(coach.hidden)return;
+ express('saluda');setState('wave',ms||1800);mouthPulse(500,true);
+}
+function point(ms){
+ if(coach.hidden||animState==='celebrate')return;
+ express(Math.random()<0.5?'presenta':'animo');setState('pointing',ms||1600);
+}
+function singNote(delayMs,durMs){
+ if(coach.hidden||reduced)return;
+ setTimeout(function(){
+  if(!visible()||animState==='celebrate'||animState==='talking')return;
+  express('canta');singUntil=Date.now()+Math.max(500,durMs||700);
+  setState('singing',Math.max(650,(durMs||700)+250));
+  mouthPulse(Math.min(620,Math.max(220,(durMs||700)*0.72)),true);
+ },Math.max(0,delayMs||0));
 }
 function hiddenPref(){try{return localStorage.getItem(KEY)==='hidden';}catch(e){return false;}}
-function setHidden(h){coach.hidden=h;showBtn.hidden=!h;try{localStorage.setItem(KEY,h?'hidden':'shown');}catch(e){}}
-document.getElementById('franviHide').addEventListener('click',function(e){e.stopPropagation();express('saluda');text.textContent='¡Nos vemos! Tócame cuando quieras seguir.';setTimeout(function(){setHidden(true);},650);});
-showBtn.addEventListener('click',function(){setHidden(false);currentExpr='';express('saluda');say('welcome','encourage');});
-document.getElementById('franviBtn').addEventListener('click',function(){text.textContent=PHRASES.tip[tipIdx++%PHRASES.tip.length];express('idea');coach.className='thinking';bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');clearTimeout(timer);timer=setTimeout(function(){coach.className='';},6000);});
+function setHidden(h){coach.hidden=h;showBtn.hidden=!h;try{localStorage.setItem(KEY,h?'hidden':'shown');}catch(e){}if(h){clearInterval(frameTimer);clearTimeout(blinkTimer);}else{startFrames();scheduleBlink();}}
+document.getElementById('franviHide').addEventListener('click',function(e){e.stopPropagation();wave(650);text.textContent='¡Nos vemos! Tócame cuando quieras seguir.';talkMouth(650);setTimeout(function(){setHidden(true);},650);});
+showBtn.addEventListener('click',function(){setHidden(false);say('welcome','encourage');});
+franviBtn.addEventListener('click',function(){
+ clickCount++;
+ if(clickCount%3===1){wave(1600);text.textContent='¡Hola! Soy FranVi. ¿Seguimos entrenando?';talkMouth(1500);}
+ else{text.textContent=PHRASES.tip[tipIdx++%PHRASES.tip.length];express('idea');setState('talking',2600);talkMouth(2400);}
+ coach.className='thinking talking';bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');
+ clearTimeout(timer);timer=setTimeout(function(){coach.className='';},6000);
+});
+document.addEventListener('visibilitychange',function(){if(document.hidden){clearInterval(frameTimer);}else if(!coach.hidden){startFrames();scheduleBlink();}});
+express('saluda');startFrames();scheduleBlink();
 if(hiddenPref())setHidden(true);else say('welcome','encourage',7000);
-setInterval(function(){var home=document.getElementById('home');if(home&&home.classList.contains('active')&&!coach.hidden)say('tip','thinking',7000);},60000);
+setInterval(function(){var home=document.getElementById('home');if(home&&home.classList.contains('active')&&visible())say('tip','thinking',7000);},60000);
 window.franvi={
  say:say,
  express:express,
+ wave:wave,
+ point:point,
+ singNote:singNote,
+ celebrate:function(){express('celebra');setState('celebrate',2400);mouthPulse(700,true);},
  listen:function(){express('escucha');},
  nav:function(id){
   if(id==='home'){say('tip','thinking',7000);}
@@ -473,7 +572,7 @@ window.franvi={
  start:function(){say('start','encourage');},
  answer:function(ok,streak){if(ok&&streak>=3)say('streak','celebrate');else if(ok)say('correct','celebrate');else say('wrong','encourage');},
  lesson:function(){say('lesson','celebrate',6000);},
- lessonOpen:function(){say('lessonOpen','thinking',6500);},
+ lessonOpen:function(){say('lessonOpen','thinking',6500);setTimeout(function(){point(1800);},900);},
  lessonNext:function(){say('lessonNext','encourage',3800);},
  exam:function(passed){say(passed?'examPass':'examRetry',passed?'celebrate':'encourage',7000);},
  note:function(){say('note','celebrate');},
@@ -838,6 +937,7 @@ function ensureAudio(){
 }
 /* Tono tipo piano suave: fundamental + armónicos con envolvente. */
 function playNote(midi,when=0,dur=1.4,vol=0.34){
+ if(window.franvi&&franvi.singNote)franvi.singNote(when*1000,dur*1000);
  const ctx=ensureAudio();const t=ctx.currentTime+when;const f=midiFreq(midi);
  const gain=ctx.createGain();gain.connect(masterOut||ctx.destination);
  gain.gain.setValueAtTime(0,t);
@@ -1436,6 +1536,7 @@ function staffSVG(midis,labels=true,clef='treble',opts){
 }
 
 function playStaffExample(wrap,midis){
+ if(window.franvi&&franvi.point)franvi.point(1500);
  if(!wrap){playSequence(midis,0.55,1.2);return;}
  const groups=[...wrap.querySelectorAll('.staffnote')];
  const sameLen=groups.length===midis.length;
@@ -1457,6 +1558,7 @@ function bindStaffNotes(wrap,locked){
     return;
    }
    const m=Number(g.dataset.midi);
+   if(window.franvi&&franvi.point)franvi.point(900);
    playNote(m,0,1.4,0.46);
    wrap.querySelectorAll('.staffnote').forEach(x=>x.classList.toggle('on',x===g));
    setTimeout(()=>g.classList.remove('on'),750);

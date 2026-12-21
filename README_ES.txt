@@ -290,3 +290,5 @@ Correcciones de teoría niveles 1-4 de FRANCIS (2026-12-21):
 - Módulo: 20 lecciones, 85 preguntas; progreso previo conservado,
   botón Siguiente, sin autoplay.
 Caché del service worker: vocalear-fv-v15.
+
+Mini FranVi viva (2026-12-21): spritesheets de 4 frames por expresión (material de FRANCIS), parpadeo natural irregular, boca sincronizada al hablar y al cantar con las notas de referencia, saludo con el brazo, celebración al completar ejercicios, pose de señalar en lecciones/pentagrama y respuesta al toque. Respeta prefers-reduced-motion y pausa al minimizar/ocultar la pestaña.
