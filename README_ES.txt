@@ -318,3 +318,10 @@ ACTUALIZACIÓN 2026-12-21 — Tips, Mi voz y zona docente
   Mi voz, recomienda en qué trabajar y registra el resultado en Mi
   progreso. Sin partitura no verifica la nota escrita de cada frase.
 - Caché del service worker: vocalear-fv-v19.
+
+Calentamiento guiado por registro (2026-12-21)
+- Nueva sección «Calentamiento» en Inicio, guiada por Mini FranVi.
+- Rutina exprés (unos 3 min) y completa (8–10 min): respiración con metrónomo y cuenta regresiva de 3 s, resonancia con «mmm», sirena suave, escala de 5 notas, arpegios, vocales unificadas y frase corta de alabanza.
+- Todas las notas dentro de la zona cómoda de «Mi voz» (o rango medio seguro sin perfil), transponiendo poco a poco sin tocar extremos. Referencia audible, detección en vivo nota a nota (±35 cents, 0,9 s), avance automático y opción de saltar nota o ejercicio.
+- Seguridad vocal visible: volumen moderado, parar si duele.
+- Registro en Mi progreso: sesiones, racha de calentamiento, precisión/estabilidad y recomendación de FranVi si lleva 3+ días sin calentar.

@@ -252,6 +252,15 @@ button.stepchip{cursor:pointer;font:inherit}button.stepchip.on,.pianorow .wk.on,
 .pianorow button.wk{border:0;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion:reduce){.breathstage .lung{animation:none}.breathstage .lung,.breathstage .ribs,.breathstage .diaphragm,.breathstage .abdomen{transition:none}}
 
+/* ---------- Calentamiento guiado ---------- */
+.warmuproutines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}
+.warmuproutine{background:linear-gradient(145deg,#102940,#091a2a);border:1px solid #8b7138;border-radius:17px;padding:16px;color:var(--text);text-align:left;cursor:pointer;font:inherit}
+.warmuproutine strong{display:block;font-size:18px;color:var(--gold2)}
+.warmuproutine small{display:block;color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:5px}
+.warmupcount{font-size:64px;font-weight:900;text-align:center;color:var(--gold2);line-height:1.1;min-height:76px}
+.warmupphase{text-align:center;font-size:22px;font-weight:850;color:var(--gold2);min-height:32px}
+@media(max-width:600px){.warmuproutines{grid-template-columns:1fr}}
+
 /* ---------- Zona docente: repertorio cristiano local ---------- */
 .teacherform label{display:block;font-weight:800;color:var(--gold2);margin:14px 0 4px;font-size:15px}
 .teacherform input[type=text],.teacherform textarea,.teacherform select{width:100%;background:#102940;color:var(--text);border:1px solid #36536b;border-radius:11px;padding:12px;font:inherit;font-size:16px;margin:4px 0}
@@ -273,6 +282,7 @@ button.stepchip{cursor:pointer;font:inherit}button.stepchip.on,.pianorow .wk.on,
  <div class="sectionhead"><h2>Tu entrenamiento</h2><span class="small">MÓDULOS</span></div>
  <div class="cards">
   <button class="card gold" data-go="voice"><div class="ico">🎤</div><strong>Mi voz</strong><small id="homeVoiceSummary">Crea tu perfil vocal y adapta cada ejercicio a tu registro.</small></button>
+  <button class="card gold" data-go="warmup"><div class="ico">🌅</div><strong>Calentamiento</strong><small id="homeWarmupSummary">Vocalización guiada por FranVi, adaptada a tu registro.</small></button>
   <button class="card green" data-go="tuner"><div class="ico">🎙️</div><strong>Afinación en vivo</strong><small>Practica notas y estabilidad vocal con tu micrófono.</small></button>
   <button class="card blue" data-go="theory"><div class="ico">📖</div><strong>Teoría musical</strong><small>Cuatro niveles con ejercicios y evaluaciones.</small></button>
   <button class="card gold" data-go="ear"><div class="ico">👂</div><strong>Entrenamiento auditivo</strong><small>Notas, intervalos, melodías y progresiones de oído.</small></button>
@@ -282,6 +292,46 @@ button.stepchip{cursor:pointer;font:inherit}button.stepchip.on,.pianorow .wk.on,
   <button class="card" data-go="teacher"><div class="ico">🛠️</div><strong>Zona docente</strong><small>Repertorio cristiano, pistas y práctica por voz.</small></button>
  </div>
  <div class="panel"><div class="eyebrow">RETO DEL DÍA</div><h3 style="margin:8px 0" id="dailyTitle">Canta una nota estable</h3><p class="muted" id="dailyText">Respira con comodidad, escucha la referencia e intenta mantener el tono durante unos segundos.</p><button class="btn goldbtn" id="dailyBtn">Comenzar reto →</button></div>
+</section>
+
+<section id="warmup" class="screen"><div class="eyebrow">ANTES DE CANTAR · VOCALIZACIÓN GUIADA</div><h1>Calentamiento</h1>
+ <p class="muted">FranVi te guía paso a paso para despertar la voz sin forzarla: respiración, sirenas suaves, resonancia con «mmm», escalas de 5 notas, arpegios, vocales unificadas y una frase corta de alabanza. Todas las notas viven dentro de tu zona cómoda de «Mi voz» y suben poco a poco, sin tocar extremos.</p>
+ <div class="adapted-note" data-adapt-note></div>
+ <div class="storagebox">🛡️ <strong>Seguridad vocal:</strong> canta a volumen moderado, como hablando cantado. Si algo duele, pica o raspa, detente: calentar nunca debe doler. Si estás ronco o enfermo, descansa la voz y salta el calentamiento de hoy.</div>
+ <div class="panel" id="warmupHome">
+  <div class="eyebrow">ELIGE TU RUTINA</div>
+  <p class="small" id="warmupLast">Todavía no registras un calentamiento. Empieza hoy con la rutina exprés.</p>
+  <div class="warmuproutines">
+   <button type="button" class="warmuproutine" data-warmup-start="expres"><strong>⚡ Exprés · unos 3 min</strong><small>Para antes del ensayo o el servicio: respiración, «mmm», sirena suave, escala de 5 notas, arpegio, vocales y frase corta.</small></button>
+   <button type="button" class="warmuproutine" data-warmup-start="completa"><strong>🌅 Completa · 8–10 min</strong><small>La rutina entera con más repeticiones y transposiciones suaves dentro de tu tesitura. Ideal para tu práctica diaria.</small></button>
+  </div>
+  <p class="small">Necesitas el micrófono para que FranVi escuche cada nota. Usa auriculares si puedes, para que la referencia no entre por el micrófono. Puedes saltar cualquier ejercicio.</p>
+ </div>
+ <div class="panel" id="warmupBox" hidden>
+  <div class="row between" style="flex-wrap:wrap"><div class="eyebrow" id="warmupRoutineName">CALENTAMIENTO</div><strong id="warmupProgress" style="color:var(--gold2)"></strong></div>
+  <div class="progressline"><span id="warmupBar" style="width:0%"></span></div>
+  <h2 id="warmupTitle" style="margin:10px 0 4px">Prepárate</h2>
+  <p class="muted" id="warmupWhy"></p>
+  <div class="warmupphase" id="warmupPhase"></div>
+  <div class="warmupcount" id="warmupCount"></div>
+  <div class="scalesteps" id="warmupSteps"></div>
+  <div class="row between" style="flex-wrap:wrap;align-items:flex-end">
+   <div><div class="small">NOTA QUE DEBES CANTAR</div><div class="scaletarget" id="warmupTarget">—</div><div class="small" id="warmupTargetInfo"></div></div>
+   <div style="text-align:right"><div class="small">TU VOZ</div><div style="font-size:24px;font-weight:850" id="warmupDetected">—</div><div class="small" id="warmupCents">— cents</div></div>
+  </div>
+  <div class="meter"><div class="zone"></div><div class="center"></div><div class="needle" id="warmupNeedle"></div></div>
+  <div class="meterlabels"><span>−50 cents · baja</span><span>objetivo</span><span>alta · +50 cents</span></div>
+  <div class="criteria" style="margin:12px 0"><strong>Cómo avanzas:</strong> escucha la referencia y canta cada nota dentro de <strong>±35 cents</strong> manteniéndola <strong>0,9 segundos</strong>. En calentamiento buscamos comodidad, no perfección: volumen moderado y sin empujar.</div>
+  <div class="holdbar"><span id="warmupHoldBar"></span></div>
+  <p class="small" id="warmupMsg" style="font-weight:700;color:var(--gold2)"></p>
+  <div class="row" style="flex-wrap:wrap">
+   <button class="btn primary" id="warmupMicBtn">🎙 Activar micrófono</button>
+   <button class="btn" id="warmupRefBtn">🔊 Escuchar referencia</button>
+   <button class="btn" id="warmupSkipNoteBtn">Saltar nota</button>
+   <button class="btn" id="warmupSkipBtn">Saltar ejercicio</button>
+   <button class="btn" id="warmupStopBtn">⏹ Detener</button>
+  </div>
+ </div>
 </section>
 
 <section id="tuner" class="screen">
@@ -529,12 +579,14 @@ var PHRASES={
  voice:['Cuéntame cómo es tu voz y adapto cada ejercicio a tu registro.','Tu tesitura manda: elige tu registro o cántame tus notas cómodas.'],
  voiceListen:['Te escucho. Canta sostenido, cómodo y sin empujar.','Eso, una vocal abierta y tranquila. Estoy midiendo tu nota.'],
  voiceDone:['¡Perfil vocal listo! Ahora cada ejercicio se adapta a tu voz.','¡Ya conozco tu registro! A entrenar en tu zona cómoda.'],
+ warmup:['¡A calentar! Suave, sin empujar: tu voz te lo agradece.','Antes de cantar, despertamos la voz paso a paso.','Respira conmigo y canta cómodo, en tu zona.'],
+ warmupDone:['¡Voz despierta y lista! Ahora sí, a cantar.','¡Calentamiento completo! Tu coro va a notar la diferencia.'],
  tip:['Tip: inhala expandiendo abdomen y costillas bajas, sin subir los hombros.','Tip: antes de cantar una nota, escúchala en tu mente. Eso es oído interno.','Tip: en la segunda voz, escucha el acorde, no al cantante de al lado.','Tip: en clave de sol, las líneas del pentagrama son MI-SOL-SI-RE-FA. En clave de fa son SOL-SI-RE-FA-LA.','Tip: canta más suave que la melodía cuando armonices: acompaña, no compitas.','Tip: una nota afinada se sostiene con aire constante, no con fuerza.','Tip: lee la nota, imagina su sonido y recién entonces cántala.','Tip: practica 5 minutos diarios; la racha vale más que una sesión larga.','Tip: si te pierdes en el coro, vuelve a la melodía y reengancha en la frase siguiente.','Tip: unifica las vocales con tu cuerda: el empaste nace de la pronunciación.']
 };
 var lastIdx={},timer=null,tipIdx=Math.floor(Math.random()*PHRASES.tip.length);
 /* Expresiones reales de FranVi (lámina cómic de FRANCIS): una pose por contexto. */
 var EXPR={presenta:'franvi-anim-presenta.svg',idea:'franvi-anim-idea.svg',escucha:'franvi-anim-escucha.svg',ok:'franvi-anim-ok.svg',celebra:'franvi-anim-celebra.svg',recuerda:'franvi-anim-recuerda.svg',oreja:'franvi-anim-oreja.svg',piensa:'franvi-anim-piensa.svg',error:'franvi-anim-error.svg',estrella:'franvi-anim-ok.svg',animo:'franvi-anim-animo.svg',saluda:'franvi-anim-saluda.svg',canta:'franvi-anim-canta.svg'};
-var KIND_EXPR={voice:'saluda',voiceListen:'escucha',voiceDone:'celebra',welcome:'saluda',start:'animo',correct:'ok',streak:'celebra',wrong:'error',lesson:'estrella',examPass:'estrella',examRetry:'animo',note:'celebra',scale:'estrella',lessonOpen:'presenta',lessonNext:'piensa',sessionGood:'estrella',sessionOk:'ok',tip:'idea'};
+var KIND_EXPR={voice:'saluda',voiceListen:'escucha',voiceDone:'celebra',warmup:'saluda',warmupDone:'celebra',welcome:'saluda',start:'animo',correct:'ok',streak:'celebra',wrong:'error',lesson:'estrella',examPass:'estrella',examRetry:'animo',note:'celebra',scale:'estrella',lessonOpen:'presenta',lessonNext:'piensa',sessionGood:'estrella',sessionOk:'ok',tip:'idea'};
 var franviBtn=document.getElementById('franviBtn'),currentExpr='';
 var layers=[document.getElementById('franviImg'),document.getElementById('franviImgB')],activeLayer=0;
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -662,6 +714,7 @@ window.franvi={
   else if(id==='progress'){express('estrella');}
   else if(id==='voice'){say('voice','encourage',6500);}
   else if(id==='teacher'){express('recuerda');}
+  else if(id==='warmup'){say('warmup','encourage',6500);}
  },
  start:function(){say('start','encourage');},
  answer:function(ok,streak){if(ok&&streak>=3)say('streak','celebrate');else if(ok)say('correct','celebrate');else say('wrong','encourage');},
@@ -674,7 +727,9 @@ window.franvi={
  session:function(pct){say(pct>=70?'sessionGood':'sessionOk',pct>=70?'celebrate':'encourage',7000);},
  voice:function(){say('voice','encourage',6500);},
  voiceListen:function(){say('voiceListen','encourage',6000);},
- voiceDone:function(){say('voiceDone','celebrate',7000);}
+ voiceDone:function(){say('voiceDone','celebrate',7000);},
+ warmup:function(){say('warmup','encourage',6500);},
+ warmupDone:function(){say('warmupDone','celebrate',7000);}
 };
 })();
 </script>
@@ -682,7 +737,7 @@ window.franvi={
 'use strict';
 const $=id=>document.getElementById(id);
 const screens=[...document.querySelectorAll('.screen')];
-function go(id){if(id!=='ear'&&typeof earSing!=='undefined')earSing=null;if(id==='ear'&&typeof renderEar==='function'&&earView==='home')renderEar();screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav [data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});if(window.franvi)franvi.nav(id);}
+function go(id){if(id!=='warmup'&&typeof stopWarmupSession==='function'&&typeof warmupSession!=='undefined'&&warmupSession)stopWarmupSession(false);if(id!=='ear'&&typeof earSing!=='undefined')earSing=null;if(id==='ear'&&typeof renderEar==='function'&&earView==='home')renderEar();screens.forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav [data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});if(window.franvi)franvi.nav(id);}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 
 /* ---------- Notas ---------- */
@@ -696,7 +751,7 @@ let currentRange='media';
 
 /* ---------- Progreso guardado ---------- */
 const STORE_KEY='vocalear-studio-v2';
-let state={voiceProfile:null,analytics:{events:[]},notesHit:0,bestCents:null,exerciseOk:0,exerciseTotal:0,chordOk:0,chordTotal:0,chordStreak:0,chordBestStreak:0,scalesDone:0,theoryRead:[],theory:{done:{},exams:{},correct:0,answered:0},ear:{sessions:0,correct:0,total:0,bestStreak:0,byType:{},levels:{}},lastDay:null,streak:0};
+let state={voiceProfile:null,warmup:{sessions:0,lastDay:null,lastAt:null,streak:0,totalNotes:0},analytics:{events:[]},notesHit:0,bestCents:null,exerciseOk:0,exerciseTotal:0,chordOk:0,chordTotal:0,chordStreak:0,chordBestStreak:0,scalesDone:0,theoryRead:[],theory:{done:{},exams:{},correct:0,answered:0},ear:{sessions:0,correct:0,total:0,bestStreak:0,byType:{},levels:{}},lastDay:null,streak:0};
 try{const saved=JSON.parse(localStorage.getItem(STORE_KEY));if(saved&&typeof saved==='object')state=Object.assign(state,saved);}catch(e){}
 function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
 function touchStreak(){
@@ -818,6 +873,7 @@ function sampleAttempt(cents){
  if(!currentAttempt||Math.abs(cents)>120)return;
  if(typeof earSing!=='undefined'&&earSing&&Date.now()<earSing.readyAt)return;
  if(typeof scalePractice!=='undefined'&&scalePractice&&Date.now()<(scalePractice.readyAt||0))return;
+ if(typeof warmupSession!=='undefined'&&warmupSession&&Date.now()<(warmupSession.readyAt||0))return;
  currentAttempt.samples.push(cents);
  if(currentAttempt.samples.length>240)currentAttempt.samples.shift();
 }
@@ -893,6 +949,7 @@ function applyVoiceProfile(announce){
   scaleRootSel.value=scaleRootForProfile(p,maxStep);
   if(typeof renderScale==='function')renderScale();
  }
+ if(typeof renderWarmupHome==='function')renderWarmupHome();
  if(announce&&window.franvi&&franvi.voiceDone)franvi.voiceDone();
 }
 function setVoiceProfile(type,source,low,high){
@@ -1015,15 +1072,19 @@ function renderAnalytics(){
    +'</svg></div>';
  }
  const rec2=analyzeAnalytics(ev,rec,p);
+ const wu=(state.warmup&&typeof state.warmup==='object')?state.warmup:{sessions:0,lastAt:null,streak:0};
+ const wuDays=wu.lastAt?Math.floor((Date.now()-wu.lastAt)/86400000):null;
+ const wuStale=p&&(!wu.lastAt||wuDays>=3);
+ const wuBox='<div class="metricbox"><div class="label">🌅 Calentamiento</div><div class="value">'+(wu.sessions||0)+'</div><div class="label">'+(wu.lastAt?('Sesiones guiadas · racha de calentamiento: '+(wu.streak||0)+((wu.streak===1)?' día':' días')+' · último '+(wuDays===0?'hoy':wuDays===1?'ayer':'hace '+wuDays+' días')+'.'):'Todavía sin calentar: la rutina exprés toma unos 3 minutos.')+'</div></div>';
+ const wuReco=wuStale?'<div class="adapted-note">🌅 <strong>FranVi: '+(wu.lastAt?'llevas '+wuDays+' días sin calentar.':'aún no has calentado conmigo.')+'</strong> Antes de cantar, despierta la voz con la rutina exprés adaptada a tu registro: unos 3 minutos y sin forzar. <button type="button" data-reco-go="warmup">Calentar ahora →</button></div>':'';
  box.innerHTML='<div class="metricgrid">'
   +'<div class="metricbox"><div class="label">🎯 Precisión de afinación</div><div class="value">'+(ev.length?'±'+Math.round(avg('centsAbsMean'))+'¢':'—')+'</div><div class="label">'+(ev.length?ev.length+' ejercicios cantados analizados':'Canta en el afinador, escalas o ejercicio guiado.')+'</div></div>'
   +'<div class="metricbox"><div class="label">〰️ Estabilidad</div><div class="value">'+(ev.length?Math.round(avg('stability'))+'%':'—')+'</div><div class="label">'+(ev.length?'Tiempo medio en zona verde: '+Math.round(avg('inZonePct'))+'%':'Se medirá al sostener notas.')+'</div></div>'
   +'<div class="metricbox"><div class="label">👂 Reconocimiento de notas</div><div class="value">'+(rec.total?rec.pct+'%':'—')+'</div><div class="label">'+(rec.total?rec.ok+'/'+rec.total+' aciertos en oído, teoría y acordes'+(rec.weakest?' · punto débil: '+rec.weakest:''):'Haz una sesión de entrenamiento auditivo.')+'</div></div>'
   +'<div class="metricbox"><div class="label">📈 Evolución</div><div class="value">'+(delta==null?(ev.length?'En curso':'—'):(delta>=0?'+':'')+delta+' pts')+'</div><div class="label">'+(delta==null?'Compara tus últimos ejercicios con los anteriores cuando tengas más práctica.':'Precisión de tus últimos 5 ejercicios frente a los 5 anteriores.')+' 🔥 Racha: '+state.streak+(state.streak===1?' día':' días')+'.</div></div>'
-  +'</div>'+chart
+  +wuBox+'</div>'+chart+wuReco
   +'<div class="adapted-note">💡 <strong>Recomendación de FranVi: '+rec2.title+'.</strong> '+rec2.text+' <button type="button" data-reco-go="'+rec2.go+'">'+rec2.label+'</button></div>';
- const rb=box.querySelector('[data-reco-go]');
- if(rb)rb.addEventListener('click',()=>go(rb.dataset.recoGo));
+ box.querySelectorAll('[data-reco-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.recoGo)));
 }
 
 function renderProgress(){
@@ -1043,12 +1104,12 @@ function renderProgress(){
  renderAnalytics();renderAdaptedNotes();
  $('exerciseScore').textContent='Aciertos: '+state.exerciseOk+' / '+state.exerciseTotal;
  if(state.notesHit||state.chordTotal||thStats.done||earSt.total){
-  $('progressDetail').textContent='Notas estables: '+state.notesHit+' · Ejercicio guiado: '+state.exerciseOk+'/'+state.exerciseTotal+' · Acordes: '+state.chordOk+'/'+state.chordTotal+' · Escalas cantadas: '+state.scalesDone+' · Oído: '+earSt.correct+'/'+earSt.total+' aciertos en '+earSt.sessions+' sesiones (mejor racha '+earSt.bestStreak+') · Teoría: '+thStats.done+'/'+thStats.total+' lecciones, '+thStats.examsPassed+'/'+thStats.levels+' niveles aprobados. Todo se guarda solo en este dispositivo.';
+  $('progressDetail').textContent='Notas estables: '+state.notesHit+' · Ejercicio guiado: '+state.exerciseOk+'/'+state.exerciseTotal+' · Acordes: '+state.chordOk+'/'+state.chordTotal+' · Escalas cantadas: '+state.scalesDone+' · Calentamientos: '+((state.warmup&&state.warmup.sessions)||0)+' · Oído: '+earSt.correct+'/'+earSt.total+' aciertos en '+earSt.sessions+' sesiones (mejor racha '+earSt.bestStreak+') · Teoría: '+thStats.done+'/'+thStats.total+' lecciones, '+thStats.examsPassed+'/'+thStats.levels+' niveles aprobados. Todo se guarda solo en este dispositivo.';
  }
 }
 $('resetProgress').addEventListener('click',()=>{
  if(!confirm('¿Seguro que quieres borrar tu progreso guardado en este dispositivo?'))return;
- const keptProfile=state.voiceProfile;state={voiceProfile:keptProfile,analytics:{events:[]},notesHit:0,bestCents:null,exerciseOk:0,exerciseTotal:0,chordOk:0,chordTotal:0,chordStreak:0,chordBestStreak:0,scalesDone:0,theoryRead:[],theory:{done:{},exams:{},correct:0,answered:0},ear:{sessions:0,correct:0,total:0,bestStreak:0,byType:{},levels:{}},lastDay:null,streak:0};
+ const keptProfile=state.voiceProfile;state={voiceProfile:keptProfile,warmup:{sessions:0,lastDay:null,lastAt:null,streak:0,totalNotes:0},analytics:{events:[]},notesHit:0,bestCents:null,exerciseOk:0,exerciseTotal:0,chordOk:0,chordTotal:0,chordStreak:0,chordBestStreak:0,scalesDone:0,theoryRead:[],theory:{done:{},exams:{},correct:0,answered:0},ear:{sessions:0,correct:0,total:0,bestStreak:0,byType:{},levels:{}},lastDay:null,streak:0};
  saveState();renderProgress();theoryView={kind:'list'};quizRun=null;renderTheory();
  if(typeof renderEar==='function'){earSession=null;earView='home';renderEar();}
  $('progressDetail').textContent='Progreso reiniciado. Activa el micrófono en Práctica y afina tu primera nota.';
@@ -1151,6 +1212,7 @@ let analyser=null,micStream=null,rafId=null,paused=false;
 let pitchHistory=[],smoothedFreq=null,lastUiUpdate=0,lastTickTime=0;
 let holdTime=0,holdDone=false;const HOLD_TARGET=3;
 let scalePractice=null; /* {notes:[...],index:n} cuando se canta una escala */
+let warmupSession=null; /* sesión de calentamiento guiado en curso */
 let earSing=null; /* {midi,hold,done,readyAt} en «Escuchar y cantar» del módulo B */
 let exerciseActive=false;
 
@@ -1186,6 +1248,18 @@ function setPitch(freq,dt){
  $('status').style.color=color;
  $('status').textContent=absC<=10?'¡AFINADA! ✓':inTune?'MUY CERCA · MANTÉN':(centsTarget<0?'BAJA · SUBE UN POCO':'ALTA · BAJA UN POCO');
  if(state.bestCents==null||absC<state.bestCents){state.bestCents=absC;}
+ if(warmupSession&&warmupSession.phase==='singing'){
+  updateWarmupUI(midi,centsTarget);
+  if(Date.now()>=(warmupSession.readyAt||0)){
+   if(Math.abs(centsTarget)<=35)warmupSession.hold+=dt;else warmupSession.hold=Math.max(0,warmupSession.hold-dt*1.5);
+   $('warmupHoldBar').style.width=Math.min(100,100*warmupSession.hold/0.9)+'%';
+   $('warmupMsg').textContent=Math.abs(centsTarget)<=35
+    ?'✅ Ahí, cómodo: mantén… '+warmupSession.hold.toFixed(1)+' / 0,9 s'
+    :(centsTarget<0?'⬇ Un poquito baja: sube suave, sin empujar.':'⬆ Un poquito alta: baja suave, sin empujar.');
+   if(warmupSession.hold>=0.9)completeWarmupNote();
+  }
+  return;
+ }
  if(earSing&&!earSing.done){
   /* Escuchar y cantar: ±35 cents sostenidos ~1,5 s. Se ignora el audio
      mientras suena la nota de referencia (readyAt). */
@@ -1254,6 +1328,7 @@ function clearPitch(){
  $('noteCircle').style.borderColor='rgba(255,255,255,.18)';
  $('status').style.color='';$('status').textContent=micStream?'ESPERANDO VOZ':'MICRÓFONO INACTIVO';
  const sd=$('scaleDetected');if(sd&&scalePractice){sd.textContent='—';$('scaleCents').textContent='esperando tu voz…';$('scaleNeedle').style.left='50%';}
+ const wd=$('warmupDetected');if(wd&&warmupSession&&warmupSession.phase==='singing'){wd.textContent='—';$('warmupCents').textContent='esperando tu voz…';$('warmupNeedle').style.left='50%';}
 }
 function tick(now){
  if(!analyser||paused)return;
@@ -1267,6 +1342,7 @@ function tick(now){
  }else{
   clearPitch();
   if(earSing&&!earSing.done)earSing.hold=Math.max(0,earSing.hold-dt);
+  if(warmupSession&&warmupSession.phase==='singing')warmupSession.hold=Math.max(0,warmupSession.hold-dt);
   holdTime=Math.max(0,holdTime-dt);$('holdBar').style.width=Math.min(100,100*holdTime/HOLD_TARGET)+'%';
   $('hint').textContent='No detecto una voz clara. Acércate al teléfono y canta una vocal sostenida a volumen cómodo.';
  }
@@ -1276,6 +1352,7 @@ function syncMicButtons(){
  const label=micStream?'⏹ Detener micrófono':'🎙 Activar micrófono';
  $('micBtn').textContent=label;
  const sb=$('scaleMicBtn');if(sb)sb.textContent=label;
+ const wb=$('warmupMicBtn');if(wb)wb.textContent=label;
 }
 async function stopMic(){
  if(rafId)cancelAnimationFrame(rafId);rafId=null;
@@ -2684,6 +2761,319 @@ $('scaleStopBtn').addEventListener('click',()=>{
  stopScalePractice();highlightKey($('scaleKeys'),null);
  $('scaleMsg').textContent='Práctica detenida. Escucha la escala completa o vuelve a cantarla nota a nota cuando quieras.';
 });
+
+/* ---------- Calentamiento y vocalización guiada por registro ---------- */
+/* WARMUP-LOGIC-START */
+/* Lógica pura probable en Node: toda nota de la rutina vive dentro de la
+   zona cómoda del perfil (o rango medio seguro sin perfil). */
+function warmupRange(profile){
+ if(profile&&typeof profile.low==='number'&&typeof profile.high==='number'){
+  const span=profile.high-profile.low,pad=span>=17?2:1;
+  return {lo:profile.low+pad,hi:profile.high-pad,center:profile.center};
+ }
+ return {lo:57,hi:69,center:62};
+}
+function warmupRoots(range,pattern,shifts){
+ const mn=Math.min(...pattern),mx=Math.max(...pattern);
+ const base=Math.max(range.lo-mn,Math.min(range.hi-mx,range.center-Math.round((mn+mx)/2)));
+ const roots=[];
+ shifts.forEach(sh=>{
+  const r=base+sh;
+  if(r+mn>=range.lo&&r+mx<=range.hi&&!roots.includes(r))roots.push(r);
+ });
+ return roots.length?roots:[base];
+}
+function warmupPatternNotes(range,pattern,shifts,labels){
+ const notes=[];
+ warmupRoots(range,pattern,shifts).forEach(root=>{
+  pattern.forEach((off,i)=>notes.push({midi:root+off,label:labels?labels[i%labels.length]:null}));
+ });
+ return notes;
+}
+function buildWarmupRoutine(kind,profile){
+ const range=warmupRange(profile);
+ const full=kind==='completa';
+ const clamp=m=>Math.max(range.lo,Math.min(range.hi,m));
+ const c=range.center;
+ const ex=[];
+ ex.push({id:'respiracion',type:'breath',title:'Respiración con metrónomo',syllable:'aire',
+  why:'Despierta el apoyo sin cantar todavía: toma aire expandiendo abdomen y costillas bajas, retenlo y suéltalo con una «s» pareja.',
+  cycles:full?2:1,notes:[]});
+ ex.push({id:'mmm',type:'sing',title:'Resonancia con «mmm»',syllable:'mmm',
+  why:'Labios cerrados y volumen suave: siente la vibración en labios y rostro. Es el arranque más seguro para la voz.',
+  notes:warmupPatternNotes(range,[-2,0,2,0],full?[0,2,-2]:[0],['mmm','mmm','mmm','mmm'])});
+ const sirenLo=clamp(c-(full?5:4)),sirenHi=clamp(c+(full?5:4));
+ ex.push({id:'sirena',type:'sing',title:'Sirena suave',syllable:'uuu',
+  why:'Desliza la voz como una sirena lejana, sin saltos ni empuje: conecta tu zona grave y aguda en un solo gesto.',
+  glide:true,notes:(full?[sirenLo,sirenHi,sirenLo,sirenHi,sirenLo]:[sirenLo,sirenHi,sirenLo]).map(m=>({midi:m,label:'uuu'}))});
+ ex.push({id:'cinco',type:'sing',title:'Escala de 5 notas',syllable:'ma',
+  why:'Sube y baja por grados conjuntos con «ma»: afinación paso a paso y vocal abierta, transponiendo de a poco dentro de tu tesitura.',
+  notes:warmupPatternNotes(range,[0,2,4,5,7,5,4,2,0],full?[0,1,2,-1]:[0,1],['ma','ma','ma','ma','ma','ma','ma','ma','ma'])});
+ ex.push({id:'arpegio',type:'sing',title:'Arpegios suaves',syllable:'mi',
+  why:'Salta por las notas del acorde mayor con «mi»: entrena la puntería de la voz sin salir de tu zona cómoda.',
+  notes:warmupPatternNotes(range,[0,4,7,4,0],full?[0,1,2,-1]:[0,1],['mi','mi','mi','mi','mi'])});
+ const vowelNotes=[];
+ (full?[c,c+2]:[c]).forEach(m=>['a','e','i','o','u'].forEach(v=>vowelNotes.push({midi:clamp(m),label:v})));
+ ex.push({id:'vocales',type:'sing',title:'Vocales unificadas',syllable:'a-e-i-o-u',
+  why:'La misma nota con las cinco vocales, buscando el mismo color: así nace el empaste cuando tu cuerda canta junta.',
+  notes:vowelNotes});
+ ex.push({id:'frase',type:'sing',title:'Frase corta de alabanza',syllable:'A-le-lu-ia',
+  why:'Cierra cantando una frase sencilla con «A-le-lu-ia», suave y con la respiración que trabajaste al inicio.',
+  notes:warmupPatternNotes(range,[0,4,7,9,7,4,2,0],full?[0,1]:[0],['A','le','lu','ia','A','le','lu','ia'])});
+ return {kind:full?'completa':'expres',name:full?'Rutina completa':'Rutina exprés',range,exercises:ex};
+}
+/* WARMUP-LOGIC-END */
+
+function warmupState(){
+ if(!state.warmup||typeof state.warmup!=='object')state.warmup={sessions:0,lastDay:null,lastAt:null,streak:0,totalNotes:0};
+ return state.warmup;
+}
+function renderWarmupHome(){
+ const wu=warmupState(),el=$('warmupLast');if(!el)return;
+ const days=wu.lastAt?Math.floor((Date.now()-wu.lastAt)/86400000):null;
+ el.textContent=wu.sessions
+  ?'Llevas '+wu.sessions+' calentamiento'+(wu.sessions===1?'':'s')+' · racha de '+(wu.streak||0)+((wu.streak===1)?' día':' días')+' · último '+(days===0?'hoy':days===1?'ayer':'hace '+days+' días')+'.'
+  :'Todavía no registras un calentamiento. Empieza hoy con la rutina exprés.';
+ const home=$('homeWarmupSummary');
+ if(home)home.textContent=wu.sessions
+  ?'Último calentamiento '+(days===0?'hoy':days===1?'ayer':'hace '+days+' días')+' · racha de '+(wu.streak||0)+((wu.streak===1)?' día':' días')+'.'
+  :'Vocalización guiada por FranVi, adaptada a tu registro.';
+}
+function warmupTimersClear(){
+ if(!warmupSession)return;
+ (warmupSession.timers||[]).forEach(t=>{clearTimeout(t);clearInterval(t);});
+ warmupSession.timers=[];
+}
+function warmupLater(fn,ms){
+ const t=setTimeout(fn,ms);
+ if(warmupSession)warmupSession.timers.push(t);
+ return t;
+}
+function warmupProgressUI(){
+ if(!warmupSession)return;
+ const total=warmupSession.notesTotal,done=warmupSession.notesDone;
+ $('warmupProgress').textContent='Ejercicio '+(warmupSession.exIndex+1)+' de '+warmupSession.routine.exercises.length;
+ $('warmupBar').style.width=(total?Math.round(100*done/total):0)+'%';
+}
+function renderWarmupSteps(){
+ const ex=warmupSession.routine.exercises[warmupSession.exIndex];
+ if(!ex||ex.type==='breath'){$('warmupSteps').innerHTML='';return;}
+ $('warmupSteps').innerHTML=ex.notes.map((n,i)=>
+  '<span class="scalestep'+(i<warmupSession.noteIndex?' done':i===warmupSession.noteIndex?' current':'')+'">'
+  +(i<warmupSession.noteIndex?'✓ ':'')+NAMES_ES[((n.midi%12)+12)%12]+(n.label?' · '+n.label:'')+'</span>').join('');
+}
+function updateWarmupUI(midi,cents){
+ $('warmupDetected').textContent=midiName(midi);
+ $('warmupCents').textContent=(cents>0?'+':'')+cents+' cents '+(Math.abs(cents)<=35?'· en zona ✅':cents<0?'· baja ⬇':'· alta ⬆');
+ const clamped=Math.max(-50,Math.min(50,cents));
+ $('warmupNeedle').style.left=(50+clamped)+'%';
+ $('warmupNeedle').style.background=Math.abs(cents)<=35?'#31df91':(cents<0?'#36b7ff':'#ff666d');
+}
+async function startWarmup(kind){
+ stopScalePractice();exerciseActive=false;earSing=null;
+ const routine=buildWarmupRoutine(kind,state.voiceProfile);
+ warmupSession={routine,kind:routine.kind,exIndex:0,noteIndex:0,hold:0,readyAt:0,phase:'countdown',
+  timers:[],notesDone:0,notesTotal:routine.exercises.reduce((a,e)=>a+e.notes.length,0),
+  samples:[],startedAt:Date.now()};
+ $('warmupHome').hidden=true;$('warmupBox').hidden=false;
+ $('warmupRoutineName').textContent='CALENTAMIENTO · '+routine.name.toUpperCase()
+  +(state.voiceProfile?' · '+VOICE_TYPES[state.voiceProfile.type].name.toUpperCase():' · RANGO MEDIO SEGURO');
+ $('warmupTitle').textContent='Prepárate';
+ $('warmupWhy').textContent=state.voiceProfile
+  ?'Notas dentro de tu zona cómoda '+midiName(routine.range.lo)+'–'+midiName(routine.range.hi)+'. Volumen moderado, sin empujar.'
+  :'Sin perfil «Mi voz» uso un rango medio seguro ('+midiName(routine.range.lo)+'–'+midiName(routine.range.hi)+'). Crea tu perfil para adaptarlo a tu tesitura real.';
+ $('warmupSteps').innerHTML='';$('warmupTarget').textContent='—';$('warmupTargetInfo').textContent='';
+ $('warmupDetected').textContent='—';$('warmupCents').textContent='— cents';
+ $('warmupHoldBar').style.width='0%';warmupProgressUI();syncMicButtons();
+ if(window.franvi&&franvi.wave)franvi.wave(1600);
+ $('warmupBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+ /* Cuenta regresiva de preparación con metrónomo, como en respiración. */
+ let n=3;
+ const tickCount=()=>{
+  if(!warmupSession||warmupSession.phase!=='countdown')return;
+  if(n>0){
+   $('warmupPhase').textContent='Respira y prepárate…';
+   $('warmupCount').textContent=n;
+   $('warmupMsg').textContent='Empezamos en '+n+'…';
+   if(typeof breathTick==='function')breathTick(n===3);
+   n--;warmupLater(tickCount,1000);
+  }else{
+   $('warmupCount').textContent='';
+   if(typeof breathTick==='function')breathTick(true);
+   startWarmupExercise();
+  }
+ };
+ tickCount();
+}
+function startWarmupExercise(){
+ if(!warmupSession)return;
+ warmupTimersClear();
+ const ex=warmupSession.routine.exercises[warmupSession.exIndex];
+ if(!ex){finishWarmup();return;}
+ warmupSession.noteIndex=0;warmupSession.hold=0;
+ $('warmupTitle').textContent=ex.title;
+ $('warmupWhy').textContent=ex.why;
+ $('warmupCount').textContent='';
+ $('warmupHoldBar').style.width='0%';
+ warmupProgressUI();renderWarmupSteps();
+ if(window.franvi&&franvi.express)franvi.express(ex.id==='respiracion'?'escucha':'presenta');
+ if(ex.type==='breath'){runWarmupBreath(ex);return;}
+ warmupSession.phase='reference';
+ $('warmupPhase').textContent='Escucha primero · «'+ex.syllable+'»';
+ $('warmupMsg').textContent='🔊 Escucha el patrón completo y luego cántalo nota a nota conmigo.';
+ playWarmupReference(()=>{
+  if(!warmupSession)return;
+  warmupSession.phase='singing';
+  $('warmupPhase').textContent='Tu turno · «'+ex.syllable+'»';
+  showWarmupNote();
+  if(!micStream)$('warmupMsg').textContent='🎙 Activa el micrófono para que te escuche nota a nota. O salta el ejercicio si hoy prefieres solo escuchar.';
+ });
+}
+function playWarmupReference(done){
+ const ex=warmupSession.routine.exercises[warmupSession.exIndex];
+ if(!ex||ex.type==='breath'){if(done)done();return;}
+ const midis=ex.notes.map(n=>n.midi);
+ if(ex.glide&&typeof playGlide==='function'){
+  /* Sirena: deslizamiento audible entre extremos. */
+  let t=0;
+  for(let i=0;i<midis.length-1;i++){playGlide(midis[i],midis[i+1],t,1.1);t+=1.15;}
+  warmupSession.readyAt=Date.now()+t*1000+400;
+  if(done)warmupLater(done,t*1000+450);
+  return;
+ }
+ playSequence(midis,0.5,1.0);
+ warmupSession.readyAt=Date.now()+midis.length*500+400;
+ if(done)warmupLater(done,midis.length*500+450);
+}
+function showWarmupNote(){
+ const ex=warmupSession.routine.exercises[warmupSession.exIndex];
+ const note=ex.notes[warmupSession.noteIndex];
+ if(!note){nextWarmupExercise();return;}
+ warmupSession.hold=0;$('warmupHoldBar').style.width='0%';
+ targetSel.value=note.midi;refreshTarget();
+ startAttempt('calentamiento',note.midi);
+ $('warmupTarget').textContent=midiName(note.midi);
+ $('warmupTargetInfo').textContent='Nota '+(warmupSession.noteIndex+1)+' de '+ex.notes.length
+  +' · '+midiFreq(note.midi).toFixed(1)+' Hz'+(note.label?' · canta «'+note.label+'»':'');
+ $('warmupDetected').textContent='—';$('warmupCents').textContent='— cents';
+ $('warmupMsg').textContent='🎵 Canta '+midiName(note.midi)+(note.label?' con «'+note.label+'»':'')+', suave y cómodo.';
+ renderWarmupSteps();warmupProgressUI();
+ if(window.franvi&&franvi.express)franvi.express('escucha');
+}
+function completeWarmupNote(){
+ if(!warmupSession)return;
+ finishAttempt(true);
+ warmupSession.notesDone++;warmupSession.noteIndex++;
+ if(window.franvi&&franvi.express)franvi.express('ok');
+ const ex=warmupSession.routine.exercises[warmupSession.exIndex];
+ if(warmupSession.noteIndex>=ex.notes.length){nextWarmupExercise();return;}
+ showWarmupNote();
+}
+function nextWarmupExercise(){
+ if(!warmupSession)return;
+ warmupSession.exIndex++;
+ const ex=warmupSession.routine.exercises[warmupSession.exIndex];
+ if(!ex){finishWarmup();return;}
+ $('warmupMsg').textContent='✓ Ejercicio listo. Sigue: '+ex.title+'.';
+ if(window.franvi&&franvi.express)franvi.express('animo');
+ warmupLater(startWarmupExercise,900);
+}
+function runWarmupBreath(ex){
+ warmupSession.phase='breath';
+ $('warmupTarget').textContent='🌬️';
+ $('warmupTargetInfo').textContent='Sin cantar todavía: solo aire y apoyo.';
+ $('warmupDetected').textContent='—';$('warmupCents').textContent='respira con el metrónomo';
+ const phases=[['Toma aire',4],['Retenlo',4],['Suelta con la «s»',8]];
+ let cycle=0,phaseIdx=0,sec=0;
+ const step=()=>{
+  if(!warmupSession||warmupSession.phase!=='breath')return;
+  if(phaseIdx>=phases.length){
+   cycle++;phaseIdx=0;
+   if(cycle>=ex.cycles){nextWarmupExercise();return;}
+  }
+  const [label,total]=phases[phaseIdx];
+  if(sec===0&&typeof breathTick==='function')breathTick(true);
+  else if(typeof breathTick==='function')breathTick(false);
+  $('warmupPhase').textContent=label+(ex.cycles>1?' · ciclo '+(cycle+1)+' de '+ex.cycles:'');
+  $('warmupCount').textContent=sec+1;
+  $('warmupMsg').textContent=label==='Toma aire'?'Inhala expandiendo abdomen y costillas bajas, sin subir los hombros.'
+   :label==='Retenlo'?'Retén el aire con la garganta relajada, sin apretar.'
+   :'Exhala con una «s» pareja y constante hasta vaciar con comodidad.';
+  sec++;
+  if(sec>=total){sec=0;phaseIdx++;}
+  warmupLater(step,1000);
+ };
+ step();
+}
+function finishWarmup(){
+ if(!warmupSession)return;
+ const done=warmupSession.notesDone,total=warmupSession.notesTotal;
+ const ev=analyticsState().events.filter(e=>e.kind==='calentamiento'&&e.t>=warmupSession.startedAt);
+ const prec=ev.length?Math.round(ev.reduce((a,e)=>a+e.centsAbsMean,0)/ev.length):null;
+ const stab=ev.length?Math.round(ev.reduce((a,e)=>a+e.stability,0)/ev.length):null;
+ const wu=warmupState();
+ const today=new Date();const key=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+ const y=new Date(today);y.setDate(y.getDate()-1);
+ const yKey=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+ if(wu.lastDay!==key)wu.streak=(wu.lastDay===yKey)?(wu.streak||0)+1:1;
+ wu.sessions=(wu.sessions||0)+1;wu.lastDay=key;wu.lastAt=Date.now();
+ wu.totalNotes=(wu.totalNotes||0)+done;
+ saveState();touchStreak();
+ warmupTimersClear();warmupSession=null;
+ $('warmupTitle').textContent='🎉 ¡Voz despierta y lista!';
+ $('warmupWhy').textContent='Completaste '+done+' de '+total+' notas guiadas'
+  +(prec!=null?' · precisión media ±'+prec+'¢ · estabilidad '+stab+'%':'')
+  +'. Racha de calentamiento: '+wu.streak+((wu.streak===1)?' día':' días')
+  +'. Quedó registrado en Mi progreso. Ahora sí: a cantar, sin forzar.';
+ $('warmupPhase').textContent='';$('warmupCount').textContent='';
+ $('warmupSteps').innerHTML='';$('warmupTarget').textContent='🎉';$('warmupTargetInfo').textContent='';
+ $('warmupMsg').textContent='Si vas a ensayar o servir, este es tu momento: voz caliente, afinación despierta.';
+ $('warmupBar').style.width='100%';
+ renderWarmupHome();renderProgress();
+ if(window.franvi&&franvi.warmupDone)franvi.warmupDone();
+}
+function stopWarmupSession(announce){
+ if(!warmupSession)return;
+ warmupTimersClear();
+ if(warmupSession.phase==='singing')finishAttempt(false);
+ warmupSession=null;
+ $('warmupBox').hidden=true;$('warmupHome').hidden=false;
+ renderWarmupHome();
+ if(announce!==false)$('warmupLast').textContent='Calentamiento detenido. Retómalo cuando quieras: calentar nunca debe doler.';
+}
+document.querySelectorAll('[data-warmup-start]').forEach(b=>b.addEventListener('click',()=>startWarmup(b.dataset.warmupStart)));
+$('warmupMicBtn').addEventListener('click',async()=>{
+ if(micStream){await stopMic();$('warmupMsg').textContent='Micrófono detenido. Actívalo para seguir cantando.';return;}
+ if(await startMic($('warmupMsg'))){
+  $('warmupMsg').textContent='🎙 Micrófono activo. Te escucho nota a nota, suave y sin empujar.';
+  if(warmupSession&&warmupSession.phase==='singing')showWarmupNote();
+ }
+});
+$('warmupRefBtn').addEventListener('click',()=>{
+ if(!warmupSession)return;
+ const ex=warmupSession.routine.exercises[warmupSession.exIndex];
+ if(!ex||ex.type==='breath'){$('warmupMsg').textContent='En respiración manda el metrónomo: sigue la cuenta.';return;}
+ if(warmupSession.phase==='singing'){
+  const note=ex.notes[warmupSession.noteIndex];
+  if(note){playNote(note.midi,0.05,1.5,0.48);warmupSession.readyAt=Date.now()+1100;warmupSession.hold=0;
+   $('warmupMsg').textContent='🔊 Escucha '+midiName(note.midi)+' y luego cántala tú.';}
+ }else playWarmupReference(null);
+});
+$('warmupSkipNoteBtn').addEventListener('click',()=>{
+ if(!warmupSession||warmupSession.phase!=='singing')return;
+ finishAttempt(false);warmupSession.noteIndex++;
+ const ex=warmupSession.routine.exercises[warmupSession.exIndex];
+ if(warmupSession.noteIndex>=ex.notes.length)nextWarmupExercise();else showWarmupNote();
+});
+$('warmupSkipBtn').addEventListener('click',()=>{
+ if(!warmupSession)return;
+ warmupTimersClear();
+ if(warmupSession.phase==='singing')finishAttempt(false);
+ nextWarmupExercise();
+});
+$('warmupStopBtn').addEventListener('click',()=>stopWarmupSession(true));
+renderWarmupHome();
+
 
 /* ---------- Acordes ---------- */
 const CHORDS={
