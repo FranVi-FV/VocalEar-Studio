@@ -544,7 +544,7 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
   <label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="metroSub" style="width:22px;height:22px"> Subdivisión (corcheas)</label>
   <div class="beatdots" id="beatDots"></div>
   <div class="row" style="flex-wrap:wrap"><button class="btn goldbtn" id="metroBtn">▶ Metrónomo</button></div>
-  <label for="refNoteSel">Nota de referencia para dar el tono al coro</label>
+  <label for="refNoteSel">Nota de referencia / tono de tu entrada en la anacrusa</label>
   <select id="refNoteSel"></select>
   <div class="row" style="flex-wrap:wrap"><button class="btn" id="refNoteBtn">🔊 Dar el tono</button></div>
   <label for="entryBars">Ejercicio de entrada: espera…</label>
@@ -1103,6 +1103,8 @@ function applyVoiceProfile(announce){
   if(typeof renderScale==='function')renderScale();
  }
  if(typeof renderWarmupHome==='function')renderWarmupHome();
+ if(typeof fillRefNotes==='function')fillRefNotes();
+ if(typeof renderGuidedExamples==='function')renderGuidedExamples();
  if(announce&&window.franvi&&franvi.voiceDone)franvi.voiceDone();
 }
 function setVoiceProfile(type,source,low,high){
@@ -2070,11 +2072,18 @@ const RHYTHM_EXAMPLES={
  ana2:{top:3,bottom:4,bars:2,beat:.68,clicks:1,events:[{s:0,d:1,rest:1,count:'1'},{s:1,d:1,rest:1,count:'2'},{s:2,d:1,m:67,a:1,count:'3 · ¡entras!'},{s:3,d:2,m:72,open:1,count:'1 · uno'},{s:5,d:1,m:69,count:'3'}]}
 };
 function rhythmSVG(ex,label){
- const w=340,bottomY=88,lineGap=13,half=lineGap/2;
+ const w=340,lineGap=13,half=lineGap/2;
  const beatsPerBar=ex.bottom===8?ex.top:ex.top,total=ex.totalBeats||beatsPerBar*ex.bars;
- const x0=54,x1=w-18,xOf=b=>x0+(b/total)*(x1-x0);
+ const clef=ex.clef==='bass'?'bass':'treble';
+ const x0=ex.clef?92:54,x1=w-18,xOf=b=>x0+(b/total)*(x1-x0);
  const diatonic=m=>{const name=NAMES_EN[((m%12)+12)%12].replace('♯','');return (Math.floor(m/12)-1)*7+LETTER_IDX[name];};
- const E4=4*7+2,yOf=m=>bottomY-(diatonic(m)-E4)*half;
+ /* Línea inferior según la clave: Sol2 en clave de fa, Mi4 en clave de sol.
+    La nota se dibuja en su línea/espacio real de ESA clave. */
+ const E4=clef==='bass'?2*7+4:4*7+2;
+ let bottomY=88;
+ const noteYs=ex.events.filter(ev=>ev.m!=null).map(ev=>bottomY-(diatonic(ev.m)-E4)*half);
+ if(noteYs.length)bottomY+=Math.max(0,30-Math.min(...noteYs));
+ const yOf=m=>bottomY-(diatonic(m)-E4)*half;
  const pos=ex.events.map(ev=>({x:xOf(ev.s+Math.min(ev.d,1)/2)+(ev.dx||0),y:ev.m!=null?yOf(ev.m):bottomY-lineGap}));
  /* Pie del pentagrama en filas separadas para que nada se sobreponga:
     fila 1 el número del tiempo, fila 2 la palabra (espera/¡entras!/uno,
@@ -2097,20 +2106,42 @@ function rhythmSVG(ex,label){
  };
  let s='<svg class="staff" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">';
  for(let i=0;i<5;i++){const y=bottomY-i*lineGap;s+='<line x1="10" y1="'+y+'" x2="'+(w-10)+'" y2="'+y+'" class="staffline"/>';}
- s+='<text x="26" y="'+(bottomY-2.15*lineGap)+'" fill="#ffe08a" font-size="24" font-weight="850" text-anchor="middle">'+ex.top+'</text>';
- s+='<text x="26" y="'+(bottomY-0.05*lineGap)+'" fill="#ffe08a" font-size="24" font-weight="850" text-anchor="middle">'+ex.bottom+'</text>';
+ if(ex.clef){
+  if(clef==='bass'){
+   const fy=bottomY-3*lineGap;
+   s+='<g class="clef" fill="none" stroke-linecap="round"><circle cx="28" cy="'+fy+'" r="4.2" fill="var(--gold)"/>'
+    +'<path d="M28 '+fy+' C37 '+(fy-16)+' 57 '+(fy-14)+' 58 '+(fy+1)+' C59 '+(fy+16)+' 45 '+(fy+25)+' 30 '+(fy+27)+'"/></g>'
+    +'<circle cx="66" cy="'+(fy-6.5)+'" r="3.2" fill="var(--gold)"/><circle cx="66" cy="'+(fy+6.5)+'" r="3.2" fill="var(--gold)"/>';
+  }else{
+   const gy=bottomY-lineGap;
+   s+='<g class="clef" fill="none" stroke-linecap="round">'
+    +'<path d="M38 '+(bottomY-72)+' C29 '+(bottomY-56)+' 29 '+(bottomY-41)+' 38 '+(bottomY-30)
+    +' C49 '+(bottomY-17)+' 47 '+(bottomY+2)+' 37 '+(bottomY+7)
+    +' C28 '+(bottomY+12)+' 23 '+(bottomY+4)+' 29 '+(bottomY-3)
+    +' C34 '+(bottomY-8)+' 42 '+(bottomY-5)+' 42 '+gy+'"/>'
+    +'<circle cx="37" cy="'+gy+'" r="10"/>'
+    +'<path d="M38 '+(bottomY-72)+' C40 '+(bottomY-44)+' 40 '+(bottomY-7)+' 35 '+(bottomY+17)
+    +' C33 '+(bottomY+23)+' 26 '+(bottomY+22)+' 27 '+(bottomY+15)+'"/></g>';
+  }
+ }
+ const timeX=ex.clef?76:26;
+ s+='<text x="'+timeX+'" y="'+(bottomY-2.15*lineGap)+'" fill="#ffe08a" font-size="24" font-weight="850" text-anchor="middle">'+ex.top+'</text>';
+ s+='<text x="'+timeX+'" y="'+(bottomY-0.05*lineGap)+'" fill="#ffe08a" font-size="24" font-weight="850" text-anchor="middle">'+ex.bottom+'</text>';
  for(let b=1;b<ex.bars;b++){const x=xOf(b*beatsPerBar);s+='<line x1="'+x+'" y1="'+(bottomY-4*lineGap)+'" x2="'+x+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="2.2"/>';}
  s+='<line x1="'+(w-15)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-15)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="2.2"/>';
  s+='<line x1="'+(w-10)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-10)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="4.6"/>';
  ex.events.forEach((ev,i)=>{
   if(ev.rest){const x=pos[i].x;s+='<g class="rhythmnote" data-rhythm-idx="'+i+'"><path d="M'+(x+6)+' '+(bottomY-42)+' C'+(x-4)+' '+(bottomY-32)+' '+(x+10)+' '+(bottomY-26)+' '+(x-2)+' '+(bottomY-16)+' C'+(x-7)+' '+(bottomY-10)+' '+(x-4)+' '+(bottomY-4)+' '+(x-8)+' '+(bottomY-8)+' C'+(x-11)+' '+(bottomY-12)+' '+(x-6)+' '+(bottomY-16)+' '+(x-2)+' '+(bottomY-16)+' C'+(x+4)+' '+(bottomY-16)+' '+(x+7)+' '+(bottomY-20)+' '+(x+5)+' '+(bottomY-26)+' C'+(x+3)+' '+(bottomY-32)+' '+(x+6)+' '+(bottomY-38)+' '+(x+6)+' '+(bottomY-42)+' Z" fill="#8fb0c9"/>'+footLabel(x,ev,ev.count?'':'silencio')+'</g>';return;}
-  const x=pos[i].x,y=pos[i].y,stemDown=diatonic(ev.m)>=E4+4,sx=stemDown?x-9:x+9,sy=stemDown?y+38:y-38;
-  s+='<g class="rhythmnote staffnote" data-rhythm-idx="'+i+'" data-midi="'+ev.m+'" tabindex="0" role="button" aria-label="Escuchar '+NAMES_ES[((ev.m%12)+12)%12]+'"><rect x="'+(x-24)+'" y="2" width="48" height="'+(h-4)+'" fill="transparent"/>';
+  const x=pos[i].x,y=pos[i].y,d=diatonic(ev.m),stemDown=d>=E4+4,sx=stemDown?x-9:x+9,sy=stemDown?y+38:y-38;
+  s+='<g class="rhythmnote staffnote" data-rhythm-idx="'+i+'" data-midi="'+ev.m+'" tabindex="0" role="button" aria-label="Escuchar '+midiName(ev.m)+'"><rect x="'+(x-24)+'" y="2" width="48" height="'+(h-4)+'" fill="transparent"/>';
+  for(let v=E4-2;v>=d;v-=2){const ly=bottomY-(v-E4)*half;s+='<line x1="'+(x-15)+'" y1="'+ly+'" x2="'+(x+15)+'" y2="'+ly+'" class="staffline"/>';}
+  for(let v=E4+10;v<=d;v+=2){const ly=bottomY-(v-E4)*half;s+='<line x1="'+(x-15)+'" y1="'+ly+'" x2="'+(x+15)+'" y2="'+ly+'" class="staffline"/>';}
+  if(NAMES_EN[((ev.m%12)+12)%12].includes('♯'))s+='<text x="'+(x-23)+'" y="'+(y+6)+'" class="accidental">♯</text>';
   if(ev.a)s+='<text x="'+x+'" y="'+(Math.min(y,bottomY-4*lineGap)-12)+'" fill="#ffe08a" font-size="17" font-weight="900" text-anchor="middle">&gt;</text>';
   s+='<line x1="'+sx+'" y1="'+y+'" x2="'+sx+'" y2="'+sy+'" class="stem"/>';
   if(ev.flag){const fd=stemDown?-1:1;s+='<path d="M'+sx+' '+sy+' C'+(sx+11)+' '+(sy+3*fd)+' '+(sx+13)+' '+(sy+11*fd)+' '+(sx+6)+' '+(sy+19*fd)+' C'+(sx+10)+' '+(sy+10*fd)+' '+(sx+6)+' '+(sy+7*fd)+' '+sx+' '+(sy+9*fd)+' Z" fill="#ffe08a"/>';}
   s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(ev.open?11:10)+'" ry="7" transform="rotate(-16 '+x+' '+y+')" class="notehead '+(ev.open?'open':'filled')+'"/>';
-  s+=footLabel(x,ev,NAMES_ES[((ev.m%12)+12)%12])+'</g>';
+  s+=footLabel(x,ev,midiName(ev.m))+'</g>';
   if(ev.tie&&pos[i+1]){const nx=pos[i+1].x,ny=pos[i+1].y;s+='<path d="M'+(x+6)+' '+(y+13)+' C'+((x+nx)/2)+' '+(Math.max(y,ny)+24)+' '+((x+nx)/2)+' '+(Math.max(y,ny)+24)+' '+(nx-6)+' '+(ny+13)+'" fill="none" stroke="#ffe08a" stroke-width="2.6"/>';}
   if(ev.glide&&pos[i+1]){s+='<line x1="'+(x+11)+'" y1="'+y+'" x2="'+(pos[i+1].x-11)+'" y2="'+pos[i+1].y+'" stroke="#ffe08a" stroke-width="2.4" stroke-dasharray="5 4"/>';}
  });
@@ -4706,11 +4737,30 @@ $('metroBtn').addEventListener('click',()=>{
  $('metroBtn').textContent='⏹ Detener metrónomo';
 });
 ['metroMeter','metroBpm'].forEach(id=>$(id).addEventListener('change',()=>{stopMetronome();}));
+$('metroMeter').addEventListener('change',()=>{
+ renderBeatDots(metroConfig().beats,-1);
+ if(typeof refreshEntryStaves==='function')refreshEntryStaves();
+});
 function fillRefNotes(){
  const [lo,hi]=guidedRange(state.voiceProfile);
  const sel=$('refNoteSel');sel.innerHTML='';
  for(let m=lo;m<=hi;m++){const o=document.createElement('option');o.value=m;o.textContent=midiName(m)+' · '+Math.round(midiFreq(m))+' Hz';sel.appendChild(o);}
  sel.value=state.voiceProfile?state.voiceProfile.center:Math.round((lo+hi)/2);
+}
+/* El tono de la entrada ES la nota elegida en el selector: pentagrama,
+   ejemplo y ejercicio usan siempre esta nota, nunca una fija. */
+function entryTarget(){
+ const v=Number($('refNoteSel')&&$('refNoteSel').value);
+ if(isFinite(v)&&v>0)return v;
+ const [lo,hi]=guidedRange(state.voiceProfile);
+ return state.voiceProfile?state.voiceProfile.center:Math.round((lo+hi)/2);
+}
+function entryClefFor(m){return m<60?'bass':'treble';}
+function refreshEntryStaves(){
+ const t=entryTarget();
+ const ex=$('entryExampleStaff');
+ if(ex)ex.innerHTML=entryStaffHTML(t,{beats:4,meter:4});
+ renderEntryStaff(t,null);
 }
 $('refNoteBtn').addEventListener('click',()=>{
  const m=Number($('refNoteSel').value);
@@ -4732,8 +4782,7 @@ $('entryStartBtn').addEventListener('click',async()=>{
  stopMetronome();ensureAudio();
  const cfg=metroConfig();
  const bars=Number($('entryBars').value);
- const [lo,hi]=guidedRange(state.voiceProfile);
- const target=state.voiceProfile?state.voiceProfile.center:Math.round((lo+hi)/2);
+ const target=entryTarget();
  playNote(target,0,1.4,0.5);
  const beatMs=60000/cfg.bpm;
  const startAt=Date.now()+1800;
@@ -4873,6 +4922,9 @@ $('chordTuneStartBtn').addEventListener('click',async()=>{
 });
 ['chordVoice','chordRole'].forEach(id=>$(id).addEventListener('change',()=>{
  chordSeries=null;$('chordTuneStartBtn').textContent='🎙 Empezar serie de 6 acordes';
+ /* Sin pentagrama viejo: la selección nueva manda desde la próxima serie. */
+ $('chordStaff').innerHTML='';
+ $('chordTuneInfo').textContent='Selección actualizada: '+CUERDA_NAMES[$('chordVoice').value]+', tu nota será la '+$('chordRole').value+'. Pulsa «Empezar serie» y el pentagrama mostrará ese acorde.';
 }));
 
 /* 7. Fraseo, vocales y consonantes */
@@ -5048,20 +5100,19 @@ if(_practiceStartBtn){
    nota escrita exactamente en el tiempo de la anacrusa. */
 function entryStaffHTML(target,cfg){
  const beats=cfg?cfg.beats:4;
- const clef=(state.voiceProfile&&(state.voiceProfile.type==='bajo'||state.voiceProfile.type==='baritono'))?'bass':'treble';
  const events=[];
  for(let i=0;i<beats-1;i++)events.push({s:i,d:1,rest:1,count:String(i+1)+' · espera'});
  events.push({s:beats-1,d:1,m:target,a:1,count:beats+' · ¡entras!'});
  events.push({s:beats,d:2,m:target,open:1,count:'1 · uno'});
- const ex={top:cfg?cfg.meter:4,bottom:cfg&&cfg.meter===6?8:4,bars:2,beat:.68,totalBeats:beats+2,events:events};
- /* rhythmSVG dibuja en clave de sol; para voces graves la nota se muestra
-    igual de clara con su nombre, y el conteo manda. */
- return rhythmSVG(ex,'Tu entrada en la anacrusa');
+ /* Clave según la nota elegida: grave en clave de fa, aguda en clave de
+    sol, y la nota en su línea/espacio real de esa clave. */
+ const ex={top:cfg?cfg.meter:4,bottom:cfg&&cfg.meter===6?8:4,bars:2,beat:.68,totalBeats:beats+2,clef:entryClefFor(target),events:events};
+ return rhythmSVG(ex,'Tu entrada en la anacrusa: '+midiName(target));
 }
 function renderEntryStaff(target,cfg){
  const box=$('entryStaff');if(!box)return;
- const t=target!=null?target:(state.voiceProfile?state.voiceProfile.center:62);
- box.innerHTML='<p class="small" style="font-size:15px;margin:8px 0 2px"><strong>Tu entrada, escrita:</strong> esperas contando y cantas <strong>'+midiName(t)+'</strong> en el último tiempo, la anacrusa, empujando hacia el «uno».</p>'+entryStaffHTML(t,cfg||metroConfig());
+ const t=target!=null?target:entryTarget();
+ box.innerHTML='<p class="small" style="font-size:15px;margin:8px 0 2px"><strong>Tu entrada, escrita:</strong> esperas contando y cantas <strong>'+midiName(t)+'</strong> en el último tiempo, la anacrusa, empujando hacia el «uno». Toca la nota para escucharla sola.</p>'+entryStaffHTML(t,cfg||metroConfig());
 }
 /* Ejemplos visuales de cada práctica guiada, antes de hacerla. */
 function renderGuidedExamples(){
@@ -5071,7 +5122,7 @@ function renderGuidedExamples(){
  const set=(id,html)=>{const el=$(id);if(el)el.innerHTML=html;};
  set('indepExampleStaff',staffSVG([48,52,55,60,64,67],true,'treble',{}));
  set('solfeoExampleStaff',staffSVG([root,root+2,root+4,root+5,root+4],true,clef,{durations:[2,1,1,.5,.5]}));
- set('entryExampleStaff',entryStaffHTML(center,{beats:4,meter:4}));
+ set('entryExampleStaff',entryStaffHTML(entryTarget(),{beats:4,meter:4}));
  set('chordExampleStaff',staffSVG([60,64,67],true,'treble',{}));
  const fraseRoot=Math.max(48,Math.min(60,center-4));
  set('fraseoExampleStaff',staffSVG([fraseRoot,fraseRoot+4,fraseRoot+7,fraseRoot+4,fraseRoot+5,fraseRoot+4,fraseRoot+2,fraseRoot],true,clef,{durations:[1,1,1,2,1,1,1,2]}));
@@ -5086,7 +5137,8 @@ $('solfeoExampleBtn').addEventListener('click',()=>{
  guidedMsg('🔊 Blanca (2 tiempos), negra, negra, corchea, corchea: cada nota dura lo que dura su figura.');
 });
 $('entryExampleBtn').addEventListener('click',()=>{
- const center=state.voiceProfile?state.voiceProfile.center:62;
+ const center=entryTarget();
+ refreshEntryStaves();
  ensureAudio();
  const beat=680;
  const groups=[...$('entryExampleStaff').querySelectorAll('.rhythmnote')];
@@ -5117,9 +5169,16 @@ $('fraseoExampleBtn').addEventListener('click',()=>{
  playTimedMelody(seq,[1,1,1,2,1,1,1,2],750,i=>groups.forEach((gr,j)=>gr.classList.toggle('on',j===i)));
  guidedMsg('🔊 «A-le-lu-ia»: negras de 1 tiempo y la «ia» en blanca de 2. Respira donde marca 🌬️.');
 });
+$('refNoteSel').addEventListener('change',()=>{
+ if(guided&&guided.kind==='entrada')stopGuidedAndMic();
+ refreshEntryStaves();
+ guidedMsg('🎵 Tono cambiado a '+midiName(entryTarget())+': el pentagrama, el ejemplo y el ejercicio de entrada ya usan esta nota.');
+});
+$('indepVoice').addEventListener('change',()=>{indepCurrent=null;});
+fillRefNotes();
 renderGuidedExamples();
 if(state.voiceProfile&&CUERDAS.includes(state.voiceProfile.type)){$('indepVoice').value=state.voiceProfile.type;$('chordVoice').value=state.voiceProfile.type;}
-renderSolfeoLock();fillRefNotes();renderBeatDots(4,-1);renderLoopInfo();
+renderSolfeoLock();renderBeatDots(4,-1);renderLoopInfo();
 
 renderProgress();
 renderEar();
