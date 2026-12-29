@@ -63,6 +63,14 @@ audio{width:100%;margin-top:10px}
 .staffnote.on .stem{stroke:var(--gold2)}
 .staffnote.on .notelabel{fill:#fff;font-size:16px}
 .staffnote.on .accidental{fill:#fff}
+.staffnote.ok .notehead{fill:#31df91;filter:drop-shadow(0 0 6px #31df91)}
+.staffnote.miss .notehead{fill:#ff666d;filter:drop-shadow(0 0 6px #ff666d)}
+.staffnote.current .notehead{stroke:var(--gold2);stroke-width:3}
+.guidexample{border:1px solid #29445c;background:#081827;border-radius:15px;padding:12px 14px;margin:12px 0}
+.guidexample h4{margin:0 0 6px;font-size:16px;color:var(--gold2)}
+.guidexample p{font-size:15.5px;line-height:1.6;color:var(--muted);margin:6px 0}
+.entrycount{font-size:30px;font-weight:900;color:var(--gold2);text-align:center;min-height:40px;margin:6px 0}
+.beatdot.entry{background:#31df91!important;box-shadow:0 0 16px #31df91}
 .criteria{background:#0b2034;border:1px solid #8b7138;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:13px;line-height:1.65;color:var(--muted)}
 .criteria strong{color:var(--gold2)}
 #exerciseStatus{font-weight:800;color:var(--gold2)}
@@ -414,7 +422,7 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
    </div>
    <div class="meter"><div class="zone"></div><div class="center"></div><div class="needle" id="scaleNeedle"></div></div>
    <div class="meterlabels"><span>−50 cents · baja</span><span>objetivo</span><span>alta · +50 cents</span></div>
-   <div class="criteria" style="margin:12px 0"><strong>Cómo avanzas:</strong> canta la nota indicada dentro de <strong>±25 cents</strong> (zona verde) y <strong>manténla 1,2 segundos</strong>. La barra se llena solo dentro de la zona; al completarla pasas a la siguiente nota sin salir de Escalas.</div>
+   <div class="criteria" style="margin:12px 0"><strong>Cómo avanzas:</strong> canta la nota indicada dentro de <strong>±30 cents</strong> (zona verde) y <strong>manténla solo 0,7 segundos</strong>: apenas afinas, pasas a la siguiente, sin gastar el aire en una sola nota. La barra se llena solo dentro de la zona.</div>
    <div class="holdbar"><span id="scaleHoldBar"></span></div>
    <p class="small" id="scalePracticeMsg" style="font-weight:700;color:var(--gold2)"></p>
    <div class="row" style="flex-wrap:wrap">
@@ -482,6 +490,10 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
  <div class="panel gpanel active" id="gpanel-indep">
   <h3 style="margin:4px 0">Canta tu voz contra las demás</h3>
   <p class="muted">Suena un acorde SATB sintetizado y tú cantas <strong>solo tu cuerda</strong>, sin seguir la melodía ni al vecino. Al subir la dificultad, tu voz desaparece de la mezcla y quedas tú contra las otras tres.</p>
+  <div class="guidexample"><h4>👀 Primero mira y escucha el ejemplo</h4>
+  <p>Así suena un acorde de Do mayor por cuerdas: <strong>bajo Do · tenor Mi · contralto Sol · soprano Do</strong>. Cada cuerda sostiene <em>su</em> nota; ninguna sigue a la otra. Eso es lo que harás tú: escucharás el acorde completo y cantarás solo la nota de tu cuerda, marcada en pantalla.</p>
+  <div id="indepExampleStaff"></div>
+  <div class="row" style="flex-wrap:wrap"><button class="btn" id="indepExampleBtn">🔊 Escuchar el ejemplo (acorde completo)</button></div></div>
   <label for="indepVoice">Tu cuerda</label>
   <select id="indepVoice"><option value="soprano">Soprano</option><option value="contralto">Contralto</option><option value="tenor" selected>Tenor</option><option value="bajo">Bajo</option></select>
   <label for="indepLevel">Dificultad</label>
@@ -493,13 +505,19 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
 
  <div class="panel gpanel" id="gpanel-solfeo">
   <h3 style="margin:4px 0">Solfeo cantado y lectura a primera vista</h3>
-  <p class="muted">Lee la melodía en el pentagrama y cántala nota a nota. Primero puedes escucharla; el reto de verdad es cantarla <strong>sin referencia</strong>, solo leyendo. La nota se ilumina dorada cuando la aciertas.</p>
+  <p class="muted">Lee la melodía en el pentagrama y cántala <strong>a tiempo, como está escrita</strong>: cada nota dura lo que dura su figura. Primero puedes escucharla; el reto de verdad es cantarla <strong>sin referencia</strong>, solo leyendo.</p>
+  <div class="guidexample"><h4>👀 Primero mira el ejemplo: la figura manda el tiempo</h4>
+  <p>En este ejemplo hay una <strong>blanca (2 tiempos)</strong>, dos <strong>negras (1 tiempo cada una)</strong> y dos <strong>corcheas (½ tiempo cada una)</strong>. Al cantar, la blanca se sostiene el doble que la negra y la corchea pasa rápido: <strong>no te quedes en una nota más de lo que dura su figura</strong>, porque el ejercicio avanza con el metrónomo, igual que en el coro.</p>
+  <div id="solfeoExampleStaff"></div>
+  <div class="row" style="flex-wrap:wrap"><button class="btn" id="solfeoExampleBtn">🔊 Escuchar el ejemplo a tiempo</button></div></div>
   <label for="solfeoLevel">Nivel</label>
   <select id="solfeoLevel"><option value="1">Nivel 1 · Pasos conjuntos, 5 notas</option><option value="2">Nivel 2 · Saltos pequeños, 6 notas</option><option value="3">Nivel 3 · Saltos amplios, 8 notas</option></select>
   <p class="small" id="solfeoLock" style="font-size:15px"></p>
   <label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="solfeoRef" checked style="width:22px;height:22px"> Escuchar la referencia antes de cantar</label>
+  <label for="solfeoTempo">Tempo del ejercicio (la negra vale 1 tiempo)</label>
+  <select id="solfeoTempo"><option value="60">Lento · 60 ppm (negra = 1 s, blanca = 2 s)</option><option value="72" selected>Cómodo · 72 ppm</option><option value="84">Ágil · 84 ppm</option></select>
   <div id="solfeoStaff" style="overflow-x:auto"></div>
-  <div class="criteria"><strong>Cómo avanzas:</strong> cada nota dentro de <strong>±30 cents</strong> mantenida <strong>0,8 segundos</strong>. Lee, imagina el sonido (audiación) y recién entonces canta.</div>
+  <div class="criteria"><strong>Cómo avanzas, a la par del tiempo:</strong> hay conteo de 4 tiempos y luego cada nota tiene <strong>su ventana exacta según la figura</strong> (blanca = 2 tiempos, negra = 1, corchea = ½). Aciertas la nota si estás afinado a <strong>±35 cents</strong> durante al menos la mitad de su figura. La melodía <strong>no se detiene a esperarte</strong>: si una nota se te escapa, sigue con la siguiente, como en el coro. Al final verás cuántas lograste.</div>
   <div class="row" style="flex-wrap:wrap"><button class="btn goldbtn" id="solfeoNewBtn">🎼 Nueva melodía</button><button class="btn" id="solfeoPlayBtn">🔊 Escuchar melodía</button><button class="btn primary" id="solfeoSingBtn">🎙 Cantarla</button></div>
   <p class="small" id="solfeoScore" style="font-size:15px"></p>
  </div>
@@ -507,6 +525,10 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
  <div class="panel gpanel" id="gpanel-ritmo">
   <h3 style="margin:4px 0">Metrónomo, entradas y anacrusas</h3>
   <p class="muted">Entrar tarde es el error coral más visible. Marca el pulso con el metrónomo, da el tono a tu coro y practica esperar compases completos para entrar justo en la anacrusa.</p>
+  <div class="guidexample"><h4>👀 Primero mira dónde entra la anacrusa</h4>
+  <p>La <strong>anacrusa</strong> es la nota que entra <strong>antes del primer tiempo fuerte</strong> («uno») del compás siguiente: en 4/4, entras en el <strong>tiempo 4</strong> y tu nota empuja hacia el «uno». En el pentagrama de abajo, los tiempos 1, 2 y 3 son de espera (cuentas en silencio), en el <strong>4 entras tú</strong> (nota dorada) y el «uno» siguiente ya te encuentra cantando. Si aún no viste el tema, está explicado en <strong>Teoría · Nivel 2 · «La anacrusa: entrar antes del uno»</strong>.</p>
+  <div id="entryExampleStaff"></div>
+  <div class="row" style="flex-wrap:wrap"><button class="btn" id="entryExampleBtn">🔊 Escuchar el ejemplo (conteo + entrada)</button></div></div>
   <label for="metroBpm">Tempo (ppm)</label>
   <input type="number" id="metroBpm" value="80" min="40" max="160">
   <label for="metroMeter">Compás</label>
@@ -519,7 +541,9 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
   <div class="row" style="flex-wrap:wrap"><button class="btn" id="refNoteBtn">🔊 Dar el tono</button></div>
   <label for="entryBars">Ejercicio de entrada: espera…</label>
   <select id="entryBars"><option value="1">1 compás y entra en la anacrusa</option><option value="2" selected>2 compases y entra en la anacrusa</option><option value="4">4 compases y entra en la anacrusa</option></select>
-  <div class="criteria"><strong>Cómo aciertas:</strong> cuenta en silencio con el metrónomo y canta la nota indicada justo en el último tiempo antes del «uno» siguiente, dentro de <strong>±300 ms</strong> y afinada a <strong>±50 cents</strong>.</div>
+  <div id="entryStaff" style="overflow-x:auto"></div>
+  <div class="entrycount" id="entryCount"></div>
+  <div class="criteria"><strong>Cómo aciertas:</strong> mira el pentagrama: tu nota está escrita en el tiempo de la anacrusa. Cuenta en silencio con los puntos y el número grande en pantalla, respira en el tiempo anterior y canta <strong>exactamente cuando el conteo llegue a tu entrada</strong> (punto verde), dentro de <strong>±300 ms</strong> y afinada a <strong>±50 cents</strong>.</div>
   <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="entryStartBtn">🎙 Practicar la entrada</button></div>
   <p class="small" id="entryScore" style="font-size:15px"></p>
  </div>
@@ -527,6 +551,11 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
  <div class="panel gpanel" id="gpanel-acorde">
   <h3 style="margin:4px 0">Afinación dentro del acorde</h3>
   <p class="muted">Afinar en coro no es afinar contra el piano: en un acorde mayor, la <strong>tercera</strong> suena más dulce un poco más baja que en el piano temperado (afinación justa, −14 cents) y la <strong>quinta</strong> apenas más alta (+2 cents). Sostén tu nota contra el acorde y busca ese punto dulce.</p>
+  <div class="guidexample"><h4>👀 Primero mira y escucha el ejemplo</h4>
+  <p>Este es el acorde de <strong>Do mayor: Do · Mi · Sol</strong>. La <strong>tercera es Mi</strong>: contra el acorde suena dulce un poco más baja que la tecla del piano (−14 cents). La <strong>quinta es Sol</strong>: apenas más alta (+2 cents). Escucha el acorde completo y luego cada nota: en el ejercicio buscarás ese punto dulce con tu voz, no la tecla exacta.</p>
+  <div id="chordExampleStaff"></div>
+  <div class="row" style="flex-wrap:wrap"><button class="btn" id="chordExampleBtn">🔊 Escuchar el acorde de ejemplo</button></div></div>
+  <div id="chordStaff" style="overflow-x:auto"></div>
   <label for="chordRole">Tu nota en el acorde</label>
   <select id="chordRole"><option value="fundamental">Fundamental</option><option value="quinta">Quinta</option><option value="tercera" selected>Tercera mayor (la del punto dulce)</option></select>
   <div class="criteria"><strong>Cómo aciertas:</strong> mantente dentro de <strong>±20 cents de la afinación justa</strong> durante <strong>1,5 segundos</strong>. En pantalla verás tu desviación frente a la justa y frente al piano temperado.</div>
@@ -537,6 +566,10 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
  <div class="panel gpanel" id="gpanel-fraseo">
   <h3 style="margin:4px 0">Fraseo, respiración y dicción</h3>
   <p class="muted">El empaste nace de vocales unificadas y consonantes juntas. Practica vocales sostenidas buscando estabilidad, una frase con respiraciones marcadas y consonantes rítmicas con metrónomo. El micrófono verifica afinación, estabilidad y tiempo; la calidad de la vocal la juzga tu oído y el de tu director.</p>
+  <div class="guidexample"><h4>👀 Primero mira el ejemplo de la frase</h4>
+  <p>La frase «A-le-lu-ia» va escrita en el pentagrama con su figura: <strong>negras de 1 tiempo</strong> y la última nota en <strong>blanca de 2 tiempos</strong>. Al cantarla, cada sílaba dura lo que dura su figura y respiras solo donde marca 🌬️. Escúchala a tiempo antes de intentarlo.</p>
+  <div id="fraseoExampleStaff"></div>
+  <div class="row" style="flex-wrap:wrap"><button class="btn" id="fraseoExampleBtn">🔊 Escuchar la frase de ejemplo</button></div></div>
   <label for="fraseoMode">Ejercicio</label>
   <select id="fraseoMode"><option value="vocales">Vocales unificadas a-e-i-o-u en una nota</option><option value="frase">Frase con respiraciones marcadas</option><option value="consonantes">Consonantes rítmicas con metrónomo</option></select>
   <div class="criteria" id="fraseoCriteria"><strong>Cómo avanzas:</strong> cada vocal dentro de <strong>±30 cents</strong> durante <strong>1 segundo</strong>, sin que la nota se mueva al cambiar de vocal.</div>
@@ -1380,15 +1413,17 @@ function setPitch(freq,dt){
   return;
  }
  if(scalePractice){
-  /* Práctica de escala dentro de Escalas: ±25 cents, mantener 1,2 s. */
+  /* Práctica de escala: ±30 cents, mantener solo 0,7 s. Ágil a propósito:
+     si cada nota se extiende, se pierde el aire y el sentido de la escala. */
   updateScalePracticeUI(midi,centsTarget);
+  const scaleInTune=absC<=30;
   if(Date.now()>=(scalePractice.readyAt||0)){
-   if(inTune)scalePractice.hold+=dt;else scalePractice.hold=Math.max(0,scalePractice.hold-dt*1.5);
-   $('scaleHoldBar').style.width=Math.min(100,100*scalePractice.hold/1.2)+'%';
-   $('scalePracticeMsg').textContent=inTune
-    ?'✅ Dentro de la zona: mantén '+midiName(scalePractice.notes[scalePractice.index])+'… '+scalePractice.hold.toFixed(1)+' / 1,2 s'
-    :(centsTarget<0?'⬇ Estás baja: sube un poco hasta entrar en ±25 cents.':'⬆ Estás alta: baja un poco hasta entrar en ±25 cents.');
-   if(scalePractice.hold>=1.2)completeScaleNote();
+   if(scaleInTune)scalePractice.hold+=dt;else scalePractice.hold=Math.max(0,scalePractice.hold-dt*1.5);
+   $('scaleHoldBar').style.width=Math.min(100,100*scalePractice.hold/0.7)+'%';
+   $('scalePracticeMsg').textContent=scaleInTune
+    ?'✅ Dentro de la zona: mantén '+midiName(scalePractice.notes[scalePractice.index])+'… '+scalePractice.hold.toFixed(1)+' / 0,7 s'
+    :(centsTarget<0?'⬇ Estás baja: sube un poco hasta entrar en ±30 cents.':'⬆ Estás alta: baja un poco hasta entrar en ±30 cents.');
+   if(scalePractice.hold>=0.7)completeScaleNote();
   }
   return;
  }
@@ -1633,6 +1668,17 @@ const THEORY_LEVELS=[
   TQ('La anticipación sincopada consiste en…',['Entrar tarde a propósito','Entrar en la última corchea del compás y sostenerse en el «uno» siguiente','Cantar el doble de rápido','Saltarse el primer tiempo'],1,'Anticipar: la nota entra antes del «uno» y se sostiene sobre él.'),
   TQ('Para cantar síncopas sin perderte conviene…',['Dejar de marcar el pulso','Subdividir mentalmente en corcheas','Cantar más fuerte','Seguir al de al lado'],1,'Sentir la subdivisión ubica cada entrada sincopada con precisión.')
  ]},
+{id:'n2anacrusa',t:'La anacrusa: entrar antes del uno',s:'La nota que empuja la frase',
+ body:['La <strong>anacrusa</strong> es la nota o notas que entran <strong>antes del primer tiempo fuerte</strong> del compás, el «uno». La frase no empieza en el «uno»: empieza un poco antes, en un tiempo débil, y esa nota anticipada <strong>empuja</strong> hacia el tiempo fuerte, como el impulso antes de saltar. En <strong>4/4</strong> la anacrusa típica entra en el <strong>tiempo 4</strong>; en <strong>3/4</strong>, en el <strong>tiempo 3</strong>. El compás donde va la anacrusa a veces se escribe incompleto, solo con ese tiempo, y el compás final de la pieza completa lo que falta.',
+ 'En el coro es de las entradas más comunes y más falladas: quien espera a escuchar el «uno» entra tarde, porque la frase ya empezó. Para entrar bien: <strong>cuenta los tiempos de espera en silencio</strong> con el pulso, <strong>respira en el tiempo anterior</strong> a tu entrada y mira el gesto del director, que prepara la anacrusa antes de que suene. Abajo ves la anacrusa escrita en el pentagrama, en 4/4 y en 3/4, con los tiempos contados y el audio con metrónomo: cuenta en voz baja y siente dónde cae la entrada. Después podrás practicarla en <strong>Prácticas guiadas · Ritmo y entradas</strong>, donde tu nota aparece escrita en su tiempo exacto.'],
+ points:['Anacrusa: nota que entra antes del primer tiempo fuerte.','En 4/4 entra en el tiempo 4; en 3/4, en el tiempo 3.','Empuja la frase hacia el «uno»: si esperas el «uno», llegas tarde.','Cuenta la espera en silencio y respira en el tiempo anterior.'],
+ visuals:['anacrusa'],
+ quiz:[
+  TQ('La anacrusa es…',['La nota del primer tiempo fuerte','La nota que entra antes del primer tiempo fuerte y empuja hacia él','Un silencio al final del compás','La nota más aguda de la frase'],1,'La anacrusa anticipa el «uno»: la frase empieza en un tiempo débil y empuja al fuerte.'),
+  TQ('En un compás de 4/4, la anacrusa típica entra en el tiempo…',['1','2','3','4'],3,'En 4/4 entras en el tiempo 4, justo antes del «uno» siguiente.'),
+  TQ('En un compás de 3/4, la anacrusa entra en el tiempo…',['1','2','3','En ninguno'],2,'En 3/4 el último tiempo es el 3: ahí va la anacrusa.'),
+  TQ('Escucha el ejemplo con metrónomo: cuentas 1, 2, 3 en silencio y la primera nota cantada entra en…',['El tiempo 1','El tiempo 4, como anacrusa hacia el uno siguiente','Después del uno','En el tiempo 2'],1,'La nota entra en el 4 y empuja al «uno»: eso es la anacrusa.',{play:[67,72]})
+ ]},
 {id:'n2l4',t:'Lectura musical y solfeo',s:'Escuchar con los ojos',
  body:['<strong>Solfeo</strong> es cantar lo que lees nombrando las notas. La meta es la <strong>audiación</strong>: escuchar la melodía en tu mente antes de abrir la boca. Se entrena por pasos: primero reconoce las notas sin contar (líneas y espacios), luego ubica la primera nota con una referencia, y después lee por <strong>distancias</strong>: «sube un escalón», «baja dos», en vez de nota por nota.',
  'Mira la melodía de ejemplo: Do, Mi, Sol, Mi. Antes de escucharla, cántala por dentro. Luego comprueba con el audio. Ese hábito, unos minutos al día, es lo que convierte a un corista que sigue al de al lado en uno que sostiene su línea.'],
@@ -1848,9 +1894,13 @@ function staffSVG(midis,labels=true,clef='treble',opts){
   for(let v=E4+10;v<=d;v+=2){s+='<line x1="'+(x-15)+'" y1="'+(bottomY-(v-E4)*half)+'" x2="'+(x+15)+'" y2="'+(bottomY-(v-E4)*half)+'" class="staffline"/>';}
   const acc=(sp.acc&&!keyPcs.includes(((m%12)+12)%12))?'<text x="'+(x-24)+'" y="'+(y+6)+'" class="accidental">'+sp.acc+'</text>':'';
   const stemDown=d>=E4+4;
+  const dur=opts.durations?opts.durations[i]:null;
+  const openHead=dur!=null&&dur>=2;
   s+='<g class="staffnote" data-note-idx="'+i+'" data-midi="'+m+'" tabindex="0" role="button" aria-label="'+(labels?'Escuchar '+sp.label:'Nota del pentagrama')+'"><rect x="'+(x-24)+'" y="2" width="48" height="'+(h-4)+'" fill="transparent"/>'+acc;
-  s+='<line x1="'+(stemDown?x-9:x+9)+'" y1="'+y+'" x2="'+(stemDown?x-9:x+9)+'" y2="'+(stemDown?y+42:y-42)+'" class="stem"/>';
-  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" class="notehead"/>';
+  if(dur!==4)s+='<line x1="'+(stemDown?x-9:x+9)+'" y1="'+y+'" x2="'+(stemDown?x-9:x+9)+'" y2="'+(stemDown?y+42:y-42)+'" class="stem"/>';
+  if(dur!=null&&dur<1){const fx=stemDown?x-9:x+9,fy=stemDown?y+42:y-42;s+='<path d="M'+fx+' '+fy+' C'+(fx+11)+' '+(fy+(stemDown?-3:3))+' '+(fx+13)+' '+(fy+(stemDown?-11:11))+' '+(fx+6)+' '+(fy+(stemDown?-19:19))+' C'+(fx+10)+' '+(fy+(stemDown?-10:10))+' '+(fx+6)+' '+(fy+(stemDown?-7:7))+' '+fx+' '+(fy+(stemDown?-9:9))+' Z" fill="#ffe08a"/>';}
+  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" class="notehead"'+(openHead?' fill="none" stroke="#f4f7fb" stroke-width="2.4"':'')+'/>';
+  if(dur!=null)s+='<text x="'+x+'" y="16" text-anchor="middle" font-size="12.5" font-weight="850" fill="#ffe08a">'+(dur===4?'redonda · 4':dur===2?'blanca · 2':dur===1?'negra · 1':'corchea · ½')+'</text>';
   if(labels)s+='<text x="'+x+'" y="'+(opts.steps?h-34:h-6)+'" class="notelabel">'+sp.label+'</text>';
   if(opts.steps&&opts.steps[i])s+='<text x="'+(x+step/2)+'" y="'+(h-8)+'" text-anchor="middle" font-size="'+(opts.steps[i]==='st'?16:15)+'" font-weight="900" fill="'+(opts.steps[i]==='st'?'#ffe08a':'#ff8a75')+'">'+opts.steps[i]+'</text>';
   s+='</g>';
@@ -1988,7 +2038,9 @@ const RHYTHM_EXAMPLES={
  lig4:{top:4,bottom:4,bars:1,beat:.62,events:[{s:0,d:2,m:60,a:1,open:1,glide:67},{s:2,d:2,m:67,open:1}]},
  sin1:{top:4,bottom:4,bars:1,beat:.62,events:[{s:0,d:.5,m:64,flag:1},{s:.5,d:1,m:67,a:1},{s:1.5,d:.5,m:64,flag:1},{s:2,d:1,m:62},{s:3,d:1,m:60}]},
  sin2:{top:4,bottom:4,bars:1,beat:.62,events:[{s:0,d:1,m:64,a:1},{s:1,d:.5,m:67,flag:1,tie:1},{s:1.5,d:1.5,m:67,tied:1,a:1},{s:3,d:1,m:64}]},
- sin3:{top:4,bottom:4,bars:2,beat:.55,events:[{s:0,d:1,m:64,a:1},{s:1,d:1,m:62},{s:2,d:1,m:60},{s:3.5,d:.5,m:67,flag:1,tie:1,a:1,dx:-12},{s:4,d:2,m:67,tied:1,open:1},{s:6,d:2,m:64,open:1}]}
+ sin3:{top:4,bottom:4,bars:2,beat:.55,events:[{s:0,d:1,m:64,a:1},{s:1,d:1,m:62},{s:2,d:1,m:60},{s:3.5,d:.5,m:67,flag:1,tie:1,a:1,dx:-12},{s:4,d:2,m:67,tied:1,open:1},{s:6,d:2,m:64,open:1}]},
+ ana1:{top:4,bottom:4,bars:2,beat:.68,clicks:1,events:[{s:0,d:1,rest:1,count:'1'},{s:1,d:1,rest:1,count:'2'},{s:2,d:1,rest:1,count:'3'},{s:3,d:1,m:67,a:1,count:'4 · ¡entras!'},{s:4,d:2,m:72,open:1,count:'1 · uno'},{s:6,d:1,m:69,count:'3'},{s:7,d:1,m:67,count:'4'}]},
+ ana2:{top:3,bottom:4,bars:2,beat:.68,clicks:1,events:[{s:0,d:1,rest:1,count:'1'},{s:1,d:1,rest:1,count:'2'},{s:2,d:1,m:67,a:1,count:'3 · ¡entras!'},{s:3,d:2,m:72,open:1,count:'1 · uno'},{s:5,d:1,m:69,count:'3'}]}
 };
 function rhythmSVG(ex,label){
  const w=340,h=122,bottomY=88,lineGap=13,half=lineGap/2;
@@ -2003,15 +2055,16 @@ function rhythmSVG(ex,label){
  for(let b=1;b<ex.bars;b++){const x=xOf(b*beatsPerBar);s+='<line x1="'+x+'" y1="'+(bottomY-4*lineGap)+'" x2="'+x+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="2.2"/>';}
  s+='<line x1="'+(w-15)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-15)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="2.2"/>';
  s+='<line x1="'+(w-10)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-10)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="4.6"/>';
- const pos=ex.events.map(ev=>({x:xOf(ev.s+Math.min(ev.d,1)/2)+(ev.dx||0),y:yOf(ev.m)}));
+ const pos=ex.events.map(ev=>({x:xOf(ev.s+Math.min(ev.d,1)/2)+(ev.dx||0),y:ev.m!=null?yOf(ev.m):bottomY-lineGap}));
  ex.events.forEach((ev,i)=>{
+  if(ev.rest){const x=pos[i].x;s+='<g class="rhythmnote" data-rhythm-idx="'+i+'"><path d="M'+(x+6)+' '+(bottomY-42)+' C'+(x-4)+' '+(bottomY-32)+' '+(x+10)+' '+(bottomY-26)+' '+(x-2)+' '+(bottomY-16)+' C'+(x-7)+' '+(bottomY-10)+' '+(x-4)+' '+(bottomY-4)+' '+(x-8)+' '+(bottomY-8)+' C'+(x-11)+' '+(bottomY-12)+' '+(x-6)+' '+(bottomY-16)+' '+(x-2)+' '+(bottomY-16)+' C'+(x+4)+' '+(bottomY-16)+' '+(x+7)+' '+(bottomY-20)+' '+(x+5)+' '+(bottomY-26)+' C'+(x+3)+' '+(bottomY-32)+' '+(x+6)+' '+(bottomY-38)+' '+(x+6)+' '+(bottomY-42)+' Z" fill="#8fb0c9"/><text x="'+x+'" y="'+(h-5)+'" class="notelabel">'+(ev.count||'silencio')+'</text></g>';return;}
   const x=pos[i].x,y=pos[i].y,stemDown=diatonic(ev.m)>=E4+4,sx=stemDown?x-9:x+9,sy=stemDown?y+38:y-38;
   s+='<g class="rhythmnote" data-rhythm-idx="'+i+'">';
   if(ev.a)s+='<text x="'+x+'" y="'+(Math.min(y,bottomY-4*lineGap)-12)+'" fill="#ffe08a" font-size="17" font-weight="900" text-anchor="middle">&gt;</text>';
   s+='<line x1="'+sx+'" y1="'+y+'" x2="'+sx+'" y2="'+sy+'" class="stem"/>';
   if(ev.flag)s+='<path d="M'+sx+' '+sy+' C'+(sx+11)+' '+(sy+3)+' '+(sx+13)+' '+(sy+11)+' '+(sx+6)+' '+(sy+19)+' C'+(sx+10)+' '+(sy+10)+' '+(sx+6)+' '+(sy+7)+' '+sx+' '+(sy+9)+' Z" fill="#ffe08a"/>';
   s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" fill="'+(ev.open?'none':'#f4f7fb')+'" stroke="#f4f7fb" stroke-width="2.2"/>';
-  s+='<text x="'+x+'" y="'+(h-5)+'" class="notelabel">'+NAMES_ES[((ev.m%12)+12)%12]+'</text></g>';
+  s+='<text x="'+x+'" y="'+(h-5)+'" class="notelabel">'+(ev.count?ev.count+' · ':'')+NAMES_ES[((ev.m%12)+12)%12]+'</text></g>';
   if(ev.tie&&pos[i+1]){const nx=pos[i+1].x,ny=pos[i+1].y;s+='<path d="M'+(x+6)+' '+(y+13)+' C'+((x+nx)/2)+' '+(Math.max(y,ny)+24)+' '+((x+nx)/2)+' '+(Math.max(y,ny)+24)+' '+(nx-6)+' '+(ny+13)+'" fill="none" stroke="#ffe08a" stroke-width="2.6"/>';}
   if(ev.glide&&pos[i+1]){s+='<line x1="'+(x+11)+'" y1="'+y+'" x2="'+(pos[i+1].x-11)+'" y2="'+pos[i+1].y+'" stroke="#ffe08a" stroke-width="2.4" stroke-dasharray="5 4"/>';}
  });
@@ -2042,9 +2095,10 @@ function playGlide(m1,m2,when,dur){
 function playRhythm(block,key){
  const ex=RHYTHM_EXAMPLES[key];if(!ex)return;
  const groups=block?[...block.querySelectorAll('.rhythmnote')]:[];
+ if(ex.clicks){const totalBeats=(ex.bottom===8?ex.top:ex.top)*ex.bars;for(let b=0;b<totalBeats;b++){if(typeof clickSound==='function')clickSound(b%(ex.bottom===8?3:ex.top)===0,b*ex.beat);}}
  ex.events.forEach((ev,i)=>{
   setTimeout(()=>groups.forEach((g,j)=>g.classList.toggle('on',j===i)),ev.s*ex.beat*1000);
-  if(ev.tied)return; /* nota ligada: no se vuelve a atacar */
+  if(ev.rest||ev.tied)return; /* silencio o nota ligada: no se ataca */
   let dur=ev.d;for(let j=i+1;ex.events[j]&&ex.events[j].tied;j++)dur+=ex.events[j].d;
   if(ev.glide)playGlide(ev.m,ev.glide,ev.s*ex.beat,dur*ex.beat+.3);
   else playNote(ev.m,ev.s*ex.beat,dur*ex.beat+.35,ev.a?.55:.42);
@@ -2157,6 +2211,11 @@ function lessonVisualHTML(kind){
   +rhythmExampleHTML('sin2','2 · Ligada cruzando la mitad del compás:','la corchea del tiempo 2 se liga y se sostiene sobre la mitad del compás: el «tres» llega sin ataque nuevo.')
   +rhythmExampleHTML('sin3','3 · Anticipación:','la nota entra en la última corchea del compás y se sostiene en el «uno» siguiente: empuja la frase, típico en alabanza contemporánea.')
   +'<p>En los tres ejemplos el acento desplazado va marcado con <strong>&gt;</strong> y suena más fuerte. Subdivide en corcheas por dentro y cada entrada caerá en su sitio.</p></div>';
+ if(kind==='anacrusa')return '<div class="visualbox"><h4>La anacrusa en el pentagrama: mira dónde entras</h4>'
+  +'<p>Los silencios son los tiempos de <strong>espera</strong>: cuentas en silencio con el pulso. La nota con <strong>&gt;</strong> es tu <strong>entrada en anacrusa</strong>: cae en el último tiempo del compás y empuja hacia el <strong>«uno»</strong> del compás siguiente, donde la frase ya está en marcha. Escucha cada ejemplo con el metrónomo de fondo y cuenta en voz baja: verás que la entrada se siente como un impulso, no como un comienzo desde cero.</p>'
+  +rhythmExampleHTML('ana1','En 4/4 · entras en el tiempo 4:','cuentas 1, 2, 3 en silencio, entras con Sol en el 4 y llegas al Do del «uno» siguiente. Así empiezan muchísimas frases de alabanza.')
+  +rhythmExampleHTML('ana2','En 3/4 · entras en el tiempo 3:','cuentas 1, 2 en silencio, entras con Sol en el 3 y el «uno» siguiente te encuentra cantando el Do.')
+  +'<p>Clave práctica: <strong>respira en el tiempo anterior a tu entrada</strong> y mira al director en el gesto que prepara la anacrusa. Si esperas a oír el «uno» para entrar, ya llegaste tarde: la frase empezó antes.</p></div>';
  if(kind==='audiacion')return '<div class="tipbox"><h4>💡 ¿Sabías que? Audiación no es audición</h4>'
   +'<p>La <strong>audición</strong> es oír sonidos reales con los oídos. La <strong>audiación</strong> es otra cosa: escuchar la música <em>por dentro</em>, en tu mente, sin que suene nada fuera, como cuando «oyes» una canción conocida solo de pensarla.</p>'
   +'<p>Al leer una partitura, la meta es audiación: miras las notas y tu mente ya escucha la melodía antes de cantarla. Se entrena mirando, imaginando el sonido y recién entonces cantando y comprobando.</p></div>';
@@ -2852,7 +2911,7 @@ $('scaleSing').addEventListener('click',async()=>{
  $('scalePracticeBox').hidden=false;
  renderScaleSteps();syncMicButtons();
  $('scaleDetected').textContent='—';$('scaleCents').textContent='— cents';
- $('scaleMsg').textContent='Práctica en curso aquí en Escalas: canta cada nota dentro de ±25 cents durante 1,2 segundos.';
+ $('scaleMsg').textContent='Práctica en curso aquí en Escalas: canta cada nota dentro de ±30 cents durante solo 0,7 segundos y sigue, sin quedarte sin aire.';
  $('scalePracticeBox').scrollIntoView({behavior:'smooth',block:'nearest'});
  if(!micStream){
   $('scalePracticeMsg').textContent='Activa el micrófono para cantar tu respuesta. Primero escucha la nota:';
@@ -4162,6 +4221,69 @@ function guidedStart(cfg){
  startAttempt('guiada-'+guided.kind,guided.target);
  if(window.franvi)franvi.listen();
 }
+/* Secuencia a tiempo: cada nota dura lo que dura su figura (blanca=2,
+   negra=1, corchea=½ tiempos). Hay conteo previo y la melodía avanza con
+   el metrónomo aunque una nota se escape, como en el coro. Acierto de la
+   nota: afinado a ±tol durante al menos la mitad de su figura. */
+function guidedStartTimed(cfg){
+ stopGuided(false);
+ const beatMs=cfg.beatMs||833;
+ guided=Object.assign({hold:0,tol:35,index:0,timed:true,beatMs:beatMs,results:[],inTuneMs:0,windowMs:0},cfg);
+ guided.seq=cfg.seq.slice();guided.durations=cfg.durations.slice();
+ guided.target=guided.seq[0];
+ const countIn=cfg.countInBeats==null?4:cfg.countInBeats;
+ guided.startAt=Date.now()+countIn*beatMs;
+ guided.windowStart=guided.startAt;
+ guided.windowEnd=guided.windowStart+guided.durations[0]*beatMs;
+ guided.windowMs=guided.durations[0]*beatMs;
+ guided.readyAt=guided.startAt;
+ guidedSetTarget(guided.target,(cfg.labels&&cfg.labels[0])||cfg.info||'');
+ startAttempt('guiada-'+guided.kind,guided.target);
+ if(window.franvi)franvi.listen();
+ ensureAudio();
+ for(let i=0;i<countIn;i++){
+  guidedTimers.push(setTimeout(()=>{clickSound(i===0);renderBeatDots(4,i);guidedMsg('🥁 Conteo: '+(i+1)+' de '+countIn+'… respira y prepárate.');},i*beatMs));
+ }
+ let acc=countIn;
+ guided.durations.forEach((d,i)=>{
+  guidedTimers.push(setTimeout(()=>{
+   if(!guided||!guided.timed)return;
+   clickSound(i===0);
+   guidedMsg('🎵 Nota '+(i+1)+' de '+guided.seq.length+': '+((guided.labels&&guided.labels[i])||midiName(guided.seq[i]))+' · dura '+(d===2?'una blanca (2 tiempos)':d===1?'una negra (1 tiempo)':'una corchea (½ tiempo)'));
+   if(guided.onStep)guided.onStep(i);
+  },acc*beatMs));
+  acc+=d;
+ });
+ guidedTimers.push(setTimeout(()=>guidedTimedFinish(),acc*beatMs+60));
+}
+function guidedTimedNoteDone(){
+ const g=guided;if(!g||!g.timed)return;
+ const need=g.windowMs*0.5;
+ const ok=g.inTuneMs>=need;
+ g.results[g.index]=ok;
+ if(g.onNoteResult)g.onNoteResult(g.index,ok);
+ g.index++;g.inTuneMs=0;g.hold=0;
+ if(g.index<g.seq.length){
+  g.target=g.seq[g.index];g.targetFreq=null;
+  g.windowStart=g.windowEnd;
+  g.windowEnd=g.windowStart+g.durations[g.index]*g.beatMs;
+  g.windowMs=g.durations[g.index]*g.beatMs;
+  guidedSetTarget(g.target,(g.labels&&g.labels[g.index])||g.info||'');
+  startAttempt('guiada-'+g.kind,g.target);
+ }
+}
+function guidedTimedFinish(){
+ const g=guided;if(!g||!g.timed)return;
+ while(g.index<g.seq.length)guidedTimedNoteDone();
+ const okCount=g.results.filter(Boolean).length;
+ const total=g.seq.length;
+ const allOk=okCount===total;
+ const done=g.onDone,kind=g.kind;
+ finishAttempt(allOk);guidedRecord(kind,allOk);
+ stopGuided(false);
+ if(allOk&&window.franvi)franvi.celebrate();
+ if(done)done(okCount,total);
+}
 function guidedAdvance(){
  const g=guided;if(!g)return;
  g.index++;g.hold=0;g.readyAt=Date.now()+350;
@@ -4214,6 +4336,23 @@ function handleGuidedSample(freq,dt){
    guidedMsg('✅ Consonante a tiempo: '+g.hits+' / '+g.need+' («ta» en cada pulso)');
    if(g.hits>=g.need)guidedAdvance();
   }
+  return;
+ }
+ if(g.timed){
+  const now=Date.now();
+  while(guided&&g.timed&&now>=g.windowEnd&&g.index<g.seq.length)guidedTimedNoteDone();
+  if(!guided||g.index>=g.seq.length)return;
+  const centsT=Math.round((midiFloat-g.target)*100);
+  $('guidedCents').textContent=(centsT>0?'+':'')+centsT+' cents';
+  const clampedT=Math.max(-50,Math.min(50,centsT));
+  $('guidedNeedle').style.left=(50+clampedT)+'%';
+  $('guidedNeedle').style.background=Math.abs(centsT)<=g.tol?'#31df91':(centsT<0?'#36b7ff':'#ff666d');
+  sampleAttempt(centsT);
+  if(now<g.startAt)return;
+  g.windowMs=g.durations[g.index]*g.beatMs;
+  if(Math.abs(centsT)<=g.tol)g.inTuneMs+=dt*1000;
+  const elapsed=Math.min(1,(now-g.windowStart)/g.windowMs);
+  $('guidedHoldBar').style.width=Math.round(elapsed*100)+'%';
   return;
  }
  const targetFreq=g.targetFreq||midiFreq(g.target);
@@ -4284,7 +4423,19 @@ $('indepStartBtn').addEventListener('click',async()=>{
 });
 
 /* 3. Solfeo cantado */
-let solfeoMelody=[],solfeoLevelDone={};
+let solfeoMelody=[],solfeoDurations=[],solfeoLevelDone={};
+const SOLFEO_PATTERNS={1:[1,1,2,1,2],2:[1,.5,.5,1,2,2],3:[.5,.5,1,1,.5,.5,2,2]};
+function figureName(d){return d===2?'blanca · 2 tiempos':d===1?'negra · 1 tiempo':'corchea · ½ tiempo';}
+function playTimedMelody(midis,durations,beatMs,onStep){
+ ensureAudio();let acc=0;
+ durations.forEach((d,i)=>{
+  playNote(midis[i],acc*beatMs/1000,d*beatMs/1000+.12,.46);
+  if(onStep)setTimeout(()=>onStep(i),acc*beatMs);
+  acc+=d;
+ });
+ if(onStep)setTimeout(()=>onStep(-1),acc*beatMs+150);
+ return acc*beatMs;
+}
 function solfeoUnlocked(level){
  if(level===1)return true;
  const exams=(state.theory&&state.theory.exams)||{};
@@ -4309,8 +4460,10 @@ function solfeoNew(){
  const level=Number($('solfeoLevel').value);
  const [lo,hi]=guidedRange(state.voiceProfile);
  solfeoMelody=genSolfeoMelody(level,lo,hi);
+ solfeoDurations=(SOLFEO_PATTERNS[level]||SOLFEO_PATTERNS[1]).slice(0,solfeoMelody.length);
+ while(solfeoDurations.length<solfeoMelody.length)solfeoDurations.push(1);
  const clef=(state.voiceProfile&&(state.voiceProfile.type==='bajo'||state.voiceProfile.type==='baritono'))?'bass':'treble';
- $('solfeoStaff').innerHTML=staffSVG(solfeoMelody,false,clef,{});
+ $('solfeoStaff').innerHTML=staffSVG(solfeoMelody,true,clef,{durations:solfeoDurations});
  guidedMsg('🎼 Melodía nueva de Nivel '+level+'. Léela, imagina su sonido y cántala.');
  if(window.franvi)franvi.point(1500);
 }
@@ -4318,36 +4471,44 @@ $('solfeoNewBtn').addEventListener('click',solfeoNew);
 $('solfeoLevel').addEventListener('change',()=>{renderSolfeoLock();solfeoNew();});
 $('solfeoPlayBtn').addEventListener('click',()=>{
  if(!solfeoMelody.length)solfeoNew();
- playStaffExample($('solfeoStaff'),solfeoMelody);
+ const beatMs=60000/(Number($('solfeoTempo').value)||72);
+ const groups=[...$('solfeoStaff').querySelectorAll('.staffnote')];
+ playTimedMelody(solfeoMelody,solfeoDurations,beatMs,i=>{
+  groups.forEach((gr,j)=>gr.classList.toggle('on',j===i));
+ });
+ guidedMsg('🔊 Escúchala a tiempo: cada nota dura lo que dura su figura.');
 });
 $('solfeoSingBtn').addEventListener('click',async()=>{
  if(!await guidedEnsureMic())return;
  if(!solfeoMelody.length)solfeoNew();
  const level=Number($('solfeoLevel').value);
  const withRef=$('solfeoRef').checked;
+ const beatMs=60000/(Number($('solfeoTempo').value)||72);
  const begin=()=>{
-  guidedStart({kind:'solfeo',seq:solfeoMelody.slice(),tol:30,holdNeed:0.8,readyAt:Date.now()+500,
-   info:'Nota 1 de '+solfeoMelody.length+' · Nivel '+level+(withRef?' (con referencia)':' (¡a primera vista, sin referencia!)'),
-   labels:solfeoMelody.map((m,i)=>'Nota '+(i+1)+' de '+solfeoMelody.length),
-   onStep:i=>{
-    const groups=[...$('solfeoStaff').querySelectorAll('.staffnote')];
-    groups.forEach((gr,j)=>gr.classList.toggle('on',j===i));
-   },
-   onDone:()=>{
-    const g=guidedState();
-    if(!withRef){g.solfeoDone[level]=(g.solfeoDone[level]||0)+1;saveState();}
-    renderSolfeoLock();
-    const groups=[...$('solfeoStaff').querySelectorAll('.staffnote')];
-    groups.forEach(gr=>gr.classList.add('on'));
-    guidedMsg('🎉 ¡Melodía leída y cantada completa!'+(withRef?' Ahora prueba sin referencia para desbloquear el siguiente nivel.':' Sin referencia: eso es leer de verdad.'));
-   }});
   const groups=[...$('solfeoStaff').querySelectorAll('.staffnote')];
-  groups.forEach((gr,j)=>gr.classList.toggle('on',j===0));
+  groups.forEach(gr=>gr.classList.remove('on','ok','miss','current'));
+  guidedStartTimed({kind:'solfeo',seq:solfeoMelody.slice(),durations:solfeoDurations.slice(),beatMs:beatMs,tol:35,countInBeats:4,
+   info:'Nivel '+level+(withRef?' (con referencia)':' (¡a primera vista, sin referencia!)'),
+   labels:solfeoMelody.map((m,i)=>'Nota '+(i+1)+' de '+solfeoMelody.length+' · '+figureName(solfeoDurations[i])),
+   onStep:i=>{groups.forEach((gr,j)=>{gr.classList.toggle('current',j===i);gr.classList.toggle('on',j===i);});},
+   onNoteResult:(i,ok)=>{if(groups[i]){groups[i].classList.remove('current','on');groups[i].classList.add(ok?'ok':'miss');}},
+   onDone:(okCount,total)=>{
+    const g=guidedState();
+    const passed=okCount>=Math.ceil(total*0.7);
+    if(passed&&!withRef){g.solfeoDone[level]=(g.solfeoDone[level]||0)+1;saveState();}
+    renderSolfeoLock();
+    guidedMsg(passed
+     ?'🎉 ¡Melodía cantada a tiempo: '+okCount+' de '+total+' notas en su figura!'+(withRef?' Ahora prueba sin referencia para desbloquear el siguiente nivel.':' Sin referencia: eso es leer de verdad.')
+     :'🎼 Lograste '+okCount+' de '+total+' notas a tiempo. Las verdes salieron en su figura; las rojas se escaparon. Escúchala otra vez contando los tiempos y reintenta: la melodía no se detiene, igual que en el coro.');
+   }});
  };
  if(withRef){
-  playStaffExample($('solfeoStaff'),solfeoMelody);
-  guidedMsg('🔊 Escucha la melodía… y luego cántala nota a nota.');
-  setTimeout(begin,solfeoMelody.length*550+700);
+  const groups=[...$('solfeoStaff').querySelectorAll('.staffnote')];
+  const totalMs=playTimedMelody(solfeoMelody,solfeoDurations,beatMs,i=>{
+   groups.forEach((gr,j)=>gr.classList.toggle('on',j===i));
+  });
+  guidedMsg('🔊 Escucha la melodía a tiempo… y luego cántala con el conteo, sin detenerte en ninguna nota más de lo que dura su figura.');
+  setTimeout(begin,totalMs+800);
  }else begin();
 });
 
@@ -4417,7 +4578,8 @@ $('entryStartBtn').addEventListener('click',async()=>{
  const totalBeats=bars*cfg.beats;
  const expectedAt=startAt+totalBeats*beatMs; /* anacrusa: último tiempo antes del uno siguiente = inicio del compás siguiente menos un tiempo... */
  /* Entrada en anacrusa: un tiempo antes del «uno» que sigue a los compases de espera */
- const entryAt=startAt+(totalBeats-1)*beatMs+beatMs; /* = startAt+totalBeats*beatMs, el uno; ajustamos abajo */
+ renderEntryStaff(target,cfg);
+ $('entryCount').textContent='Escucha tu nota…';
  guidedStart({kind:'entrada',target:target,readyAt:startAt+totalBeats*beatMs-beatMs-600,expectedAt:startAt+totalBeats*beatMs-beatMs,
   info:'Espera '+bars+(bars===1?' compás':' compases')+' en silencio y entra cantando '+midiName(target)+' en la anacrusa (último tiempo antes del uno).'});
  guidedMsg('🔊 Escucha tu nota… el conteo empieza ya. Cuenta en silencio y respira en el tiempo anterior a tu entrada.');
@@ -4425,8 +4587,17 @@ $('entryStartBtn').addEventListener('click',async()=>{
   const at=startAt+i*beatMs;
   guidedTimers.push(setTimeout(()=>{
    clickSound(i%cfg.beats===0);
+   const isEntry=i===totalBeats-1;
    renderBeatDots(cfg.beats,i%cfg.beats);
-   if(i<totalBeats)guidedMsg('🥁 Compás '+(Math.floor(i/cfg.beats)+1)+' · tiempo '+(i%cfg.beats+1)+' de '+cfg.beats+'…'+(i===totalBeats-2?' ¡Prepárate: en el siguiente tiempo entras en la anacrusa!':''));
+   const dots=[...$('beatDots').children];
+   if(isEntry&&dots[i%cfg.beats])dots[i%cfg.beats].classList.add('entry');
+   if(i<totalBeats){
+    $('entryCount').textContent=isEntry?'¡AHORA! Entra en la anacrusa 🎵':('Compás '+(Math.floor(i/cfg.beats)+1)+' · tiempo '+(i%cfg.beats+1)+' de '+cfg.beats);
+    guidedMsg(isEntry?'🎵 ¡AHORA! Canta '+midiName(target)+' en la anacrusa, empujando hacia el uno.'
+     :'🥁 Compás '+(Math.floor(i/cfg.beats)+1)+' · tiempo '+(i%cfg.beats+1)+' de '+cfg.beats+'…'+(i===totalBeats-2?' ¡Respira: en el siguiente tiempo entras en la anacrusa!':''));
+   }else{
+    $('entryCount').textContent='1 · el «uno»: ya deberías estar cantando';
+   }
   },Math.max(0,at-Date.now())));
  }
  guidedTimers.push(setTimeout(()=>{
@@ -4453,6 +4624,7 @@ $('chordTuneStartBtn').addEventListener('click',async()=>{
  const justFreq=midiFreq(root)*ratio;
  const jc=justCents(role);
  $('chordTuneInfo').textContent='Acorde de '+midiName(root)+' mayor. Tu nota: '+midiName(target)+' ('+role+'). Afinación justa: '+(jc>0?'+':'')+jc+' cents frente al piano temperado.';
+ $('chordStaff').innerHTML='<p class="small" style="font-size:15px;margin:8px 0 2px"><strong>Tu acorde, escrito:</strong> fundamental, tercera y quinta. Tu nota es la <strong>'+role+'</strong> ('+midiName(target)+').</p>'+staffSVG([root,root+4,root+7],true,'treble',{});
  guidedStart({kind:'acorde-justo',target:target,targetFreq:justFreq,tol:20,holdNeed:1.5,readyAt:Date.now()+900,
   info:'Sostén la '+role+' ('+midiName(target)+') buscando el punto dulce del acorde.',
   centsExtra:c=>' frente a la justa · '+(c+jc>0?'+':'')+(c+jc)+' frente al piano',
@@ -4469,7 +4641,7 @@ $('fraseoMode').addEventListener('change',()=>{
  $('fraseoCriteria').innerHTML=mode==='vocales'
   ?'<strong>Cómo avanzas:</strong> cada vocal dentro de <strong>±30 cents</strong> durante <strong>1 segundo</strong>, sin que la nota se mueva al cambiar de vocal.'
   :mode==='frase'
-  ?'<strong>Cómo avanzas:</strong> canta cada nota de la frase dentro de <strong>±35 cents</strong> durante <strong>0,9 segundos</strong> y respira solo donde marca 🌬️.'
+  ?'<strong>Cómo avanzas, a tiempo:</strong> tras el conteo, cada sílaba dura lo que dura su figura (negra = 1 tiempo, la última blanca = 2). Aciertas la nota si estás a <strong>±35 cents</strong> al menos la mitad de su figura; la frase no se detiene. Respira solo donde marca 🌬️.'
   :'<strong>Cómo avanzas:</strong> di «ta» cantando la nota indicada justo en cada pulso del metrónomo; necesitas <strong>8 consonantes a tiempo</strong> y afinadas a ±50 cents.';
 });
 $('fraseoStartBtn').addEventListener('click',async()=>{
@@ -4487,13 +4659,19 @@ $('fraseoStartBtn').addEventListener('click',async()=>{
  }else if(mode==='frase'){
   const root=Math.max(lo,Math.min(hi-7,center-4));
   const seq=[root,root+4,root+7,root+4,root+5,root+4,root+2,root];
+  const durations=[1,1,1,2,1,1,1,2]; /* negras de 1 tiempo; «ia» en blanca de 2 */
   const syll=['A-','le-','lu-','ia 🌬️ respira','A-','le-','lu-','ia'];
-  playSequence(seq,0.55,1.1);
-  guidedStart({kind:'fraseo',seq:seq,tol:35,holdNeed:0.9,readyAt:Date.now()+seq.length*550+800,
-   labels:seq.map((m,i)=>'«'+syll[i]+'» · '+midiName(m)),
-   info:'Frase «Aleluya» con respiración marcada',
-   onDone:()=>guidedMsg('🎉 ¡Frase completa con su respiración en su sitio! Frasear juntos es sonar como un solo coro.')});
-  guidedMsg('🔊 Escucha la frase… respira donde marca 🌬️ y luego cántala.');
+  const beatMs=750; /* 80 ppm */
+  const totalMs=playTimedMelody(seq,durations,beatMs,null);
+  guidedMsg('🔊 Escucha la frase a tiempo… respira donde marca 🌬️. Luego viene el conteo y la cantas sin detenerte: cada sílaba dura lo que dura su figura.');
+  setTimeout(()=>{
+   guidedStartTimed({kind:'fraseo',seq:seq,durations:durations,beatMs:beatMs,tol:35,countInBeats:4,
+    labels:seq.map((m,i)=>'«'+syll[i]+'» · '+midiName(m)+' · '+figureName(durations[i])),
+    info:'Frase «Aleluya» con respiración marcada, a tiempo de figura',
+    onDone:(okCount,total)=>guidedMsg(okCount>=6
+     ?'🎉 ¡Frase completa a tiempo ('+okCount+' de '+total+') con su respiración en su sitio! Frasear juntos es sonar como un solo coro.'
+     :'🎼 Lograste '+okCount+' de '+total+' sílabas en su figura. Escúchala contando los tiempos y reintenta sin quedarte en ninguna nota.')});
+  },totalMs+800);
  }else{
   const bpm=80;
   guidedStart({kind:'consonantes',target:center,readyAt:Date.now()+1200,bpm:bpm,need:8,hits:0,countedBeat:-1,
@@ -4626,6 +4804,65 @@ if(_practiceStartBtn){
  },true);
 }
 
+/* Pentagrama de la entrada: compás de espera con silencios contados y tu
+   nota escrita exactamente en el tiempo de la anacrusa. */
+function entryStaffHTML(target,cfg){
+ const beats=cfg?cfg.beats:4;
+ const clef=(state.voiceProfile&&(state.voiceProfile.type==='bajo'||state.voiceProfile.type==='baritono'))?'bass':'treble';
+ const events=[];
+ for(let i=0;i<beats-1;i++)events.push({s:i,d:1,rest:1,count:String(i+1)+' · espera'});
+ events.push({s:beats-1,d:1,m:target,a:1,count:beats+' · ¡entras!'});
+ events.push({s:beats,d:2,m:target,open:1,count:'1 · uno'});
+ const ex={top:cfg?cfg.meter:4,bottom:cfg&&cfg.meter===6?8:4,bars:2,beat:.68,events:events};
+ /* rhythmSVG dibuja en clave de sol; para voces graves la nota se muestra
+    igual de clara con su nombre, y el conteo manda. */
+ return rhythmSVG(ex,'Tu entrada en la anacrusa');
+}
+function renderEntryStaff(target,cfg){
+ const box=$('entryStaff');if(!box)return;
+ const t=target!=null?target:(state.voiceProfile?state.voiceProfile.center:62);
+ box.innerHTML='<p class="small" style="font-size:15px;margin:8px 0 2px"><strong>Tu entrada, escrita:</strong> esperas contando y cantas <strong>'+midiName(t)+'</strong> en el último tiempo, la anacrusa, empujando hacia el «uno».</p>'+entryStaffHTML(t,cfg||metroConfig());
+}
+/* Ejemplos visuales de cada práctica guiada, antes de hacerla. */
+function renderGuidedExamples(){
+ const clef=(state.voiceProfile&&(state.voiceProfile.type==='bajo'||state.voiceProfile.type==='baritono'))?'bass':'treble';
+ const center=state.voiceProfile?state.voiceProfile.center:62;
+ const root=Math.max(48,Math.min(65,center-4));
+ const set=(id,html)=>{const el=$(id);if(el)el.innerHTML=html;};
+ set('indepExampleStaff',staffSVG([48,52,55,60],true,'treble',{}));
+ set('solfeoExampleStaff',staffSVG([root,root+2,root+4,root+5,root+4],true,clef,{durations:[2,1,1,.5,.5]}));
+ set('entryExampleStaff',entryStaffHTML(center,{beats:4,meter:4}));
+ set('chordExampleStaff',staffSVG([60,64,67],true,'treble',{}));
+ const fraseRoot=Math.max(48,Math.min(60,center-4));
+ set('fraseoExampleStaff',staffSVG([fraseRoot,fraseRoot+4,fraseRoot+7,fraseRoot+4,fraseRoot+5,fraseRoot+4,fraseRoot+2,fraseRoot],true,clef,{durations:[1,1,1,2,1,1,1,2]}));
+ renderEntryStaff(null,null);
+}
+$('indepExampleBtn').addEventListener('click',()=>{[48,52,55,60].forEach(m=>playNote(m,0,2.6,.3));guidedMsg('🔊 Acorde de ejemplo: bajo Do, tenor Mi, contralto Sol, soprano Do. Cada cuerda sostiene su nota.');});
+$('solfeoExampleBtn').addEventListener('click',()=>{
+ const center=state.voiceProfile?state.voiceProfile.center:62;
+ const root=Math.max(48,Math.min(65,center-4));
+ const groups=[...$('solfeoExampleStaff').querySelectorAll('.staffnote')];
+ playTimedMelody([root,root+2,root+4,root+5,root+4],[2,1,1,.5,.5],833,i=>groups.forEach((gr,j)=>gr.classList.toggle('on',j===i)));
+ guidedMsg('🔊 Blanca (2 tiempos), negra, negra, corchea, corchea: cada nota dura lo que dura su figura.');
+});
+$('entryExampleBtn').addEventListener('click',()=>{
+ const center=state.voiceProfile?state.voiceProfile.center:62;
+ ensureAudio();
+ for(let i=0;i<6;i++)clickSound(i===0||i===4,i*.68);
+ playNote(center,3*.68,.8,.5);playNote(center,4*.68,1.5,.5);
+ $('entryCount').textContent='Ejemplo: 1… 2… 3… ¡4 entras! → 1';
+ guidedMsg('🔊 Cuenta 1, 2, 3 en silencio: la nota entra en el 4, la anacrusa, y empuja hacia el uno.');
+});
+$('chordExampleBtn').addEventListener('click',()=>{[60,64,67].forEach(m=>playNote(m,0,2.8,.32));guidedMsg('🔊 Do mayor: Do, Mi, Sol. La tercera (Mi) es la del punto dulce, un poco baja contra el acorde.');});
+$('fraseoExampleBtn').addEventListener('click',()=>{
+ const center=state.voiceProfile?state.voiceProfile.center:62;
+ const root=Math.max(48,Math.min(60,center-4));
+ const seq=[root,root+4,root+7,root+4,root+5,root+4,root+2,root];
+ const groups=[...$('fraseoExampleStaff').querySelectorAll('.staffnote')];
+ playTimedMelody(seq,[1,1,1,2,1,1,1,2],750,i=>groups.forEach((gr,j)=>gr.classList.toggle('on',j===i)));
+ guidedMsg('🔊 «A-le-lu-ia»: negras de 1 tiempo y la «ia» en blanca de 2. Respira donde marca 🌬️.');
+});
+renderGuidedExamples();
 renderSolfeoLock();fillRefNotes();renderBeatDots(4,-1);renderLoopInfo();
 
 renderProgress();
