@@ -522,7 +522,7 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
   <label for="solfeoTempo">Tempo del ejercicio (la negra vale 1 tiempo)</label>
   <select id="solfeoTempo"><option value="60">Lento · 60 ppm (negra = 1 s, blanca = 2 s)</option><option value="72" selected>Cómodo · 72 ppm</option><option value="84">Ágil · 84 ppm</option></select>
   <div id="solfeoStaff" style="overflow-x:auto"></div>
-  <div class="criteria"><strong>Cómo avanzas, a la par del tiempo:</strong> hay conteo de 4 tiempos y luego cada nota tiene <strong>su ventana exacta según la figura</strong> (blanca = 2 tiempos, negra = 1, corchea = ½). Aciertas la nota si estás afinado a <strong>±35 cents</strong> durante un tramo corto de su figura (35 % de su duración). La franja verde se llena en ese mismo tiempo corto: si se llena, la nota ya cuenta. La melodía <strong>no se detiene a esperarte</strong>: si una nota se te escapa, sigue con la siguiente, como en el coro. Al final verás cuántas lograste.</div>
+  <div class="criteria"><strong>Cómo avanzas, a la par del tiempo:</strong> hay conteo de 4 tiempos y luego cada nota tiene <strong>su ventana exacta según la figura</strong> (blanca = 2 tiempos, negra = 1, corchea = ½). Aciertas la nota si estás afinado a <strong>±35 cents</strong> un instante corto (a 72 ppm: corchea ≈0,09 s, negra ≈0,17 s, blanca ≈0,28 s). La franja verde se llena en ese mismo instante: si se llena, la nota ya cuenta. Y si entras un poco antes o un poco después (hasta ~0,2 s), también cuenta. La melodía <strong>no se detiene a esperarte</strong>: si una nota se te escapa, sigue con la siguiente, como en el coro. Al final verás cuántas lograste.</div>
   <div class="row" style="flex-wrap:wrap"><button class="btn goldbtn" id="solfeoNewBtn">🎼 Nueva melodía</button><button class="btn" id="solfeoPlayBtn">🔊 Escuchar melodía</button><button class="btn primary" id="solfeoSingBtn">🎙 Cantarla</button></div>
   <p class="small" id="solfeoScore" style="font-size:15px"></p>
  </div>
@@ -4245,12 +4245,19 @@ function guidedStart(cfg){
 /* Secuencia a tiempo: cada nota dura lo que dura su figura (blanca=2,
    negra=1, corchea=½ tiempos). Hay conteo previo y la melodía avanza con
    el metrónomo aunque una nota se escape, como en el coro. Acierto de la
-   nota: afinado a ±tol durante el 35 % de su figura; la franja verde
-   se llena en ese mismo tiempo corto y el acierto se marca en cuanto se llena. */
+   nota: afinado a ±tol un instante corto con piso/techo absoluto
+   (20 % de la figura, entre 90 y 280 ms: a 72 ppm corchea≈90 ms,
+   negra≈167 ms, blanca≈280 ms), porque la latencia de detección y el
+   arranque de la voz se comían el 35 % en las figuras cortas. Además hay
+   tolerancia de entrada de ±220 ms: cantar la nota siguiente un poco
+   antes la pre-acredita, y llegar un poco tarde aún puede asegurar la
+   anterior. La franja verde se llena en ese mismo tiempo corto. */
+function timedNeedMs(windowMs){return Math.max(90,Math.min(280,windowMs*0.20));}
+const TIMED_GRACE_MS=220;
 function guidedStartTimed(cfg){
  stopGuided(false);
  const beatMs=cfg.beatMs||833;
- guided=Object.assign({hold:0,tol:35,index:0,timed:true,beatMs:beatMs,results:[],inTuneMs:0,windowMs:0},cfg);
+ guided=Object.assign({hold:0,tol:35,index:0,timed:true,beatMs:beatMs,results:[],inTuneMs:0,nextInTuneMs:0,prevPending:null,windowMs:0},cfg);
  guided.seq=cfg.seq.slice();guided.durations=cfg.durations.slice();
  guided.target=guided.seq[0];
  const countIn=cfg.countInBeats==null?4:cfg.countInBeats;
@@ -4276,21 +4283,27 @@ function guidedStartTimed(cfg){
   },acc*beatMs));
   acc+=d;
  });
- guidedTimers.push(setTimeout(()=>guidedTimedFinish(),acc*beatMs+60));
+ guidedTimers.push(setTimeout(()=>guidedTimedFinish(),acc*beatMs+TIMED_GRACE_MS+60));
 }
 function guidedTimedNoteDone(){
  const g=guided;if(!g||!g.timed)return;
- const need=g.windowMs*0.35;
+ const need=timedNeedMs(g.windowMs);
  const ok=g.inTuneMs>=need;
  g.results[g.index]=ok;
  if(g.onNoteResult)g.onNoteResult(g.index,ok);
- g.index++;g.inTuneMs=0;g.hold=0;g.earlyOk=false;
+ /* Si quedó cerca, aún puede asegurarse llegando un poco tarde:
+    se sigue evaluando esa nota durante la gracia de entrada. */
+ g.prevPending=ok?null:{index:g.index,target:g.seq[g.index],need:need,inTuneMs:g.inTuneMs,until:g.windowEnd+TIMED_GRACE_MS};
+ g.index++;g.inTuneMs=g.nextInTuneMs||0;g.nextInTuneMs=0;g.hold=0;g.earlyOk=false;
  if(g.index<g.seq.length){
   g.target=g.seq[g.index];g.targetFreq=null;
   g.windowStart=g.windowEnd;
   g.windowEnd=g.windowStart+g.durations[g.index]*g.beatMs;
   g.windowMs=g.durations[g.index]*g.beatMs;
   guidedSetTarget(g.target,(g.labels&&g.labels[g.index])||g.info||'');
+  const needNow=timedNeedMs(g.windowMs);
+  $('guidedHoldBar').style.width=Math.min(100,Math.round(100*g.inTuneMs/needNow))+'%';
+  if(g.inTuneMs>=needNow){g.earlyOk=true;if(g.onNoteResult)g.onNoteResult(g.index,true);}
   startAttempt('guiada-'+g.kind,g.target);
  }
 }
@@ -4363,17 +4376,48 @@ function handleGuidedSample(freq,dt){
  if(g.timed){
   const now=Date.now();
   while(guided&&g.timed&&now>=g.windowEnd&&g.index<g.seq.length)guidedTimedNoteDone();
-  if(!guided||g.index>=g.seq.length)return;
+  if(!guided)return;
+  if(g.index>=g.seq.length){
+   /* Gracia final: llegar un poco tarde aún asegura la última nota. */
+   if(g.prevPending&&now<=g.prevPending.until&&Math.abs((midiFloat-g.prevPending.target)*100)<=g.tol){
+    g.prevPending.inTuneMs+=dt*1000;
+    if(g.prevPending.inTuneMs>=g.prevPending.need){
+     g.results[g.prevPending.index]=true;
+     if(g.onNoteResult)g.onNoteResult(g.prevPending.index,true);
+     g.prevPending=null;
+    }
+   }
+   return;
+  }
   const centsT=Math.round((midiFloat-g.target)*100);
   $('guidedCents').textContent=(centsT>0?'+':'')+centsT+' cents';
   const clampedT=Math.max(-50,Math.min(50,centsT));
   $('guidedNeedle').style.left=(50+clampedT)+'%';
   $('guidedNeedle').style.background=Math.abs(centsT)<=g.tol?'#31df91':(centsT<0?'#36b7ff':'#ff666d');
   sampleAttempt(centsT);
-  if(now<g.startAt)return;
+  if(now<g.startAt){
+   /* Anticipar la primera nota en el último tramo del conteo también cuenta. */
+   if(now>=g.startAt-TIMED_GRACE_MS&&Math.abs(centsT)<=g.tol)g.inTuneMs+=dt*1000;
+   return;
+  }
   g.windowMs=g.durations[g.index]*g.beatMs;
   if(Math.abs(centsT)<=g.tol)g.inTuneMs+=dt*1000;
-  const needMs=g.windowMs*0.35;
+  /* Tolerancia de entrada: llegar un poco tarde aún asegura la nota anterior. */
+  if(g.prevPending){
+   if(now>g.prevPending.until)g.prevPending=null;
+   else if(Math.abs((midiFloat-g.prevPending.target)*100)<=g.tol){
+    g.prevPending.inTuneMs+=dt*1000;
+    if(g.prevPending.inTuneMs>=g.prevPending.need){
+     g.results[g.prevPending.index]=true;
+     if(g.onNoteResult)g.onNoteResult(g.prevPending.index,true);
+     g.prevPending=null;
+    }
+   }
+  }
+  /* Anticipar la nota siguiente un poco antes la pre-acredita. */
+  if(g.index+1<g.seq.length&&now>=g.windowEnd-TIMED_GRACE_MS&&
+     Math.abs((midiFloat-g.seq[g.index+1])*100)<=g.tol)g.nextInTuneMs+=dt*1000;
+  const needMs=timedNeedMs(g.windowMs);
   $('guidedHoldBar').style.width=Math.min(100,Math.round(100*g.inTuneMs/needMs))+'%';
   if(!g.earlyOk&&g.inTuneMs>=needMs){g.earlyOk=true;
    if(g.onNoteResult)g.onNoteResult(g.index,true);
@@ -4667,7 +4711,7 @@ $('fraseoMode').addEventListener('change',()=>{
  $('fraseoCriteria').innerHTML=mode==='vocales'
   ?'<strong>Cómo avanzas:</strong> cada vocal dentro de <strong>±30 cents</strong> durante <strong>1 segundo</strong>, sin que la nota se mueva al cambiar de vocal.'
   :mode==='frase'
-  ?'<strong>Cómo avanzas, a tiempo:</strong> tras el conteo, cada sílaba dura lo que dura su figura (negra = 1 tiempo, la última blanca = 2). Aciertas la nota si estás a <strong>±35 cents</strong> un tramo corto de su figura (35 % de su duración, la franja verde se llena en ese tiempo); la frase no se detiene. Respira solo donde marca 🌬️.'
+  ?'<strong>Cómo avanzas, a tiempo:</strong> tras el conteo, cada sílaba dura lo que dura su figura (negra = 1 tiempo, la última blanca = 2). Aciertas la nota si estás a <strong>±35 cents</strong> un instante corto (negra ≈0,15 s, blanca ≈0,28 s; la franja verde se llena en ese instante, y entrar ~0,2 s antes o después también cuenta); la frase no se detiene. Respira solo donde marca 🌬️.'
   :'<strong>Cómo avanzas:</strong> di «ta» cantando la nota indicada justo en cada pulso del metrónomo; necesitas <strong>8 consonantes a tiempo</strong> y afinadas a ±50 cents.';
 });
 $('fraseoStartBtn').addEventListener('click',async()=>{
