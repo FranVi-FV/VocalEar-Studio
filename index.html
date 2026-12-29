@@ -522,7 +522,7 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
   <label for="solfeoTempo">Tempo del ejercicio (la negra vale 1 tiempo)</label>
   <select id="solfeoTempo"><option value="60">Lento · 60 ppm (negra = 1 s, blanca = 2 s)</option><option value="72" selected>Cómodo · 72 ppm</option><option value="84">Ágil · 84 ppm</option></select>
   <div id="solfeoStaff" style="overflow-x:auto"></div>
-  <div class="criteria"><strong>Cómo avanzas, a la par del tiempo:</strong> hay conteo de 4 tiempos y luego cada nota tiene <strong>su ventana exacta según la figura</strong> (blanca = 2 tiempos, negra = 1, corchea = ½). Aciertas la nota si estás afinado a <strong>±35 cents</strong> un instante corto (a 72 ppm: corchea ≈0,09 s, negra ≈0,17 s, blanca ≈0,28 s). La franja verde se llena en ese mismo instante: si se llena, la nota ya cuenta. Y si entras un poco antes o un poco después (hasta ~0,2 s), también cuenta. La melodía <strong>no se detiene a esperarte</strong>: si una nota se te escapa, sigue con la siguiente, como en el coro. Al final verás cuántas lograste.</div>
+  <div class="criteria"><strong>Cómo avanzas, a la par del tiempo:</strong> hay conteo de 4 tiempos y luego cada nota tiene <strong>su ventana exacta según la figura</strong> (blanca = 2 tiempos, negra = 1, corchea = ½). Aciertas la nota si sumas un instante corto afinado a <strong>±40 cents</strong> dentro de su figura (a 72 ppm: corchea ≈0,07 s, negra ≈0,12 s, blanca ≈0,23 s; no tiene que ser seguido, se va acumulando). La franja verde se llena con ese tiempo acumulado: si se llena, la nota ya cuenta. Y si entras un poco antes o un poco después (hasta ~0,3 s), también cuenta. La melodía <strong>no se detiene a esperarte</strong>: si una nota se te escapa, sigue con la siguiente, como en el coro. Al final verás cuántas lograste.</div>
   <div class="row" style="flex-wrap:wrap"><button class="btn goldbtn" id="solfeoNewBtn">🎼 Nueva melodía</button><button class="btn" id="solfeoPlayBtn">🔊 Escuchar melodía</button><button class="btn primary" id="solfeoSingBtn">🎙 Cantarla</button></div>
   <p class="small" id="solfeoScore" style="font-size:15px"></p>
  </div>
@@ -1375,6 +1375,7 @@ function exerciseFeedback(cents){
  const eb=$('exerciseHoldBar');if(eb)eb.style.width=Math.min(100,100*holdTime/HOLD_TARGET)+'%';
 }
 function setPitch(freq,dt){
+ const rawFreq=freq;
  pitchHistory.push(freq);if(pitchHistory.length>5)pitchHistory.shift();
  const sorted=[...pitchHistory].sort((a,b)=>a-b);
  const median=sorted[Math.floor(sorted.length/2)];
@@ -1398,7 +1399,7 @@ function setPitch(freq,dt){
  $('status').style.color=color;
  $('status').textContent=absC<=10?'¡AFINADA! ✓':inTune?'MUY CERCA · MANTÉN':(centsTarget<0?'BAJA · SUBE UN POCO':'ALTA · BAJA UN POCO');
  if(state.bestCents==null||absC<state.bestCents){state.bestCents=absC;}
- if(typeof guided!=='undefined'&&guided){handleGuidedSample(freq,dt);return;}
+ if(typeof guided!=='undefined'&&guided){handleGuidedSample(guided.timed?rawFreq:freq,dt);return;}
  if(warmupSession&&warmupSession.phase==='singing'){
   updateWarmupUI(midi,centsTarget);
   if(Date.now()>=(warmupSession.readyAt||0)){
@@ -1491,7 +1492,10 @@ function tick(now){
  analyser.getFloatTimeDomainData(buf);
  const f=detectPitch(buf,audioCtx.sampleRate);
  if(f>0){
-  if(now-lastUiUpdate>70){setPitch(f,Math.max(dt,0.07));lastUiUpdate=now;}
+  /* En ejercicios a tiempo de figura se muestrea cada ~35 ms: a 70 ms
+     una negra solo daba ~12 frames y el suavizado se comía la ventana. */
+  const fastTimed=(typeof guided!=='undefined'&&guided&&guided.timed);
+  if(now-lastUiUpdate>(fastTimed?35:70)){setPitch(f,Math.min(0.08,(now-lastUiUpdate)/1000));lastUiUpdate=now;}
  }else{
   clearPitch();
   if(earSing&&!earSing.done)earSing.hold=Math.max(0,earSing.hold-dt);
@@ -4245,19 +4249,24 @@ function guidedStart(cfg){
 /* Secuencia a tiempo: cada nota dura lo que dura su figura (blanca=2,
    negra=1, corchea=½ tiempos). Hay conteo previo y la melodía avanza con
    el metrónomo aunque una nota se escape, como en el coro. Acierto de la
-   nota: afinado a ±tol un instante corto con piso/techo absoluto
-   (20 % de la figura, entre 90 y 280 ms: a 72 ppm corchea≈90 ms,
-   negra≈167 ms, blanca≈280 ms), porque la latencia de detección y el
-   arranque de la voz se comían el 35 % en las figuras cortas. Además hay
-   tolerancia de entrada de ±220 ms: cantar la nota siguiente un poco
+   nota: frames afinados a ±tol ACUMULADOS dentro de la ventana ampliada
+   (no racha continua: un frame inestable no borra lo ya sumado), un
+   instante corto con piso/techo absoluto (14 % de la figura, entre 70 y
+   240 ms: a 72 ppm corchea≈70 ms, negra≈117 ms, blanca≈233 ms). La
+   evaluación usa la frecuencia cruda muestreada cada ~35 ms, sin la
+   mediana/EMA del afinador: ese suavizado tardaba varios cientos de ms
+   en seguir el cambio de nota y las negras salían rojas aunque se
+   cantaran bien (simulado: negras 32-44 % antes, 100 % después; nota
+   equivocada ~0 %). Además hay tolerancia de entrada de ±300 ms:
+   cantar la nota siguiente un poco
    antes la pre-acredita, y llegar un poco tarde aún puede asegurar la
    anterior. La franja verde se llena en ese mismo tiempo corto. */
-function timedNeedMs(windowMs){return Math.max(90,Math.min(280,windowMs*0.20));}
-const TIMED_GRACE_MS=220;
+function timedNeedMs(windowMs){return Math.max(70,Math.min(240,windowMs*0.14));}
+const TIMED_GRACE_MS=300;
 function guidedStartTimed(cfg){
  stopGuided(false);
  const beatMs=cfg.beatMs||833;
- guided=Object.assign({hold:0,tol:35,index:0,timed:true,beatMs:beatMs,results:[],inTuneMs:0,nextInTuneMs:0,prevPending:null,windowMs:0},cfg);
+ guided=Object.assign({hold:0,tol:40,index:0,timed:true,beatMs:beatMs,results:[],inTuneMs:0,nextInTuneMs:0,prevPending:null,windowMs:0},cfg);
  guided.seq=cfg.seq.slice();guided.durations=cfg.durations.slice();
  guided.target=guided.seq[0];
  const countIn=cfg.countInBeats==null?4:cfg.countInBeats;
@@ -4556,7 +4565,7 @@ $('solfeoSingBtn').addEventListener('click',async()=>{
  const begin=()=>{
   const groups=[...$('solfeoStaff').querySelectorAll('.staffnote')];
   groups.forEach(gr=>gr.classList.remove('on','ok','miss','current'));
-  guidedStartTimed({kind:'solfeo',seq:solfeoMelody.slice(),durations:solfeoDurations.slice(),beatMs:beatMs,tol:35,countInBeats:4,
+  guidedStartTimed({kind:'solfeo',seq:solfeoMelody.slice(),durations:solfeoDurations.slice(),beatMs:beatMs,tol:40,countInBeats:4,
    info:'Nivel '+level+(withRef?' (con referencia)':' (¡a primera vista, sin referencia!)'),
    labels:solfeoMelody.map((m,i)=>'Nota '+(i+1)+' de '+solfeoMelody.length+' · '+figureName(solfeoDurations[i])),
    onStep:i=>{groups.forEach((gr,j)=>{gr.classList.toggle('current',j===i);gr.classList.toggle('on',j===i);});},
@@ -4711,7 +4720,7 @@ $('fraseoMode').addEventListener('change',()=>{
  $('fraseoCriteria').innerHTML=mode==='vocales'
   ?'<strong>Cómo avanzas:</strong> cada vocal dentro de <strong>±30 cents</strong> durante <strong>1 segundo</strong>, sin que la nota se mueva al cambiar de vocal.'
   :mode==='frase'
-  ?'<strong>Cómo avanzas, a tiempo:</strong> tras el conteo, cada sílaba dura lo que dura su figura (negra = 1 tiempo, la última blanca = 2). Aciertas la nota si estás a <strong>±35 cents</strong> un instante corto (negra ≈0,15 s, blanca ≈0,28 s; la franja verde se llena en ese instante, y entrar ~0,2 s antes o después también cuenta); la frase no se detiene. Respira solo donde marca 🌬️.'
+  ?'<strong>Cómo avanzas, a tiempo:</strong> tras el conteo, cada sílaba dura lo que dura su figura (negra = 1 tiempo, la última blanca = 2). Aciertas la nota si sumas un instante corto a <strong>±40 cents</strong> (negra ≈0,11 s, blanca ≈0,21 s, acumulado sin que tenga que ser seguido; la franja verde se llena con ese tiempo, y entrar ~0,3 s antes o después también cuenta); la frase no se detiene. Respira solo donde marca 🌬️.'
   :'<strong>Cómo avanzas:</strong> di «ta» cantando la nota indicada justo en cada pulso del metrónomo; necesitas <strong>8 consonantes a tiempo</strong> y afinadas a ±50 cents.';
 });
 $('fraseoStartBtn').addEventListener('click',async()=>{
@@ -4735,7 +4744,7 @@ $('fraseoStartBtn').addEventListener('click',async()=>{
   const totalMs=playTimedMelody(seq,durations,beatMs,null);
   guidedMsg('🔊 Escucha la frase a tiempo… respira donde marca 🌬️. Luego viene el conteo y la cantas sin detenerte: cada sílaba dura lo que dura su figura.');
   setTimeout(()=>{
-   guidedStartTimed({kind:'fraseo',seq:seq,durations:durations,beatMs:beatMs,tol:35,countInBeats:4,
+   guidedStartTimed({kind:'fraseo',seq:seq,durations:durations,beatMs:beatMs,tol:40,countInBeats:4,
     labels:seq.map((m,i)=>'«'+syll[i]+'» · '+midiName(m)+' · '+figureName(durations[i])),
     info:'Frase «Aleluya» con respiración marcada, a tiempo de figura',
     onDone:(okCount,total)=>guidedMsg(okCount>=6
