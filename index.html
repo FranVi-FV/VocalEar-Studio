@@ -522,7 +522,7 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
   <label for="solfeoTempo">Tempo del ejercicio (la negra vale 1 tiempo)</label>
   <select id="solfeoTempo"><option value="60">Lento · 60 ppm (negra = 1 s, blanca = 2 s)</option><option value="72" selected>Cómodo · 72 ppm</option><option value="84">Ágil · 84 ppm</option></select>
   <div id="solfeoStaff" style="overflow-x:auto"></div>
-  <div class="criteria"><strong>Cómo avanzas, a la par del tiempo:</strong> hay conteo de 4 tiempos y luego cada nota tiene <strong>su ventana exacta según la figura</strong> (blanca = 2 tiempos, negra = 1, corchea = ½). Aciertas la nota si estás afinado a <strong>±35 cents</strong> durante al menos la mitad de su figura. La melodía <strong>no se detiene a esperarte</strong>: si una nota se te escapa, sigue con la siguiente, como en el coro. Al final verás cuántas lograste.</div>
+  <div class="criteria"><strong>Cómo avanzas, a la par del tiempo:</strong> hay conteo de 4 tiempos y luego cada nota tiene <strong>su ventana exacta según la figura</strong> (blanca = 2 tiempos, negra = 1, corchea = ½). Aciertas la nota si estás afinado a <strong>±35 cents</strong> durante un tramo corto de su figura (35 % de su duración). La franja verde se llena en ese mismo tiempo corto: si se llena, la nota ya cuenta. La melodía <strong>no se detiene a esperarte</strong>: si una nota se te escapa, sigue con la siguiente, como en el coro. Al final verás cuántas lograste.</div>
   <div class="row" style="flex-wrap:wrap"><button class="btn goldbtn" id="solfeoNewBtn">🎼 Nueva melodía</button><button class="btn" id="solfeoPlayBtn">🔊 Escuchar melodía</button><button class="btn primary" id="solfeoSingBtn">🎙 Cantarla</button></div>
   <p class="small" id="solfeoScore" style="font-size:15px"></p>
  </div>
@@ -4245,7 +4245,8 @@ function guidedStart(cfg){
 /* Secuencia a tiempo: cada nota dura lo que dura su figura (blanca=2,
    negra=1, corchea=½ tiempos). Hay conteo previo y la melodía avanza con
    el metrónomo aunque una nota se escape, como en el coro. Acierto de la
-   nota: afinado a ±tol durante al menos la mitad de su figura. */
+   nota: afinado a ±tol durante el 35 % de su figura; la franja verde
+   se llena en ese mismo tiempo corto y el acierto se marca en cuanto se llena. */
 function guidedStartTimed(cfg){
  stopGuided(false);
  const beatMs=cfg.beatMs||833;
@@ -4279,11 +4280,11 @@ function guidedStartTimed(cfg){
 }
 function guidedTimedNoteDone(){
  const g=guided;if(!g||!g.timed)return;
- const need=g.windowMs*0.5;
+ const need=g.windowMs*0.35;
  const ok=g.inTuneMs>=need;
  g.results[g.index]=ok;
  if(g.onNoteResult)g.onNoteResult(g.index,ok);
- g.index++;g.inTuneMs=0;g.hold=0;
+ g.index++;g.inTuneMs=0;g.hold=0;g.earlyOk=false;
  if(g.index<g.seq.length){
   g.target=g.seq[g.index];g.targetFreq=null;
   g.windowStart=g.windowEnd;
@@ -4372,8 +4373,11 @@ function handleGuidedSample(freq,dt){
   if(now<g.startAt)return;
   g.windowMs=g.durations[g.index]*g.beatMs;
   if(Math.abs(centsT)<=g.tol)g.inTuneMs+=dt*1000;
-  const elapsed=Math.min(1,(now-g.windowStart)/g.windowMs);
-  $('guidedHoldBar').style.width=Math.round(elapsed*100)+'%';
+  const needMs=g.windowMs*0.35;
+  $('guidedHoldBar').style.width=Math.min(100,Math.round(100*g.inTuneMs/needMs))+'%';
+  if(!g.earlyOk&&g.inTuneMs>=needMs){g.earlyOk=true;
+   if(g.onNoteResult)g.onNoteResult(g.index,true);
+   guidedMsg('✅ Nota asegurada: ya cuenta. Sigue cantando hasta que cambie la figura.');}
   return;
  }
  const targetFreq=g.targetFreq||midiFreq(g.target);
@@ -4663,7 +4667,7 @@ $('fraseoMode').addEventListener('change',()=>{
  $('fraseoCriteria').innerHTML=mode==='vocales'
   ?'<strong>Cómo avanzas:</strong> cada vocal dentro de <strong>±30 cents</strong> durante <strong>1 segundo</strong>, sin que la nota se mueva al cambiar de vocal.'
   :mode==='frase'
-  ?'<strong>Cómo avanzas, a tiempo:</strong> tras el conteo, cada sílaba dura lo que dura su figura (negra = 1 tiempo, la última blanca = 2). Aciertas la nota si estás a <strong>±35 cents</strong> al menos la mitad de su figura; la frase no se detiene. Respira solo donde marca 🌬️.'
+  ?'<strong>Cómo avanzas, a tiempo:</strong> tras el conteo, cada sílaba dura lo que dura su figura (negra = 1 tiempo, la última blanca = 2). Aciertas la nota si estás a <strong>±35 cents</strong> un tramo corto de su figura (35 % de su duración, la franja verde se llena en ese tiempo); la frase no se detiene. Respira solo donde marca 🌬️.'
   :'<strong>Cómo avanzas:</strong> di «ta» cantando la nota indicada justo en cada pulso del metrónomo; necesitas <strong>8 consonantes a tiempo</strong> y afinadas a ±50 cents.';
 });
 $('fraseoStartBtn').addEventListener('click',async()=>{
