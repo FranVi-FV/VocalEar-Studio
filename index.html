@@ -489,13 +489,13 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
 
  <div class="panel gpanel active" id="gpanel-indep">
   <h3 style="margin:4px 0">Canta tu voz contra las demás</h3>
-  <p class="muted">Suena un acorde SATB sintetizado y tú cantas <strong>solo tu cuerda</strong>, sin seguir la melodía ni al vecino. Al subir la dificultad, tu voz desaparece de la mezcla y quedas tú contra las otras tres.</p>
+  <p class="muted">Suena un acorde sintetizado de las <strong>seis cuerdas</strong> (soprano, mezzosoprano, contralto, tenor, barítono y bajo) y tú cantas <strong>solo tu cuerda</strong>, sin seguir la melodía ni al vecino. Al subir la dificultad, tu voz desaparece de la mezcla y quedas tú contra las demás.</p>
   <div class="guidexample"><h4>👀 Primero mira y escucha el ejemplo</h4>
-  <p>Así suena un acorde de Do mayor por cuerdas: <strong>bajo Do · tenor Mi · contralto Sol · soprano Do</strong>. Cada cuerda sostiene <em>su</em> nota; ninguna sigue a la otra. Eso es lo que harás tú: escucharás el acorde completo y cantarás solo la nota de tu cuerda, marcada en pantalla.</p>
+  <p>Así suena un acorde de Do mayor por cuerdas, de grave a aguda: <strong>bajo Do · barítono Mi · tenor Sol · contralto Do · mezzosoprano Mi · soprano Sol</strong>. Cada cuerda sostiene <em>su</em> nota; ninguna sigue a la otra. Eso es lo que harás tú: escucharás el acorde completo y cantarás solo la nota de tu cuerda, marcada en pantalla.</p>
   <div id="indepExampleStaff"></div>
   <div class="row" style="flex-wrap:wrap"><button class="btn" id="indepExampleBtn">🔊 Escuchar el ejemplo (acorde completo)</button></div></div>
   <label for="indepVoice">Tu cuerda</label>
-  <select id="indepVoice"><option value="soprano">Soprano</option><option value="contralto">Contralto</option><option value="tenor" selected>Tenor</option><option value="bajo">Bajo</option></select>
+  <select id="indepVoice"><option value="soprano">Soprano</option><option value="mezzo">Mezzosoprano</option><option value="contralto">Contralto</option><option value="tenor" selected>Tenor</option><option value="baritono">Barítono</option><option value="bajo">Bajo</option></select>
   <label for="indepLevel">Dificultad</label>
   <select id="indepLevel"><option value="1">1 · Tu voz suena en la mezcla</option><option value="2">2 · Tu voz suena bajita</option><option value="3">3 · Tu voz no suena: independencia total</option></select>
   <div class="criteria"><strong>Cómo aciertas:</strong> canta tu nota dentro de <strong>±30 cents</strong> y mantenla <strong>1,2 segundos</strong> mientras las demás voces suenan. Usa auriculares para que el acorde no entre por el micrófono.</div>
@@ -556,6 +556,8 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
   <div id="chordExampleStaff"></div>
   <div class="row" style="flex-wrap:wrap"><button class="btn" id="chordExampleBtn">🔊 Escuchar el acorde de ejemplo</button></div></div>
   <div id="chordStaff" style="overflow-x:auto"></div>
+  <label for="chordVoice">Tu cuerda</label>
+  <select id="chordVoice"><option value="soprano">Soprano</option><option value="mezzo">Mezzosoprano</option><option value="contralto">Contralto</option><option value="tenor" selected>Tenor</option><option value="baritono">Barítono</option><option value="bajo">Bajo</option></select>
   <label for="chordRole">Tu nota en el acorde</label>
   <select id="chordRole"><option value="fundamental">Fundamental</option><option value="quinta">Quinta</option><option value="tercera" selected>Tercera mayor (la del punto dulce)</option></select>
   <div class="criteria"><strong>Cómo aciertas:</strong> mantente dentro de <strong>±20 cents de la afinación justa</strong> durante <strong>1,5 segundos</strong>. En pantalla verás tu desviación frente a la justa y frente al piano temperado.</div>
@@ -639,8 +641,10 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
    <option value="melodia">Melodía principal</option>
    <option value="segunda">Segunda voz</option>
    <option value="soprano">Soprano</option>
+   <option value="mezzo">Mezzosoprano</option>
    <option value="contralto">Contralto</option>
    <option value="tenor">Tenor</option>
+   <option value="baritono">Barítono</option>
    <option value="bajo">Bajo</option>
   </select>
   <p class="small" id="practiceGuide"></p>
@@ -3324,8 +3328,10 @@ const PRACTICE_VOICES={
  melodia:{name:'Melodía principal',guide:'Lleva la melodía con claridad y dicción. Escucha primero la original si necesitas ubicar las entradas.'},
  segunda:{name:'Segunda voz',guide:'Canta más suave que la melodía: escucha el acorde, acompaña y no compitas. La armonía vocal es tu referencia.'},
  soprano:{name:'Soprano',guide:'Suele llevar la melodía o la voz más aguda del acorde. Brillo sin empujar.'},
+ mezzo:{name:'Mezzosoprano',guide:'Voz femenina media, entre soprano y contralto: calidez y empaste, sin empujar los agudos de la soprano.'},
  contralto:{name:'Contralto',guide:'Voz interior: empaste y vocales unificadas con tu cuerda. Escucha la armonía para fijar tu línea.'},
  tenor:{name:'Tenor',guide:'Voz interior aguda: cuida las entradas y no tapes a la melodía.'},
+ baritono:{name:'Barítono',guide:'Voz masculina media, entre tenor y bajo: redondez y fundamento sin forzar los graves del bajo.'},
  bajo:{name:'Bajo',guide:'Fundamento del acorde: notas firmes, aire constante y entradas precisas.'}
 };
 let teacherSongs=[],editingSongId=null,practiceSongId=null,practiceObjectUrl=null;
@@ -4162,20 +4168,30 @@ function genSolfeoMelody(level,lo,hi,rnd){
  }
  return out;
 }
+const CUERDAS=['bajo','baritono','tenor','contralto','mezzo','soprano'];
+const CUERDA_NAMES={soprano:'Soprano',mezzo:'Mezzosoprano',contralto:'Contralto',tenor:'Tenor',baritono:'Barítono',bajo:'Bajo'};
+function voiceRangeFor(voice,profile){
+ /* Zona cómoda de la cuerda elegida, coherente con «Mi voz»: si el perfil
+    se cruza con esa cuerda, se usa el cruce; si no, la zona de la cuerda. */
+ const v=VOICE_TYPES[voice]||VOICE_TYPES.tenor;
+ let lo=v.low+3,hi=v.high-3;
+ if(profile){const r=profileInnerRange(profile);
+  const clo=Math.max(lo,r[0]),chi=Math.min(hi,r[1]);
+  if(chi-clo>=4){lo=clo;hi=chi;}}
+ return [lo,hi];
+}
 function satbVoicing(targetMidi,voice){
- /* Acorde mayor cuya nota de la cuerda elegida es targetMidi. */
+ /* Acorde mayor a seis cuerdas cuya nota de la cuerda elegida es targetMidi.
+    De grave a aguda: bajo fundamental, barítono tercera, tenor quinta,
+    contralto fundamental, mezzosoprano tercera, soprano quinta. */
  const pc=((targetMidi%12)+12)%12;
- const roleOffset={soprano:0,contralto:7,tenor:4,bajo:0}[voice]||0;
- /* root pc tal que target sea fundamental (S/B), quinta (A) o tercera (T) */
- const rootPc=((pc-roleOffset)%12+12)%12;
+ const roleOffset={bajo:0,baritono:4,tenor:7,contralto:0,mezzo:4,soprano:7};
+ const rootPc=((pc-(roleOffset[voice]||0))%12+12)%12;
  const chordPcs=[rootPc,(rootPc+4)%12,(rootPc+7)%12];
  const place=(wantPc,around)=>{let best=null,bd=1e9;for(let m=around-12;m<=around+12;m++){if(((m%12)+12)%12===wantPc&&Math.abs(m-around)<bd){bd=Math.abs(m-around);best=m;}}return best;};
- const voices={
-  soprano:place(chordPcs[0],targetMidi+ (voice==='soprano'?0:7)),
-  contralto:place(chordPcs[2],targetMidi+(voice==='contralto'?0:2)),
-  tenor:place(chordPcs[1],targetMidi+(voice==='tenor'?0:-3)),
-  bajo:place(chordPcs[0],targetMidi+(voice==='bajo'?0:-12))
- };
+ const ti=Math.max(0,CUERDAS.indexOf(voice));
+ const voices={};
+ CUERDAS.forEach((k,i)=>{voices[k]=place(chordPcs[[0,1,2,0,1,2][i]],targetMidi+(i-ti)*4);});
  voices[voice]=targetMidi;
  return {rootPc:rootPc,voices:voices};
 }
@@ -4386,8 +4402,8 @@ $('guidedStopBtn').addEventListener('click',()=>{stopGuided(true);stopMetronome(
 /* 2. Independencia vocal */
 let indepScore={ok:0,total:0},indepCurrent=null;
 function indepNewChord(){
- const [lo,hi]=guidedRange(state.voiceProfile);
  const voice=$('indepVoice').value;
+ const [lo,hi]=voiceRangeFor(voice,state.voiceProfile);
  const target=lo+Math.floor(Math.random()*(hi-lo+1));
  const v=satbVoicing(target,voice);
  indepCurrent={target:target,voice:voice,voices:v.voices,rootPc:v.rootPc};
@@ -4409,7 +4425,7 @@ $('indepRefBtn').addEventListener('click',()=>{
 $('indepStartBtn').addEventListener('click',async()=>{
  if(!await guidedEnsureMic())return;
  const c=indepNewChord();
- const names={soprano:'Soprano',contralto:'Contralto',tenor:'Tenor',bajo:'Bajo'};
+ const names=CUERDA_NAMES;
  guidedStart({kind:'independencia',target:c.target,tol:30,holdNeed:1.2,readyAt:Date.now()+900,
   info:'Tu cuerda ('+names[c.voice]+'): canta '+midiName(c.target)+' mientras suenan las demás voces.',
   onDone:()=>{
@@ -4614,8 +4630,9 @@ $('entryStartBtn').addEventListener('click',async()=>{
 $('chordTuneStartBtn').addEventListener('click',async()=>{
  if(!await guidedEnsureMic())return;
  const role=$('chordRole').value;
- const [lo,hi]=guidedRange(state.voiceProfile);
- const center=state.voiceProfile?state.voiceProfile.center:Math.round((lo+hi)/2);
+ const voice=$('chordVoice').value;
+ const [lo,hi]=voiceRangeFor(voice,state.voiceProfile);
+ const center=Math.round((lo+hi)/2);
  const offset=role==='tercera'?4:role==='quinta'?7:0;
  let root=center-offset;
  while(root<lo-7)root+=12;while(root>hi)root-=12;
@@ -4623,7 +4640,7 @@ $('chordTuneStartBtn').addEventListener('click',async()=>{
  const ratio=role==='tercera'?5/4:role==='quinta'?3/2:1;
  const justFreq=midiFreq(root)*ratio;
  const jc=justCents(role);
- $('chordTuneInfo').textContent='Acorde de '+midiName(root)+' mayor. Tu nota: '+midiName(target)+' ('+role+'). Afinación justa: '+(jc>0?'+':'')+jc+' cents frente al piano temperado.';
+ $('chordTuneInfo').textContent='Tu cuerda: '+CUERDA_NAMES[voice]+'. Acorde de '+midiName(root)+' mayor. Tu nota: '+midiName(target)+' ('+role+'). Afinación justa: '+(jc>0?'+':'')+jc+' cents frente al piano temperado.';
  $('chordStaff').innerHTML='<p class="small" style="font-size:15px;margin:8px 0 2px"><strong>Tu acorde, escrito:</strong> fundamental, tercera y quinta. Tu nota es la <strong>'+role+'</strong> ('+midiName(target)+').</p>'+staffSVG([root,root+4,root+7],true,'treble',{});
  guidedStart({kind:'acorde-justo',target:target,targetFreq:justFreq,tol:20,holdNeed:1.5,readyAt:Date.now()+900,
   info:'Sostén la '+role+' ('+midiName(target)+') buscando el punto dulce del acorde.',
@@ -4829,7 +4846,7 @@ function renderGuidedExamples(){
  const center=state.voiceProfile?state.voiceProfile.center:62;
  const root=Math.max(48,Math.min(65,center-4));
  const set=(id,html)=>{const el=$(id);if(el)el.innerHTML=html;};
- set('indepExampleStaff',staffSVG([48,52,55,60],true,'treble',{}));
+ set('indepExampleStaff',staffSVG([48,52,55,60,64,67],true,'treble',{}));
  set('solfeoExampleStaff',staffSVG([root,root+2,root+4,root+5,root+4],true,clef,{durations:[2,1,1,.5,.5]}));
  set('entryExampleStaff',entryStaffHTML(center,{beats:4,meter:4}));
  set('chordExampleStaff',staffSVG([60,64,67],true,'treble',{}));
@@ -4837,7 +4854,7 @@ function renderGuidedExamples(){
  set('fraseoExampleStaff',staffSVG([fraseRoot,fraseRoot+4,fraseRoot+7,fraseRoot+4,fraseRoot+5,fraseRoot+4,fraseRoot+2,fraseRoot],true,clef,{durations:[1,1,1,2,1,1,1,2]}));
  renderEntryStaff(null,null);
 }
-$('indepExampleBtn').addEventListener('click',()=>{[48,52,55,60].forEach(m=>playNote(m,0,2.6,.3));guidedMsg('🔊 Acorde de ejemplo: bajo Do, tenor Mi, contralto Sol, soprano Do. Cada cuerda sostiene su nota.');});
+$('indepExampleBtn').addEventListener('click',()=>{[48,52,55,60,64,67].forEach(m=>playNote(m,0,2.6,.26));guidedMsg('🔊 Acorde de ejemplo: bajo Do, barítono Mi, tenor Sol, contralto Do, mezzosoprano Mi, soprano Sol. Cada cuerda sostiene su nota.');});
 $('solfeoExampleBtn').addEventListener('click',()=>{
  const center=state.voiceProfile?state.voiceProfile.center:62;
  const root=Math.max(48,Math.min(65,center-4));
@@ -4863,6 +4880,7 @@ $('fraseoExampleBtn').addEventListener('click',()=>{
  guidedMsg('🔊 «A-le-lu-ia»: negras de 1 tiempo y la «ia» en blanca de 2. Respira donde marca 🌬️.');
 });
 renderGuidedExamples();
+if(state.voiceProfile&&CUERDAS.includes(state.voiceProfile.type)){$('indepVoice').value=state.voiceProfile.type;$('chordVoice').value=state.voiceProfile.type;}
 renderSolfeoLock();fillRefNotes();renderBeatDots(4,-1);renderLoopInfo();
 
 renderProgress();
