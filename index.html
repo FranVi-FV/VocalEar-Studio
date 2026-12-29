@@ -37,6 +37,11 @@ audio{width:100%;margin-top:10px}
 .staff .clef{stroke:var(--gold);stroke-width:3}
 .staff .stem{stroke:#f4f7fb;stroke-width:2}
 .staff .notehead{fill:#f4f7fb}
+.staff .notehead.open{fill:none;stroke:#f4f7fb;stroke-width:3}
+.staffnote.on .notehead.open,.staffnote:focus .notehead.open,.staffnote:hover .notehead.open{fill:none;stroke:var(--gold2)}
+.staffnote.ok .notehead.open{fill:none;stroke:#31df91}
+.staffnote.miss .notehead.open{fill:none;stroke:#ff666d}
+.rhythmnote.on ellipse.openhead,.compasnote.on ellipse.openhead{fill:none!important;stroke:#ffe08a;stroke-width:3}
 .staff .accidental{fill:var(--gold2);font-size:20px;font-weight:700}
 .staff .notelabel{fill:var(--gold2);font-size:13px;font-weight:800;text-anchor:middle}
 .lessonrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#0b2034;border:1px solid #29445c;border-radius:14px;padding:13px 14px;margin:9px 0;color:var(--text);cursor:pointer}
@@ -1903,8 +1908,8 @@ function staffSVG(midis,labels=true,clef='treble',opts){
   s+='<g class="staffnote" data-note-idx="'+i+'" data-midi="'+m+'" tabindex="0" role="button" aria-label="'+(labels?'Escuchar '+sp.label:'Nota del pentagrama')+'"><rect x="'+(x-24)+'" y="2" width="48" height="'+(h-4)+'" fill="transparent"/>'+acc;
   if(dur!==4)s+='<line x1="'+(stemDown?x-9:x+9)+'" y1="'+y+'" x2="'+(stemDown?x-9:x+9)+'" y2="'+(stemDown?y+42:y-42)+'" class="stem"/>';
   if(dur!=null&&dur<1){const fx=stemDown?x-9:x+9,fy=stemDown?y+42:y-42;s+='<path d="M'+fx+' '+fy+' C'+(fx+11)+' '+(fy+(stemDown?-3:3))+' '+(fx+13)+' '+(fy+(stemDown?-11:11))+' '+(fx+6)+' '+(fy+(stemDown?-19:19))+' C'+(fx+10)+' '+(fy+(stemDown?-10:10))+' '+(fx+6)+' '+(fy+(stemDown?-7:7))+' '+fx+' '+(fy+(stemDown?-9:9))+' Z" fill="#ffe08a"/>';}
-  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" class="notehead"'+(openHead?' fill="none" stroke="#f4f7fb" stroke-width="2.4"':'')+'/>';
-  if(dur!=null)s+='<text x="'+x+'" y="16" text-anchor="middle" font-size="12.5" font-weight="850" fill="#ffe08a">'+(dur===4?'redonda · 4':dur===2?'blanca · 2':dur===1?'negra · 1':'corchea · ½')+'</text>';
+  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(openHead?11:10)+'" ry="7" transform="rotate(-16 '+x+' '+y+')" class="notehead '+(openHead?'open':'filled')+'"/>';
+  if(dur!=null)s+='<text x="'+x+'" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8fa9bf">'+(dur===4?'4':dur===2?'2':dur===1?'1':'½')+'</text>';
   if(labels)s+='<text x="'+x+'" y="'+(opts.steps?h-34:h-6)+'" class="notelabel">'+sp.label+'</text>';
   if(opts.steps&&opts.steps[i])s+='<text x="'+(x+step/2)+'" y="'+(h-8)+'" text-anchor="middle" font-size="'+(opts.steps[i]==='st'?16:15)+'" font-weight="900" fill="'+(opts.steps[i]==='st'?'#ffe08a':'#ff8a75')+'">'+opts.steps[i]+'</text>';
   s+='</g>';
@@ -2002,7 +2007,7 @@ function compasSVG(top,bottom,notes,label){
   if(n.accent)s+='<text x="'+x+'" y="'+(y-46)+'" fill="#ffe08a" font-size="19" font-weight="900" text-anchor="middle">&gt;</text>';
   s+='<line x1="'+(x+9)+'" y1="'+y+'" x2="'+(x+9)+'" y2="'+(y-38)+'" class="stem"/>';
   if(n.flag)s+='<path d="M'+(x+9)+' '+(y-38)+' C'+(x+20)+' '+(y-35)+' '+(x+22)+' '+(y-27)+' '+(x+15)+' '+(y-19)+' C'+(x+19)+' '+(y-28)+' '+(x+15)+' '+(y-31)+' '+(x+9)+' '+(y-30)+' Z" fill="#ffe08a"/>';
-  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" fill="'+(n.open?'none':'#f4f7fb')+'" stroke="#f4f7fb" stroke-width="2.2"/>';
+  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(n.open?11:10)+'" ry="7" transform="rotate(-16 '+x+' '+y+')" class="'+(n.open?'openhead':'')+'" fill="'+(n.open?'none':'#f4f7fb')+'" stroke="#f4f7fb" stroke-width="'+(n.open?3:2.2)+'"/>';
   acc+=n.b;
  });
  s+='<line x1="'+(w-14)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-14)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="2.4"/>';
@@ -2066,8 +2071,8 @@ function rhythmSVG(ex,label){
   s+='<g class="rhythmnote" data-rhythm-idx="'+i+'">';
   if(ev.a)s+='<text x="'+x+'" y="'+(Math.min(y,bottomY-4*lineGap)-12)+'" fill="#ffe08a" font-size="17" font-weight="900" text-anchor="middle">&gt;</text>';
   s+='<line x1="'+sx+'" y1="'+y+'" x2="'+sx+'" y2="'+sy+'" class="stem"/>';
-  if(ev.flag)s+='<path d="M'+sx+' '+sy+' C'+(sx+11)+' '+(sy+3)+' '+(sx+13)+' '+(sy+11)+' '+(sx+6)+' '+(sy+19)+' C'+(sx+10)+' '+(sy+10)+' '+(sx+6)+' '+(sy+7)+' '+sx+' '+(sy+9)+' Z" fill="#ffe08a"/>';
-  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="7" transform="rotate(-16 '+x+' '+y+')" fill="'+(ev.open?'none':'#f4f7fb')+'" stroke="#f4f7fb" stroke-width="2.2"/>';
+  if(ev.flag){const fd=stemDown?-1:1;s+='<path d="M'+sx+' '+sy+' C'+(sx+11)+' '+(sy+3*fd)+' '+(sx+13)+' '+(sy+11*fd)+' '+(sx+6)+' '+(sy+19*fd)+' C'+(sx+10)+' '+(sy+10*fd)+' '+(sx+6)+' '+(sy+7*fd)+' '+sx+' '+(sy+9*fd)+' Z" fill="#ffe08a"/>';}
+  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(ev.open?11:10)+'" ry="7" transform="rotate(-16 '+x+' '+y+')" class="'+(ev.open?'openhead':'')+'" fill="'+(ev.open?'none':'#f4f7fb')+'" stroke="#f4f7fb" stroke-width="'+(ev.open?3:2.2)+'"/>';
   s+='<text x="'+x+'" y="'+(h-5)+'" class="notelabel">'+(ev.count?ev.count+' · ':'')+NAMES_ES[((ev.m%12)+12)%12]+'</text></g>';
   if(ev.tie&&pos[i+1]){const nx=pos[i+1].x,ny=pos[i+1].y;s+='<path d="M'+(x+6)+' '+(y+13)+' C'+((x+nx)/2)+' '+(Math.max(y,ny)+24)+' '+((x+nx)/2)+' '+(Math.max(y,ny)+24)+' '+(nx-6)+' '+(ny+13)+'" fill="none" stroke="#ffe08a" stroke-width="2.6"/>';}
   if(ev.glide&&pos[i+1]){s+='<line x1="'+(x+11)+'" y1="'+y+'" x2="'+(pos[i+1].x-11)+'" y2="'+pos[i+1].y+'" stroke="#ffe08a" stroke-width="2.4" stroke-dasharray="5 4"/>';}
