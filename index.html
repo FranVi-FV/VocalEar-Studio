@@ -44,6 +44,9 @@ audio{width:100%;margin-top:10px}
 .rhythmnote.on ellipse.openhead,.compasnote.on ellipse.openhead{fill:none!important;stroke:#ffe08a;stroke-width:3}
 .staff .accidental{fill:var(--gold2);font-size:20px;font-weight:700}
 .staff .notelabel{fill:var(--gold2);font-size:13px;font-weight:800;text-anchor:middle}
+.staff .countlabel{fill:var(--gold2);font-size:14px;font-weight:850;text-anchor:middle}
+.staff .wordlabel{fill:#a9c3d8;font-size:11.5px;font-weight:700;text-anchor:middle}
+.rhythmnote.on .countlabel{fill:#fff}
 .lessonrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#0b2034;border:1px solid #29445c;border-radius:14px;padding:13px 14px;margin:9px 0;color:var(--text);cursor:pointer}
 .lessonrow:active{transform:scale(.99)}
 .lessonrow-main{flex:1}.lessonrow-main strong{display:block;font-size:14px}.lessonrow-main small{display:block;color:var(--muted);margin-top:3px;line-height:1.35}
@@ -2056,11 +2059,31 @@ const RHYTHM_EXAMPLES={
  ana2:{top:3,bottom:4,bars:2,beat:.68,clicks:1,events:[{s:0,d:1,rest:1,count:'1'},{s:1,d:1,rest:1,count:'2'},{s:2,d:1,m:67,a:1,count:'3 · ¡entras!'},{s:3,d:2,m:72,open:1,count:'1 · uno'},{s:5,d:1,m:69,count:'3'}]}
 };
 function rhythmSVG(ex,label){
- const w=340,h=122,bottomY=88,lineGap=13,half=lineGap/2;
- const beatsPerBar=ex.bottom===8?ex.top:ex.top,total=beatsPerBar*ex.bars;
+ const w=340,bottomY=88,lineGap=13,half=lineGap/2;
+ const beatsPerBar=ex.bottom===8?ex.top:ex.top,total=ex.totalBeats||beatsPerBar*ex.bars;
  const x0=54,x1=w-18,xOf=b=>x0+(b/total)*(x1-x0);
  const diatonic=m=>{const name=NAMES_EN[((m%12)+12)%12].replace('♯','');return (Math.floor(m/12)-1)*7+LETTER_IDX[name];};
  const E4=4*7+2,yOf=m=>bottomY-(diatonic(m)-E4)*half;
+ const pos=ex.events.map(ev=>({x:xOf(ev.s+Math.min(ev.d,1)/2)+(ev.dx||0),y:ev.m!=null?yOf(ev.m):bottomY-lineGap}));
+ /* Pie del pentagrama en filas separadas para que nada se sobreponga:
+    fila 1 el número del tiempo, fila 2 la palabra (espera/¡entras!/uno,
+    alternada en altura si los tiempos van juntos) y fila 3 el nombre de
+    la nota. El pie arranca debajo de la nota o plica más baja. */
+ const hasCount=ex.events.some(ev=>ev.count);
+ const beatW=(x1-x0)/total,stagger=hasCount&&beatW<48?17:0;
+ let lowest=bottomY;
+ ex.events.forEach((ev,i)=>{if(ev.m!=null){const stemDown=diatonic(ev.m)>=E4+4;lowest=Math.max(lowest,pos[i].y+8,stemDown?pos[i].y+40:0);}});
+ const footY=lowest+26;
+ const h=hasCount?footY+36+stagger+14:footY+12;
+ const footLabel=(x,ev,name)=>{
+  if(!ev.count)return '<text x="'+x+'" y="'+footY+'" class="notelabel">'+name+'</text>';
+  const parts=String(ev.count).split(' · '),num=parts[0],word=parts.slice(1).join(' · ');
+  const i=ex.events.indexOf(ev),wx=Math.max(34,Math.min(w-34,x));
+  let t='<text x="'+x+'" y="'+footY+'" class="countlabel">'+num+'</text>';
+  if(word)t+='<text x="'+wx+'" y="'+(footY+18+(i%2)*stagger)+'" class="wordlabel">'+word+'</text>';
+  if(name)t+='<text x="'+x+'" y="'+(footY+36+stagger)+'" class="notelabel">'+name+'</text>';
+  return t;
+ };
  let s='<svg class="staff" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">';
  for(let i=0;i<5;i++){const y=bottomY-i*lineGap;s+='<line x1="10" y1="'+y+'" x2="'+(w-10)+'" y2="'+y+'" class="staffline"/>';}
  s+='<text x="26" y="'+(bottomY-2.15*lineGap)+'" fill="#ffe08a" font-size="24" font-weight="850" text-anchor="middle">'+ex.top+'</text>';
@@ -2068,16 +2091,15 @@ function rhythmSVG(ex,label){
  for(let b=1;b<ex.bars;b++){const x=xOf(b*beatsPerBar);s+='<line x1="'+x+'" y1="'+(bottomY-4*lineGap)+'" x2="'+x+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="2.2"/>';}
  s+='<line x1="'+(w-15)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-15)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="2.2"/>';
  s+='<line x1="'+(w-10)+'" y1="'+(bottomY-4*lineGap)+'" x2="'+(w-10)+'" y2="'+bottomY+'" stroke="#8fb0c9" stroke-width="4.6"/>';
- const pos=ex.events.map(ev=>({x:xOf(ev.s+Math.min(ev.d,1)/2)+(ev.dx||0),y:ev.m!=null?yOf(ev.m):bottomY-lineGap}));
  ex.events.forEach((ev,i)=>{
-  if(ev.rest){const x=pos[i].x;s+='<g class="rhythmnote" data-rhythm-idx="'+i+'"><path d="M'+(x+6)+' '+(bottomY-42)+' C'+(x-4)+' '+(bottomY-32)+' '+(x+10)+' '+(bottomY-26)+' '+(x-2)+' '+(bottomY-16)+' C'+(x-7)+' '+(bottomY-10)+' '+(x-4)+' '+(bottomY-4)+' '+(x-8)+' '+(bottomY-8)+' C'+(x-11)+' '+(bottomY-12)+' '+(x-6)+' '+(bottomY-16)+' '+(x-2)+' '+(bottomY-16)+' C'+(x+4)+' '+(bottomY-16)+' '+(x+7)+' '+(bottomY-20)+' '+(x+5)+' '+(bottomY-26)+' C'+(x+3)+' '+(bottomY-32)+' '+(x+6)+' '+(bottomY-38)+' '+(x+6)+' '+(bottomY-42)+' Z" fill="#8fb0c9"/><text x="'+x+'" y="'+(h-5)+'" class="notelabel">'+(ev.count||'silencio')+'</text></g>';return;}
+  if(ev.rest){const x=pos[i].x;s+='<g class="rhythmnote" data-rhythm-idx="'+i+'"><path d="M'+(x+6)+' '+(bottomY-42)+' C'+(x-4)+' '+(bottomY-32)+' '+(x+10)+' '+(bottomY-26)+' '+(x-2)+' '+(bottomY-16)+' C'+(x-7)+' '+(bottomY-10)+' '+(x-4)+' '+(bottomY-4)+' '+(x-8)+' '+(bottomY-8)+' C'+(x-11)+' '+(bottomY-12)+' '+(x-6)+' '+(bottomY-16)+' '+(x-2)+' '+(bottomY-16)+' C'+(x+4)+' '+(bottomY-16)+' '+(x+7)+' '+(bottomY-20)+' '+(x+5)+' '+(bottomY-26)+' C'+(x+3)+' '+(bottomY-32)+' '+(x+6)+' '+(bottomY-38)+' '+(x+6)+' '+(bottomY-42)+' Z" fill="#8fb0c9"/>'+footLabel(x,ev,ev.count?'':'silencio')+'</g>';return;}
   const x=pos[i].x,y=pos[i].y,stemDown=diatonic(ev.m)>=E4+4,sx=stemDown?x-9:x+9,sy=stemDown?y+38:y-38;
   s+='<g class="rhythmnote" data-rhythm-idx="'+i+'">';
   if(ev.a)s+='<text x="'+x+'" y="'+(Math.min(y,bottomY-4*lineGap)-12)+'" fill="#ffe08a" font-size="17" font-weight="900" text-anchor="middle">&gt;</text>';
   s+='<line x1="'+sx+'" y1="'+y+'" x2="'+sx+'" y2="'+sy+'" class="stem"/>';
   if(ev.flag){const fd=stemDown?-1:1;s+='<path d="M'+sx+' '+sy+' C'+(sx+11)+' '+(sy+3*fd)+' '+(sx+13)+' '+(sy+11*fd)+' '+(sx+6)+' '+(sy+19*fd)+' C'+(sx+10)+' '+(sy+10*fd)+' '+(sx+6)+' '+(sy+7*fd)+' '+sx+' '+(sy+9*fd)+' Z" fill="#ffe08a"/>';}
   s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(ev.open?11:10)+'" ry="7" transform="rotate(-16 '+x+' '+y+')" class="'+(ev.open?'openhead':'')+'" fill="'+(ev.open?'none':'#f4f7fb')+'" stroke="#f4f7fb" stroke-width="'+(ev.open?3:2.2)+'"/>';
-  s+='<text x="'+x+'" y="'+(h-5)+'" class="notelabel">'+(ev.count?ev.count+' · ':'')+NAMES_ES[((ev.m%12)+12)%12]+'</text></g>';
+  s+=footLabel(x,ev,NAMES_ES[((ev.m%12)+12)%12])+'</g>';
   if(ev.tie&&pos[i+1]){const nx=pos[i+1].x,ny=pos[i+1].y;s+='<path d="M'+(x+6)+' '+(y+13)+' C'+((x+nx)/2)+' '+(Math.max(y,ny)+24)+' '+((x+nx)/2)+' '+(Math.max(y,ny)+24)+' '+(nx-6)+' '+(ny+13)+'" fill="none" stroke="#ffe08a" stroke-width="2.6"/>';}
   if(ev.glide&&pos[i+1]){s+='<line x1="'+(x+11)+'" y1="'+y+'" x2="'+(pos[i+1].x-11)+'" y2="'+pos[i+1].y+'" stroke="#ffe08a" stroke-width="2.4" stroke-dasharray="5 4"/>';}
  });
@@ -4892,7 +4914,7 @@ function entryStaffHTML(target,cfg){
  for(let i=0;i<beats-1;i++)events.push({s:i,d:1,rest:1,count:String(i+1)+' · espera'});
  events.push({s:beats-1,d:1,m:target,a:1,count:beats+' · ¡entras!'});
  events.push({s:beats,d:2,m:target,open:1,count:'1 · uno'});
- const ex={top:cfg?cfg.meter:4,bottom:cfg&&cfg.meter===6?8:4,bars:2,beat:.68,events:events};
+ const ex={top:cfg?cfg.meter:4,bottom:cfg&&cfg.meter===6?8:4,bars:2,beat:.68,totalBeats:beats+2,events:events};
  /* rhythmSVG dibuja en clave de sol; para voces graves la nota se muestra
     igual de clara con su nombre, y el conteo manda. */
  return rhythmSVG(ex,'Tu entrada en la anacrusa');
