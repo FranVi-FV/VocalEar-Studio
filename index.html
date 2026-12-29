@@ -13,7 +13,7 @@
 :root{--navy:#061321;--panel:#0b2034;--panel2:#102a42;--gold:#dfb84f;--gold2:#ffe08a;--blue:#36b7ff;--green:#31df91;--red:#ff666d;--text:#f4f7fb;--muted:#a7bbce}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#102b45 0%,var(--navy) 55%,#03080f 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
 header{padding:22px 18px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #24384a;position:sticky;top:0;background:#061321ed;backdrop-filter:blur(14px);z-index:5}
-.logo{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);object-fit:cover;box-shadow:0 0 20px #dcb74c33;background:#071421}
+.logo{width:46px;height:46px;object-fit:contain;background:transparent}
 .brand{font-weight:850;letter-spacing:.3px;font-size:18px}.brand span{color:var(--gold2)}.sub{font-size:10px;letter-spacing:3px;color:var(--muted)}
 main{max-width:760px;margin:auto;padding:18px 15px 96px}.eyebrow{font-size:11px;color:var(--gold);letter-spacing:2px;font-weight:800}.hero{padding:22px 18px;border:1px solid #38506a;border-radius:22px;background:linear-gradient(135deg,#102b44,#081827 65%);box-shadow:0 14px 45px #0005;position:relative;overflow:hidden}.hero:after{content:"♫";position:absolute;right:8px;top:-25px;font-size:150px;color:#dfb84f0c;pointer-events:none}
 h1{font-size:28px;line-height:1.12;margin:10px 0}.hero p,.muted{color:var(--muted);line-height:1.5;font-size:14px}.progressline{height:8px;background:#243a4e;border-radius:9px;overflow:hidden;margin:12px 0}.progressline span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:9px;transition:width .3s}
@@ -685,7 +685,7 @@ input[type=number],input[type=text].ginput{background:#102940;color:var(--text);
   <audio id="localAudio" controls hidden></audio>
  </div>
 </section>
-<footer><img src="logo-fv-completo.svg" alt="Logo FV" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);object-fit:cover"><br>VocalEar Studio · FV | Canto coral, formación y adoración<br>Voces que se unen, adoración que transforma.<br>Contacto FV: <a href="mailto:francisvieramaonline@gmail.com" style="color:var(--gold2);text-decoration:none">francisvieramaonline@gmail.com</a></footer>
+<footer><img src="logo-fv-completo.svg" alt="Logo FV" style="width:34px;height:34px;object-fit:contain;background:transparent"><br>VocalEar Studio · FV | Canto coral, formación y adoración<br>Voces que se unen, adoración que transforma.<br>Contacto FV: <a href="mailto:francisvieramaonline@gmail.com" style="color:var(--gold2);text-decoration:none">francisvieramaonline@gmail.com</a></footer>
 </main>
 <nav>
  <button class="active" data-go="home"><span>⌂</span>Inicio</button>
